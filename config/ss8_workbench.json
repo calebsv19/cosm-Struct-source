@@ -1,0 +1,31 @@
+{
+  "schema": "structural_sim_ss8_workbench_contract_v1",
+  "slices": [
+    "SS8.15",
+    "SS8.16",
+    "SS8.17"
+  ],
+  "viewer": "orthographic X-ray wireframe; viewport clipping; reference-anchor depth ranked picking",
+  "camera_owner": "core_viewport3d0.1.0",
+  "pick_owner": "core_screen_pick0.1.0",
+  "accepted_shared_revision": "23c94f30ecd22733a96c8ab7476755c407cd31f7",
+  "numeric_owner": "core_structural0.14.0 unchanged",
+  "time_owner": "core_sim0.8.1 unchanged",
+  "playback": "nearest retained accepted sample; no integration/interpolation",
+  "region": "selected entity raw sample region",
+  "input_modes": [
+    "frozen spatial study",
+    "saved spatial history",
+    "frozen source overlay"
+  ],
+  "budgets": {
+    "strict_rss_bytes": 536870912,
+    "sanitizer_rss_bytes": 805306368,
+    "selected_wall_seconds": 60,
+    "cancel_seconds": 5,
+    "durable_output_bytes": 67108864,
+    "viewer_bytes": 33554432
+  },
+  "whole_ss8_qualified": false,
+  "stop_before": "SS8.18"
+}

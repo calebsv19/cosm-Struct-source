@@ -1,0 +1,61 @@
+{
+  "schema": "thermal-assembly-v2",
+  "name": "Illustrative slender structural bridge cycle",
+  "area_m2": 0.0001,
+  "step_num": 10,
+  "step_den": 1,
+  "steps": 60,
+  "assembly_id": "slender-thermal-bridge",
+  "axis": "along_member",
+  "power_schedule": [
+    {
+      "end_step": 20,
+      "power_w": [
+        10
+      ]
+    },
+    {
+      "end_step": 40,
+      "power_w": [
+        3
+      ]
+    },
+    {
+      "end_step": 60,
+      "power_w": [
+        0
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "id": "layer-1",
+      "source": "Illustrative constant thermal properties; structural E and alpha are independently authored",
+      "cells": 4,
+      "thickness_m": 1,
+      "min_k": 250,
+      "max_k": 450,
+      "cv_min": 2000000,
+      "cv_max": 2000000,
+      "k_min": 50,
+      "k_max": 50,
+      "initial_k": 293.15,
+      "power_w": 0,
+      "contact_left": 0
+    }
+  ],
+  "ends": [
+    {
+      "kind": 2,
+      "temperature_k": 293.15,
+      "h_w_m2_k": 500,
+      "contact_m2_k_w": 0
+    },
+    {
+      "kind": 2,
+      "temperature_k": 293.15,
+      "h_w_m2_k": 500,
+      "contact_m2_k_w": 0
+    }
+  ]
+}

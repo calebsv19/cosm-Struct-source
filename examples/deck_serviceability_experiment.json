@@ -1,0 +1,138 @@
+{
+  "schema": "structural_sim_experiment_v1",
+  "title": "Simply supported deck | reference",
+  "model": {
+    "schema": "structural_sim_model_v1",
+    "profile": "frame_2d",
+    "length_unit": "m",
+    "gravity_m_s2": [
+      0,
+      0,
+      0
+    ],
+    "nodes": [
+      {
+        "id": "n0",
+        "x_m": 0,
+        "y_m": 0
+      },
+      {
+        "id": "n1",
+        "x_m": 2,
+        "y_m": 0
+      },
+      {
+        "id": "n2",
+        "x_m": 4,
+        "y_m": 0
+      },
+      {
+        "id": "n3",
+        "x_m": 6,
+        "y_m": 0
+      },
+      {
+        "id": "n4",
+        "x_m": 8,
+        "y_m": 0
+      }
+    ],
+    "materials": [
+      {
+        "id": "generic",
+        "youngs_modulus_pa": 10000000000.0,
+        "poisson_ratio": 0.25,
+        "density_kg_m3": 600,
+        "allowable_tension_pa": 20000000.0,
+        "allowable_compression_pa": 15000000.0,
+        "allowable_shear_pa": 3000000.0
+      }
+    ],
+    "sections": [
+      {
+        "id": "rect",
+        "width_m": 0.1,
+        "height_m": 0.2
+      }
+    ],
+    "members": [
+      {
+        "id": "beam0",
+        "node_a": "n0",
+        "node_b": "n1",
+        "material": "generic",
+        "section": "rect",
+        "release_a": false,
+        "release_b": false
+      },
+      {
+        "id": "beam1",
+        "node_a": "n1",
+        "node_b": "n2",
+        "material": "generic",
+        "section": "rect",
+        "release_a": false,
+        "release_b": false
+      },
+      {
+        "id": "beam2",
+        "node_a": "n2",
+        "node_b": "n3",
+        "material": "generic",
+        "section": "rect",
+        "release_a": false,
+        "release_b": false
+      },
+      {
+        "id": "beam3",
+        "node_a": "n3",
+        "node_b": "n4",
+        "material": "generic",
+        "section": "rect",
+        "release_a": false,
+        "release_b": false
+      }
+    ],
+    "panels": [],
+    "supports": [
+      {
+        "id": "left",
+        "node": "n0",
+        "dof_mask": 3
+      },
+      {
+        "id": "right",
+        "node": "n4",
+        "dof_mask": 2
+      }
+    ],
+    "connections": [],
+    "loads": []
+  },
+  "path": [
+    "beam0",
+    "beam1",
+    "beam2",
+    "beam3"
+  ],
+  "controls": {
+    "force_n": 10000,
+    "position": 0.5,
+    "maximum_force_n": 50000
+  },
+  "assessment": {
+    "schema": "structural_sim_span_assessment_v1",
+    "id": "whole-deck",
+    "members": [
+      "beam0",
+      "beam1",
+      "beam2",
+      "beam3"
+    ],
+    "reference_nodes": [
+      "n0",
+      "n4"
+    ],
+    "deflection_limit_m": 0.02
+  }
+}

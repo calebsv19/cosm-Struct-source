@@ -1,0 +1,29 @@
+{
+  "schema": "structural_sim_frame_vibration_qualification_v1",
+  "physical": {"length_m": 2, "width_m": 0.05, "height_m": 0.02, "E_pa": 200000000000, "yield_pa": 1000000000, "H_pa": 5000000000, "density_kg_m3": 7850, "fibers": 16},
+  "matrix": {"supports": ["cantilever", "pinned"], "members": [2,4,8], "history_members": 8, "timesteps_s": [0.001,0.0005,0.00025], "damping_alpha_per_s": [0,8], "duration_s": 0.5, "seed_peak_lateral_m": 0.0001, "rotation_rad": 0.4, "added_tip_mass_kg": 1},
+  "references": [
+    "Independent elastic energy Hessian, 16 midpoint fiber I; no native tangent imported into reference",
+    "Translational end mass rho*A*h/2; rotational diagonal integrates the squared cubic Hermite end-rotation shape rho*A*h^3/105 plus section rho*I*h/2; no consistent-mass claim",
+    "Continuous rigid rotation J=rho*A*L^3/3+rho*I*L; discrete endpoint lumping adds rho*A*L^3*(13/70)/n^2",
+    "Euler-Bernoulli omega1=beta1^2*sqrt(EI/(rho*A))/L^2; beta1=1.875104068711961 for clamped/free and pi for pinned; physical exact rectangular I, no EI rescaling",
+    "Independent diagonal-mass generalized eigenproblem and scalar Newmark beta1/4 gamma1/2; analytical damped oscillator initialized from static pull/release with zero velocity"
+  ],
+  "tolerances": {
+    "matrix_relative": 0.000000001, "stiffness_absolute": 0.00001, "mass_absolute": 0.000000000001,
+    "rigid_translation_relative": 0.000000000001,
+    "discrete_rotational_energy_relative": 0.000000000001,
+    "finest_rigid_rotation_continuum_relative": 0.02,
+    "finest_frequency_continuum_relative": 0.03,
+    "eigen_residual_relative": 0.0000001,
+    "history_normalized_absolute": 0.002, "history_absolute_m": 0.000000002,
+    "undamped_energy_over_initial": 0.002, "energy_absolute_j": 0.0000000001,
+    "damped_energy_increase_over_initial": 0.00000001,
+    "timestep_refinement_ratio_max": 0.45, "timestep_refinement_floor": 0.00001,
+    "finest_analytical_history_normalized": 0.002,
+    "rotated_history_normalized": 0.002
+  },
+  "capability_boundary": "Add only an intact elastic corotational static-pull/release owner using existing fixed-reference diagonal inertia and Newmark integrator. No joints, initial velocity, forced histories, preload equilibrium, eigenmode runtime API, new inertia formulation or native/MCP/UI integration. Seed and later candidates must remain elastic. Material history, cancellation and accepted-state semantics remain atomic.",
+  "verification": ["Fresh strict and ASan/UBSan archives and public-owner probes", "Frozen operator/frequency/history and rollback gates in both lanes; one readable JSON qualification recipe", "Affected prior stability/cyclic plus existing core/app regression gates"],
+  "stop": "No VERSION changes, Desktop/app interaction, release, commit/adoption, postbuckling, new failure/material law, nonlinear collapse or contact. Do not tune references/criteria after measurement."
+}

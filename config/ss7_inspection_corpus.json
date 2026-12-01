@@ -1,0 +1,64 @@
+{
+  "schema": "structural_sim_ss7_inspection_corpus_v1",
+  "scope": [
+    "SS7.12",
+    "SS7.13",
+    "SS7.14"
+  ],
+  "core_version": "0.20.0",
+  "program_version": "0.1.0",
+  "ss7_qualified": false,
+  "next": "SS7.15 separate final qualification",
+  "inspection": {
+    "physical_authority": "core_structural accepted state recovery",
+    "governing": "every accepted integration tick including initial state, before output decimation",
+    "frame": "Euler-Bernoulli Hermite elastic curvature/section stress and analytical cubic chord extrema; no static load bubble or equilibrated dynamic force diagram",
+    "panel": "raw 2x2 membrane/plate integration points; plate top/bottom symmetric stress and average transverse shear; material-axis allowables",
+    "joints": "elastic spring resultants; exact tie forces not uniquely decomposed",
+    "unassessed": "disabled limits and missing DOFs unavailable, never certified zero"
+  },
+  "playback": {
+    "authority": "offline retained accepted samples",
+    "interpolation": "none; last retained sample at/before play cursor; nearest retained sample for governing navigation",
+    "writes_physics": false,
+    "fields": 24,
+    "history_bundle_bytes": 33554432,
+    "frame_rate": "presentation only; no solver in playback",
+    "controls": "Space play/pause, Left/Right sample, End last, timeline click scrub, S shared scale, G nearest governing"
+  },
+  "budgets": {
+    "matched_reference_relative": 1e-06,
+    "trace_absolute_floor": 1e-09,
+    "field_relative": 1e-08,
+    "field_absolute_floor": 1e-09,
+    "strict_selected_rss_bytes": 536870912,
+    "sanitized_selected_rss_bytes": 805306368,
+    "selected_workload_seconds": 60,
+    "cancel_seconds": 5,
+    "core_estimate_bytes": 134217728,
+    "job_output_bytes": 67108864,
+    "segment_bytes": 2097152,
+    "worker_steps": 16384
+  },
+  "corpus": [
+    "foundation",
+    "baseline",
+    "modal",
+    "transient",
+    "excitation",
+    "inspection",
+    "external",
+    "execution",
+    "resources"
+  ],
+  "references": {
+    "OpenSees": "matched 2D elasticBeamColumn consistent mass; fixed root, constant Rayleigh alphaM/betaKinit and Newmark .5/.25; 3 damping cases",
+    "panels": "existing independent analytical/LAPACK generalized modal, time refinement, 50-digit Decimal transient and independent field constitutive/kinematic laws",
+    "external_endpoint": "reference Path extends constant terminal load beyond measured window to avoid reference clock endpoint truncation; native rational endpoint tested separately",
+    "pinned_packages": {
+      "numpy": "2.3.5",
+      "openseespy": "3.7.1.2",
+      "openseespymac": "3.8.0.0"
+    }
+  }
+}

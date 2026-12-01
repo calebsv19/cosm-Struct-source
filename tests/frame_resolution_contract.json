@@ -1,0 +1,101 @@
+{
+  "schema": "structural_sim_frame_resolution_qualification_v1",
+  "scope": "First qualification slice only: fixed quasistatic resolution/loading-path matrix; no solver edits, stability benchmarks or Desktop refresh",
+  "matrix": {
+    "members": [
+      2,
+      4,
+      8
+    ],
+    "fibers": [
+      4,
+      8,
+      16
+    ],
+    "increments_per_leg": [
+      1,
+      4,
+      8
+    ],
+    "cases": [
+      "elastic_force",
+      "plastic_couple"
+    ]
+  },
+  "physical_problem": {
+    "length_m": 0.5,
+    "width_m": 0.05,
+    "height_m": 0.02,
+    "density_kg_m3": 7850,
+    "youngs_modulus_pa": 200000000000,
+    "yield_stress_pa": 250000000,
+    "hardening_modulus_pa": 20000000000,
+    "support": "clamped root; free tip",
+    "section": "constant rectangle; fixed physical area/geometry, midpoint section quadrature without inertia renormalization",
+    "elastic_peak_tip_force_n": 100,
+    "plastic_peak_tip_couple_nm": 1100,
+    "corotational_chord_bound_rad": 0.75,
+    "section_station_coordinate": "reference arc length along the undeformed neutral axis"
+  },
+  "loading_path": {
+    "waypoint_factors": [
+      0,
+      0.5,
+      1,
+      0.5,
+      0
+    ],
+    "meaning": "same continuous piecewise-linear load path; loading and unloading waypoints are distinct; subdivision is numerical only; path coordinate is not physical time"
+  },
+  "references": [
+    "elastic Euler-Bernoulli tip-force solution with both exact rectangle I and discrete midpoint I",
+    "independent scalar inverse moment-curvature/closed-form uniaxial history at fixed fiber locations",
+    "closed-form continuous rectangular-section monotone bending and elastic unloading",
+    "constant-curvature circular arc and exact equal-chord polygon at the same reference length",
+    "force/moment balance at deformed positions; endpoint and native Gauss section response at matching physical stations"
+  ],
+  "tolerances": {
+    "discrete_reference": {
+      "relative": 1e-06,
+      "displacement_absolute_m": 1e-09,
+      "rotation_absolute_rad": 1e-09,
+      "reaction_force_absolute_n": 0.0001,
+      "reaction_moment_absolute_nm": 1e-05,
+      "section_moment_absolute_nm": 1e-05,
+      "curvature_absolute_per_m": 1e-08,
+      "energy_absolute_j": 1e-06,
+      "material_strain_absolute": 1e-10,
+      "material_stress_absolute_pa": 10
+    },
+    "equilibrium": {
+      "force_n": 0.0001,
+      "moment_nm": 0.0001
+    },
+    "increment_sensitivity": {
+      "relative": 1e-06,
+      "displacement_absolute_m": 1e-08,
+      "rotation_absolute_rad": 1e-08,
+      "energy_absolute_j": 1e-06
+    },
+    "finest_continuum": {
+      "elastic_displacement_rotation_relative": 0.005,
+      "plastic_peak_displacement_rotation_relative": 0.03,
+      "plastic_residual_displacement_rotation_relative": 0.05,
+      "plastic_dissipation_relative": 0.08,
+      "governing_displacements": "transverse displacement and rotation at tip and midpoint; axial shortening is reported separately"
+    },
+    "polygon_mesh_error_reduction_ratio": {
+      "minimum": 3,
+      "maximum": 5,
+      "ignore_absolute_error_below_m": 1e-10
+    },
+    "finest_external_trapezoid_error_over_peak_material_work": 0.03
+  },
+  "limits": [
+    "2 Gauss stations per member are fixed by the current formulation; longitudinal quadrature-order refinement is unavailable",
+    "native capacity limits member refinement to8 and section integration to16 fibers; no unlimited asymptotic claim",
+    "constant-curvature plastic benchmark does not qualify nonuniform plastic localization, failure timing, other physical loading paths or calibrated material behavior",
+    "quasistatic histories have no physical timestep; dynamic timestep/mass qualification is excluded",
+    "proposed tolerances are fixed before solver measurements; a failed accuracy budget is reported, not relaxed"
+  ]
+}

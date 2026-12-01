@@ -1,0 +1,7 @@
+build/
+tmp/
+dist/
+__pycache__/
+.DS_Store
+
+# Mutable agent-authored scenes, results and capture pointers stay local.

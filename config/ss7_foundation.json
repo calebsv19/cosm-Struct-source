@@ -1,0 +1,69 @@
+{
+  "schema": "structural_sim_ss7_foundation_contract_v1",
+  "contract_id": "SS7_frame_operator_foundation_v1",
+  "program_version": "0.1.0",
+  "core_version": "0.20.0",
+  "completed_scope": [
+    "SS7.1",
+    "SS7.2",
+    "SS7.3"
+  ],
+  "profile": "frame_2d",
+  "inertia": "consistent_EB_translational_shapes_no_independent_section_rotary_inertia",
+  "attached_mass": {
+    "capacity": 128,
+    "fields": [
+      "id",
+      "node",
+      "mass_kg",
+      "inertia_kg_m2"
+    ],
+    "gravity": "explicit kg contributes nodal mass*model.gravity; zero-offset only"
+  },
+  "coordinates": {
+    "order": "sorted node ux/uy/rz then sorted member A/B released rotations",
+    "maximum": 896,
+    "exact_ties": "same pullback for K,M,f",
+    "massless": "refuse singular/ill-conditioned reduced mass",
+    "free_flight": "refuse underconstrained stiffness",
+    "release": "retain independent inertial end rotation; no static mass condensation"
+  },
+  "budgets": {
+    "estimated_peak_operator_bytes": 134217728,
+    "inspection_matrix_coordinate_limit": 96,
+    "scaled_operator_minimum_pivot": 1e-10,
+    "quadrature_relative": 1e-08,
+    "quadrature_absolute": 1e-09
+  },
+  "future_step_contract": {
+    "integrator": "Newmark average acceleration",
+    "gamma": 0.5,
+    "beta": 0.25,
+    "damping": "separate alpha_M[1/s], beta_K[s]; default zero",
+    "time": "fixed dt; integer accepted tick; no dropped physical time",
+    "failed_step": "preserve u,v,a,time and accepted sequence"
+  },
+  "available": [
+    "frame_operators"
+  ],
+  "physical_time_advance": false,
+  "ss7_qualified": false,
+  "pending": [
+    "SS7.4 panel inertia and modal qualification",
+    "SS7.5 histories and consistent initialization",
+    "SS7.6 physical damping",
+    "SS7.7 onward transient stepping/time/worker/inspection",
+    "SS7.15 final qualification"
+  ],
+  "excluded": [
+    "panel dynamic operators",
+    "modal eigensolver",
+    "time stepping",
+    "moving supports",
+    "offset mass arms",
+    "mixed profiles",
+    "contact/fracture",
+    "rigid free flight"
+  ],
+  "rebaseline_note": "SS8.1\u20132 additive spatial descriptors/bases/order; planar numerical sources unchanged. Additive SS7.9\u2013SS7.11 support/checkpoint API and native core_sim0.8.1 time adapter; prior fixed-support numerical contracts unchanged. Historical evidence stays frozen."
+}

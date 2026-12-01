@@ -1,0 +1,115 @@
+{
+  "schema": "structural_portal_convergence_v1",
+  "physical": {
+    "height_m": 2,
+    "span_m": 2,
+    "area_m2": 0.001,
+    "E_pa": 200000000000.0,
+    "density_kg_m3": 7850,
+    "section": "50x20mm, 16 midpoint fibers, effective I=255/256 rectangular I",
+    "supports": "both bases fully fixed",
+    "preloads_n_per_corner": [
+      0,
+      300
+    ]
+  },
+  "native_meshes": {
+    "coarse": [
+      1,
+      1,
+      1
+    ],
+    "uniform": [
+      2,
+      2,
+      2
+    ],
+    "columns": [
+      3,
+      2,
+      3
+    ],
+    "crossbar": [
+      2,
+      4,
+      2
+    ]
+  },
+  "reference_meshes": [
+    [
+      4,
+      4,
+      4
+    ],
+    [
+      8,
+      8,
+      8
+    ],
+    [
+      16,
+      16,
+      16
+    ]
+  ],
+  "mass_models": [
+    "existing reference-volume diagonal",
+    "reference consistent Hermite translation plus cross-section rotary inertia",
+    "reference consistent Hermite translation only, for rotary sensitivity"
+  ],
+  "histories": {
+    "meshes": [
+      "columns",
+      "crossbar"
+    ],
+    "preload_n": 300,
+    "dt_s": [
+      0.0005,
+      0.00025
+    ],
+    "duration_s": 1,
+    "seed_peak_sway_m": 2e-06,
+    "alpha_per_s": [
+      0,
+      8
+    ]
+  },
+  "tolerances": {
+    "equilibrium_absolute": 2e-09,
+    "equilibrium_relative": 1e-05,
+    "operator_absolute": 2e-05,
+    "mass_absolute": 1e-12,
+    "operator_relative": 1e-08,
+    "eigen_residual_relative": 1e-07,
+    "frequency_relative": 1e-05,
+    "quadrature_relative": 1e-12,
+    "quadrature_absolute": 1e-11,
+    "rigid_energy_relative": 1e-11,
+    "reference_consistent_last_change_relative": 0.0002,
+    "reference_diagonal_last_change_relative": 0.003,
+    "reference_change_ratio_max": 0.5,
+    "reference_change_floor": 1e-06,
+    "static_compliance_relative": 1e-08,
+    "mode_kinetic_consistency_relative": 1e-10,
+    "history_absolute": 2e-10,
+    "history_normalized": 0.005,
+    "analytical_finest_normalized": 0.003,
+    "timestep_ratio": 0.5,
+    "timestep_floor": 0.0002,
+    "energy_relative": 0.005,
+    "energy_absolute": 1e-12,
+    "balance_absolute": 0.0001,
+    "damped_final_fraction": 0.01,
+    "physical_frequency_screen_relative": 0.01
+  },
+  "classification": "Numerical/reference checks must pass. Native physical-frequency screen is separately accepted/partial: report actual failures, do not alter mass/stiffness/tolerances to fit. Fine consistent reference is a refinement-controlled model estimate, not experimentally validated continuum truth.",
+  "controls": [
+    "Four native meshes x two preloads, native full tangent and mass against independent reference",
+    "4- and 5-point Gauss agreement; consistent mass matches standard Euler-Bernoulli closed-form translation coefficients",
+    "Rigid translation and spin including distributed rotary inertia",
+    "Independent loaded equilibrium; generalized modes/residuals; factorized frequency error budget",
+    "Both eight-member history layouts at two timesteps/undamped and damped; stationary held-only states and sampled atomic retry",
+    "Prior connected-portal qualification and exact histories, core strict/sanitizer suites; strict app/smoke"
+  ],
+  "stop": "No solver formulation/capacity/mass/API change, forcing or resonance, Desktop interaction, UI/MCP integration, plastic/joint dynamics, commit/adoption/version/release. Keep partial accuracy visible."
+}

@@ -1,0 +1,63 @@
+{
+  "schema": "structural_sim_ss7_transient_contract_v1",
+  "scope": [
+    "SS7.7",
+    "SS7.8"
+  ],
+  "core_version": "0.20.0",
+  "program_version": "0.1.0",
+  "ss7_qualified": false,
+  "integrator": {
+    "name": "Newmark average acceleration",
+    "beta": 0.25,
+    "gamma": 0.5,
+    "factor_reuse": true,
+    "physical_time": "origin + integer_tick * fixed_dt",
+    "failure": "preserve all accepted fields and tick; allow corrected retry"
+  },
+  "profiles": [
+    "frame_2d",
+    "membrane_2d",
+    "plate_2d"
+  ],
+  "limits": {
+    "free_coordinates": 256,
+    "full_coordinates": 512,
+    "estimated_peak_bytes": 134217728,
+    "maximum_core_steps": 1000000,
+    "maximum_duration_s": 1000000,
+    "native_probe_steps": 2048,
+    "native_probe_samples": 257,
+    "native_probe_scalar_samples": 200000
+  },
+  "budgets": {
+    "step_relative_residual": 1e-10,
+    "energy_balance_absolute_j": 1e-12,
+    "energy_balance_relative": 1e-08,
+    "matched_discrete_trace_relative": 1e-06,
+    "matched_discrete_trace_floor": 1e-09,
+    "ten_period_low_mode_trace_error": 0.01,
+    "ten_period_phase_degrees": 1
+  },
+  "energy": {
+    "work": "endpoint average applied force dot displacement increment",
+    "dissipation": "dt * midpoint_velocity.T C midpoint_velocity",
+    "balance": "E-E_initial + dissipated_work - external_work",
+    "support_work": "zero homogeneous fixed constraints only"
+  },
+  "recovery": {
+    "scope": "raw unaveraged fields at accepted sample; full generalized constraint forces include internal exact ties",
+    "plate": "curvature/moment/shear, not membrane strain/stress",
+    "reaction_sign": "K*u + M*a + C*v - applied load; force of constraints on structure"
+  },
+  "pending": [
+    "SS7.9 prescribed support motion",
+    "SS7.10 time adapter",
+    "SS7.11 durable commands/worker/history",
+    "SS7.12 time resolved limits",
+    "SS7.13 native playback",
+    "SS7.14 repeated corpus",
+    "SS7.15 final qualification"
+  ],
+  "rebaseline_note": "SS8.1\u20132 additive spatial descriptors/bases/order; planar numerical sources unchanged. Additive SS7.9\u2013SS7.11 support/checkpoint API and native core_sim0.8.1 time adapter; prior fixed-support numerical contracts unchanged. Historical evidence stays frozen."
+}

@@ -1,0 +1,77 @@
+{
+  "schema": "fisiCs.physical_semantics_policy",
+  "schema_version": 6,
+  "policy_id": "structural.wrench.v1",
+  "catalog_paths": [
+    "catalog.json"
+  ],
+  "linear_kinds": [
+    "quantity.force",
+    "quantity.torque",
+    "quantity.ratio"
+  ],
+  "affine_pairs": [
+    {
+      "absolute_kind": "quantity.position",
+      "difference_kind": "quantity.displacement"
+    }
+  ],
+  "origins": [],
+  "operation_rules": [],
+  "representations": [
+    {
+      "id": "rep.record.double.r1.n3.polar",
+      "storage": "record",
+      "scalar": "double",
+      "rank": 1,
+      "extent": 3,
+      "fields": [
+        "x",
+        "y",
+        "z"
+      ],
+      "parity": "polar"
+    },
+    {
+      "id": "rep.record.double.r1.n3.axial",
+      "storage": "record",
+      "scalar": "double",
+      "rank": 1,
+      "extent": 3,
+      "fields": [
+        "x",
+        "y",
+        "z"
+      ],
+      "parity": "axial"
+    }
+  ],
+  "shape_helpers": [
+    {
+      "id": "helper.cross.double.n3",
+      "operation": "cross",
+      "operand_kinds": [
+        "quantity.displacement",
+        "quantity.force"
+      ],
+      "operand_representations": [
+        "rep.record.double.r1.n3.polar",
+        "rep.record.double.r1.n3.polar"
+      ],
+      "result_kind": "quantity.torque",
+      "result_representation": "rep.record.double.r1.n3.axial",
+      "preconditions": "common_cartesian_basis_right_handed",
+      "provenance": "declared_implementation_and_basis"
+    }
+  ],
+  "frame_contexts": [
+    {
+      "id": "context.structural.static_a",
+      "observer_id": "observer.structural",
+      "state_id": "state.static_a"
+    }
+  ],
+  "reference_points": [],
+  "frames": [],
+  "frame_transforms": []
+}

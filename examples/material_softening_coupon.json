@@ -1,0 +1,39 @@
+{
+  "schema": "structural_sim_softening_experiment_v1",
+  "title": "Steel-like coupon | controlled tensile softening",
+  "geometry": {
+    "band_length_m": 0.02,
+    "area_m2": 0.0001
+  },
+  "material_profiles": [
+    {
+      "id": "steel-demo-250",
+      "name": "Illustrative steel | 250 MPa yield",
+      "source": "shared/core/core_structural/UNIAXIAL.md",
+      "notes": "Existing qualified demonstration values; hardening and thermal coefficients are illustrative, not a certified steel grade.",
+      "law": "uniaxial_isotropic_hardening",
+      "properties": {
+        "youngs_modulus_pa": 200000000000.0,
+        "yield_stress_pa": 250000000.0,
+        "hardening_modulus_pa": 5000000000.0,
+        "reference_temperature_k": 293.15,
+        "expansion_per_k": 1.2e-05
+      }
+    }
+  ],
+  "material_assignments": [
+    {
+      "target": "coupon",
+      "profile": "steel-demo-250"
+    }
+  ],
+  "damage": {
+    "initiation_plastic_strain": 0.0002,
+    "fracture_energy_j_m2": 6000,
+    "source": "Illustrative numerical example; not measured steel fracture data",
+    "notes": "Linear tensile softening with secant unloading. Requires tensile coupon calibration before material prediction."
+  },
+  "controls": {
+    "strain": 0
+  }
+}

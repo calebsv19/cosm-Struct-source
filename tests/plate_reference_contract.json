@@ -1,0 +1,31 @@
+{
+  "schema": "structural_sim_ss3_qualification_v1",
+  "profile": "SS3_linear_mindlin_rectangular_v1",
+  "state": "qualified",
+  "native_core": "0.5.1",
+  "geometry": "flat rectangles, rotations admitted; no shells or laminates",
+  "references": {
+    "discrete": "OpenSees3.8.0 ShellMITC4, openseespymac3.8.0.0, internal validation only",
+    "continuum": "Independent global polynomial Ritz Mindlin functional, full Gauss integration, enriched rotation space, NumPy2.3.5; orders20/24",
+    "analytical": "Hard simply-supported Mindlin Navier sine series orders80/120; aligned principal orthotropy"
+  },
+  "budgets": {
+    "discrete_relative": 1e-06,
+    "translation_rotation_floor": 1e-10,
+    "force_moment_floor": 1e-06,
+    "global_response_relative": 0.02,
+    "interior_moment_rms_relative": 0.05,
+    "reference_global_convergence": 0.0025,
+    "reference_field_convergence": 0.005,
+    "navier_order_convergence": 0.0005
+  },
+  "limits": [
+    "Qualified cases and selected meshes only; arbitrary mesh accuracy is not inferred.",
+    "Hard simply-supported constrains w and edge-normal rotation; w-only support is a separate soft case.",
+    "Stress singularities and peak transverse shear are excluded; Q/t is average shear.",
+    "Generic homogeneous equivalent orthotropy, no product certification or coupled laminate response.",
+    "Linear load normalization keeps qualification studies in small displacement; amplitude does not change normalized elastic response.",
+    "First canonical equivalent restraint owns shared endpoint reaction; this is not unique physical load sharing."
+  ],
+  "stop_before": "SS4"
+}

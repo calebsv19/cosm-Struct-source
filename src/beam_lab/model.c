@@ -1,0 +1,28 @@
+#include "lab.h"
+#include <math.h>
+#include <stdio.h>
+#include <string.h>
+static const char *names[]={"Cantilever beam","Simply supported beam","Fixed-ended beam","Plastic bending and springback","Thermal beam springback","Restrained heating and cooling","Live plastic cantilever","Live restrained thermal plastic beam","Moving-load bridge scene","Cabinet base | surface load","Bridge vibration | moving load","Connected plastic frame | load redistribution","Steel | 80 mm depth","Steel | 120 mm depth","Steel | sampled damage initiation","Directional board | 12 mm","Directional board | 18 mm","Directional board | 24 mm","Controlled beam | strength loss","Beam separation | bounded snap","Redundant frame | one member loss","Frame brace break | motion and settling","Joint comparison | rigid to flexible","Joint yielding | retained rotation","Joint failure | static redistribution","Progressive frame | two failures","Large rotation | cantilever","Frame stability | mechanism stop","Cyclic beam | signed loading"};
+static const char *descriptions[]={"Live thermoelastic beam: fixed at the left, free at the right.","Live thermoelastic beam: pins support both ends; rotations are free.","Live thermoelastic beam: both ends held against displacement and rotation.","Inspect a qualified load / hold / unload plastic bending history.","Inspect a prescribed temperature gradient and residual curvature.","Inspect thermal yielding and tensile residual stress after cooling.","Yield and unload with live force and prescribed temperature controls.","Heat, cool and bend a restrained beam; retain thermal plastic history.","Move a load across an editable multi-member bridge; JSON / MCP authoring.","Move a finite weight footprint over a supported base using X/Y sliders.","Play a prescribed moving-force crossing and damped ring-down; editable JSON / MCP.","Assigned members yield and redistribute a nodal load pattern; unload for residual sway.","Compare span/section dimensions, yielding, allowables and residual bend.","Same load/material with a deeper section; compare bending and yield.","Monotonic loading stops at a prescribed sampled uniaxial initiation threshold.","Generic directional board; live load/X/Y/thickness, sag and allowable assessment.","Same generic directional board at18mm; JSON dimensions and material orientation.","Same generic directional board at24mm; no cracking or ply delamination.","Prescribe bend, pass peak moment and release for residual curvature; no separation.","Bend to an illustrative section-cut threshold; inspect two residual pieces. No collapse.","Watch signed axial stress and brace plastic strain, then static redistribution after failure.","Load to brace strain failure, then watch the surviving plastic frame move and settle.","Compare three roof connection stiffnesses under the same live plastic loading history.","Yield bounded roof connections, unload and inspect retained plastic joint rotation.","One roof connection reaches accumulated rotation, releases moment and redistributes load statically.","Release one roof connection, then watch redistributed motion trigger one secondary release and settle.","Finite chord rotations, live loading/unloading and actual-scale shape; bounded local strain.","Pinned-base portal with progressive releases; stop at a detected mechanism or instability.","Drag through positive and negative loads; unload for residual bend. Graded mesh / surface fibers."};
+const char *ss_lab_preset_name(unsigned i){return i<SS_LAB_PRESETS?names[i]:"Unavailable preset";}
+const char *ss_lab_preset_description(unsigned i){return i<SS_LAB_PRESETS?descriptions[i]:"";}
+bool ss_lab_solve(SSLabParameters p,SSLabSolution *out){
+ if(!out)return false;SSLabSolution candidate={0};candidate.parameters=p;
+ if(p.plastic||p.support>2||!isfinite(p.load_n)||p.load_n<0||p.load_n>5000||!isfinite(p.position)||p.position<.05||p.position>.95||!isfinite(p.temperature_c)||p.temperature_c< -10||p.temperature_c>50||!isfinite(p.gradient_k)||fabs(p.gradient_k)>40){snprintf(out->error,sizeof(out->error),"Outside qualified load, position or temperature bounds");return false;}
+ CoreStructuralFiberBeamModel *m=&candidate.model;m->elements=2;m->fibers=16;m->length_m[0]=2*p.position;m->length_m[1]=2*(1-p.position);
+ m->fixed[0]=m->fixed[1]=true;if(p.support!=1)m->fixed[2]=true;
+ if(p.support)m->fixed[7]=true;if(p.support==2)m->fixed[6]=m->fixed[8]=true;
+ for(size_t f=0;f<16;f++){m->fiber_y_m[f]=.1*((f+.5)/16-.5);m->fiber_area_m2[f]=.05*.1/16;m->material[f]=(CoreStructuralUniaxialMaterial){2e11,2.5e8,0};}
+ CoreStructuralFiberTemperature temperature={0};
+ for(size_t f=0;f<16;f++){
+  candidate.law.reference_k[f]=293.15;candidate.law.expansion_per_k[f]=12e-6;
+  for(size_t e=0;e<2;e++)temperature.kelvin[e*16+f]=273.15+p.temperature_c+p.gradient_k*m->fiber_y_m[f]/.1;
+ }
+ CoreStructuralFiberBeam *owner=NULL;CoreStructuralDiagnostic diagnostic={0};CoreStructuralStatus status=core_structural_fiber_beam_create_thermal(m,&candidate.law,&owner,&diagnostic);
+ CoreStructuralFiberBeamTarget target={0};target.load[4]=-p.load_n;
+ if(status==CORE_STRUCTURAL_OK)status=core_structural_fiber_beam_step_thermal(owner,0,&target,&temperature,64,NULL,NULL,&candidate.result,&diagnostic);
+ core_structural_fiber_beam_destroy(owner);
+ if(status!=CORE_STRUCTURAL_OK){snprintf(out->error,sizeof(out->error),"%.180s",diagnostic.message);return false;}
+ for(size_t point=0;point<64;point++)if(candidate.result.material[point].accumulated_plastic_strain!=0){snprintf(out->error,sizeof(out->error),"Elastic experiment exceeded its qualified range");return false;}
+ candidate.ok=true;*out=candidate;return true;
+}

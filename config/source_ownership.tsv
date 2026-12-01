@@ -1,0 +1,92 @@
+source	owner
+src/app/app_lifecycle.c	app
+src/app/app_main.c	app
+src/document/document.c	document
+src/document/json_fields.c	document
+src/document/json_lexical.c	document
+src/document/json_records.c	document
+src/document/path_admission.c	document
+src/main.c	src
+src/runtime/command_dispatch.c	runtime
+src/runtime/command_schema.c	runtime
+src/runtime/frame_output.c	runtime
+src/runtime/headless_runtime.c	runtime
+src/runtime/mcp_transport.c	runtime
+src/runtime/stdio_transport.c	runtime
+src/session/session.c	session
+src/runtime/scene_bundle_command.c	runtime; delegates bundle verification to core_scene_compile
+tools/ss8/geometry.py	app scene adapter; baked-world geometry admission
+tools/ss8/convert.py	app scene adapter; explicit structural selection and inverse mapping
+tools/ss8/imports.py	app scene adapter; preview and immutable imports
+tools/ss8/overlay.py	app scene adapter; immutable raw result/source overlays
+src/beam_lab/ordinary_input.c	ui
+src/beam_lab/ordinary_paint.c	ui
+tests/ordinary_controls_test.c	tests
+src/beam_view/controls.c	ui
+src/spatial_view/ui.c	ui
+tests/spatial_ui_test.c	tests
+src/ui/controls.c	ui
+tests/workbench_ui_test.c	tests
+src/beam_view/frozen.c	beam_view
+src/beam_history_cli/main.c	beam_history_cli
+src/scene_lab/assessment.c	app scene serviceability reporting
+src/scene_lab/assessment_frame.c	app scene serviceability reporting
+src/scene_lab/assessment_surface.c	app scene serviceability reporting
+src/materials/profile.c	app material-profile authoring and existing core adapter
+src/materials/beam_document.c	app material-profile authoring and existing core adapter
+src/materials/beam_run.c	app material-profile authoring and existing core adapter
+src/beam_lab/material.c	app material-profile authoring and existing core adapter
+src/document/experiment_read.c	app material-profile authoring and existing core adapter
+src/plastic_frame/control.c	app connected plastic frame documents/history/interaction
+src/plastic_frame/document.c	app connected plastic frame documents/history/interaction
+src/plastic_frame/draw.c	app connected plastic frame documents/history/interaction
+src/plastic_frame/proof.c	app connected plastic frame documents/history/interaction
+src/plastic_frame/result.c	app connected plastic frame documents/history/interaction
+src/plastic_frame/worker.c	app connected plastic frame documents/history/interaction
+src/material_experiments/assessment.c	app material comparison and onset adapter
+src/material_experiments/control.c	app material comparison and onset adapter
+src/material_experiments/document.c	app material comparison and onset adapter
+src/material_experiments/proof.c	app material comparison and onset adapter
+src/scene_lab/dimensions.c	app panel dimension and governing limit presentation
+src/scene_lab/limit_readout.c	app panel dimension and governing limit presentation
+src/plastic_frame/projection.c	app frame viewport bounds
+src/runtime/softening_command.c	app tensile material history admission/serialization
+src/softening_beam/document.c	app controlled bending experiment document
+src/softening_beam/result.c	app controlled bending experiment result
+src/softening_beam/control.c	app controlled bending experiment control
+src/softening_beam/draw.c	app controlled bending experiment draw
+src/softening_beam/proof.c	app controlled bending experiment proof
+src/runtime/softening_beam_command.c	app controlled bending native command admission
+src/plastic_frame/failure.c	app one-member-loss experiment admission and native replay
+src/plastic_frame/stress.c	app signed axial stress field/readback
+src/plastic_frame/stress_color.c	app stress color presentation
+src/plastic_frame/motion.c	app bounded post-break document/replay adapter
+src/plastic_frame/motion_control.c	app bounded physical-time playback pacing
+src/plastic_frame/motion_proof.c	app native bounded motion acceptance driver
+src/plastic_frame/joint_comparison.c	app joint comparison documents and atomic case orchestration
+src/plastic_frame/joint_control.c	app joint comparison selection
+src/plastic_frame/joint_draw.c	app joint comparison readouts
+src/plastic_frame/joint_proof.c	app joint comparison native acceptance driver
+src/plastic_frame/joint_yielding.c	app joint comparison documents and atomic case orchestration
+src/plastic_frame/joint_failure.c	app joint comparison documents and atomic case orchestration
+src/plastic_frame/joint_failure_draw.c	app joint comparison readouts
+src/plastic_frame/joint_failure_proof.c	app joint comparison native acceptance driver
+src/plastic_frame/progressive.c	app bounded progressive frame document and orchestration
+src/plastic_frame/progressive_result.c	app bounded progressive frame readback
+src/plastic_frame/progressive_draw.c	app bounded progressive frame readouts
+src/plastic_frame/progressive_proof.c	app bounded progressive frame native acceptance driver
+src/plastic_frame/geometry.c	app corotational frame document/readback and shared viewport geometry
+src/plastic_frame/geometry_draw.c	app corotational frame readouts
+src/plastic_frame/geometry_proof.c	app corotational frame native acceptance
+src/plastic_frame/stability_history.c	app static stability refusal and last accepted history readback
+src/elastic_vibration/document.c	app saved elastic-vibration admission; reuses frame/material readers
+src/elastic_vibration/run.c	app force-program composition, sampled results and all-tick summaries; core owns stepping
+src/runtime/elastic_vibration_command.c	app native command adapter for saved elastic vibration
+tools/ss4/elastic_vibration_experiments.py	app immutable saved-experiment record/read lifecycle
+tools/elastic_vibration.py	app human CLI composition and summary
+tools/braced_frame_assembly.py	app scenario composition and load-path diagnostics; core owns all solves
+tools/braced_frame_connections.py	app connection scenario composition and moment/rotation diagnostics; core owns all solves
+src/loaded_assembly/cli.c	app loaded-frame JSON/CLI adapter; shared core owns equilibrium/tangent/motion
+tools/loaded_braced_assembly.py	app scenario composition, immutable record and solver-free read lifecycle
+src/member_gravity/export.c	app authoring adapter; shared reference gravity projection, no solve
+tools/brace_gravity/	app selective mesh, gravity attribution, reference section recovery and immutable confidence composition

@@ -1,0 +1,10 @@
+module	version	mode	owner
+core_structural	0.34.1	workspace-linked-development	planar/spatial static and dynamic operators, massless admission and physical recovery owner
+core_base	1.0.1	workspace-linked-development	allocation
+core_units	0.2.0	workspace-linked-development	canonical length vocabulary
+core_io	1.1.1	workspace-linked-development	CoreReader ABI and verified scene bundle file access
+cJSON	shared existing source	workspace-linked-development	MIT JSON parsing; host schema validation
+core_scene_compile	0.8.1	workspace-linked-development	native scene bundle integrity/provenance verification; explicit 0.8.0 bundle compatibility
+core_scene	1.12.0	workspace-linked-development	canonical scene identity/validation dependency
+core_object	0.1.1	workspace-linked-development	canonical object identity/transform validation dependency
+core_sim	0.8.1	workspace-linked-development	authoritative simulation time

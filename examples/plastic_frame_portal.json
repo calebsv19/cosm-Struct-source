@@ -1,0 +1,244 @@
+{
+  "schema": "structural_sim_plastic_frame_experiment_v1",
+  "title": "Connected plastic portal | load redistribution",
+  "nodes": [
+    {
+      "id": "base-left",
+      "x_m": 0,
+      "y_m": 0,
+      "fixed": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "id": "base-right",
+      "x_m": 2,
+      "y_m": 0,
+      "fixed": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "id": "mid-left",
+      "x_m": 0,
+      "y_m": 1,
+      "fixed": [
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "id": "mid-right",
+      "x_m": 2,
+      "y_m": 1,
+      "fixed": [
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "id": "top-left",
+      "x_m": 0,
+      "y_m": 2,
+      "fixed": [
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "id": "top-mid",
+      "x_m": 1,
+      "y_m": 2,
+      "fixed": [
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "id": "top-right",
+      "x_m": 2,
+      "y_m": 2,
+      "fixed": [
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "id": "lower-left",
+      "x_m": 0,
+      "y_m": 0.4,
+      "fixed": [
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "id": "lower-right",
+      "x_m": 2,
+      "y_m": 0.4,
+      "fixed": [
+        false,
+        false,
+        false
+      ]
+    }
+  ],
+  "members": [
+    {
+      "id": "left-lower",
+      "node_a": "lower-left",
+      "node_b": "mid-left",
+      "width_m": 0.05,
+      "height_m": 0.1
+    },
+    {
+      "id": "left-upper",
+      "node_a": "mid-left",
+      "node_b": "top-left",
+      "width_m": 0.05,
+      "height_m": 0.1
+    },
+    {
+      "id": "right-lower",
+      "node_a": "lower-right",
+      "node_b": "mid-right",
+      "width_m": 0.05,
+      "height_m": 0.1
+    },
+    {
+      "id": "right-upper",
+      "node_a": "mid-right",
+      "node_b": "top-right",
+      "width_m": 0.05,
+      "height_m": 0.1
+    },
+    {
+      "id": "roof-left",
+      "node_a": "top-left",
+      "node_b": "top-mid",
+      "width_m": 0.05,
+      "height_m": 0.1
+    },
+    {
+      "id": "roof-right",
+      "node_a": "top-mid",
+      "node_b": "top-right",
+      "width_m": 0.05,
+      "height_m": 0.1
+    },
+    {
+      "id": "left-base",
+      "node_a": "base-left",
+      "node_b": "lower-left",
+      "width_m": 0.05,
+      "height_m": 0.1
+    },
+    {
+      "id": "right-base",
+      "node_a": "base-right",
+      "node_b": "lower-right",
+      "width_m": 0.05,
+      "height_m": 0.1
+    }
+  ],
+  "material_profiles": [
+    {
+      "id": "left-weak",
+      "name": "Illustrative lower-yield steel",
+      "source": "shared/core/core_structural/UNIAXIAL.md",
+      "notes": "Illustrative constant-law properties for load redistribution qualification; not a certified steel grade.",
+      "law": "uniaxial_isotropic_hardening",
+      "properties": {
+        "youngs_modulus_pa": 200000000000.0,
+        "yield_stress_pa": 80000000.0,
+        "hardening_modulus_pa": 5000000000.0,
+        "reference_temperature_k": 293.15,
+        "expansion_per_k": 1.2e-05
+      }
+    },
+    {
+      "id": "right-strong",
+      "name": "Illustrative steel | 250 MPa yield",
+      "source": "shared/core/core_structural/UNIAXIAL.md",
+      "notes": "Illustrative constant-law properties for load redistribution qualification; not a certified steel grade.",
+      "law": "uniaxial_isotropic_hardening",
+      "properties": {
+        "youngs_modulus_pa": 200000000000.0,
+        "yield_stress_pa": 250000000.0,
+        "hardening_modulus_pa": 5000000000.0,
+        "reference_temperature_k": 293.15,
+        "expansion_per_k": 1.2e-05
+      }
+    },
+    {
+      "id": "roof-strong",
+      "name": "Illustrative roof steel",
+      "source": "shared/core/core_structural/UNIAXIAL.md",
+      "notes": "Illustrative constant-law properties for load redistribution qualification; not a certified steel grade.",
+      "law": "uniaxial_isotropic_hardening",
+      "properties": {
+        "youngs_modulus_pa": 200000000000.0,
+        "yield_stress_pa": 350000000.0,
+        "hardening_modulus_pa": 5000000000.0,
+        "reference_temperature_k": 293.15,
+        "expansion_per_k": 1.2e-05
+      }
+    }
+  ],
+  "material_assignments": [
+    {
+      "target": "left-lower",
+      "profile": "left-weak"
+    },
+    {
+      "target": "left-upper",
+      "profile": "left-weak"
+    },
+    {
+      "target": "right-lower",
+      "profile": "right-strong"
+    },
+    {
+      "target": "right-upper",
+      "profile": "right-strong"
+    },
+    {
+      "target": "roof-left",
+      "profile": "roof-strong"
+    },
+    {
+      "target": "roof-right",
+      "profile": "roof-strong"
+    },
+    {
+      "target": "left-base",
+      "profile": "left-weak"
+    },
+    {
+      "target": "right-base",
+      "profile": "right-strong"
+    }
+  ],
+  "loads": [
+    {
+      "node": "top-mid",
+      "fx_n": 25000,
+      "fy_n": -12000,
+      "mz_nm": 0
+    }
+  ],
+  "controls": {
+    "load_factor": 0,
+    "maximum_load_factor": 1
+  }
+}

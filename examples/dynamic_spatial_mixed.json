@@ -1,0 +1,34 @@
+{
+  "schema": "structural_sim_dynamic_run_v1",
+  "request_id": "ss8_spatial_mixed",
+  "model_path": "examples/spatial_frame_shell_shelf_static.json",
+  "model_sha256": "134c41ab22d17704556091ca8e0cb2515b17bbda941290f11da18b5e9358956a",
+  "config": {
+    "spatial": true,
+    "period": {
+      "numerator": 1,
+      "denominator": 10000
+    },
+    "steps": 64,
+    "history": {
+      "interpolation": "smooth",
+      "outside": "hold",
+      "knots": [
+        {
+          "time_s": 0,
+          "value": 0
+        },
+        {
+          "time_s": 0.01,
+          "value": 1
+        }
+      ]
+    },
+    "damping": {
+      "alpha_m": 0.1,
+      "beta_k": 1e-06
+    }
+  },
+  "sample_every": 8,
+  "segment_steps": 8
+}

@@ -1,0 +1,173 @@
+{
+  "schema": "structural_sim_ss8_foundation_contract_v1",
+  "scope": [
+    "SS8.1",
+    "SS8.2"
+  ],
+  "program_version": "0.1.0",
+  "core_version": "0.20.0",
+  "status": "descriptor_basis_order_only; numerical frame admission is a separate command",
+  "spatial_solve": false,
+  "spatial_mass": false,
+  "physical_time_advance": false,
+  "ss8_qualified": false,
+  "next": "SS8.6\u2013SS8.9 implemented separately; next SS8.10 inertia/modal gate, unstarted",
+  "spatial_schema": "structural_sim_spatial_model_v1",
+  "profiles": [
+    "frame_3d",
+    "shell_3d",
+    "assembly_3d"
+  ],
+  "coordinates": {
+    "system": "right_handed_z_up_meters",
+    "node_order": [
+      "ux",
+      "uy",
+      "uz",
+      "rx",
+      "ry",
+      "rz"
+    ],
+    "node_masks": [
+      1,
+      2,
+      4,
+      8,
+      16,
+      32
+    ],
+    "release_masks": {
+      "rx": 1,
+      "ry": 2,
+      "rz": 4
+    },
+    "ordering": "lexical nodes/global6, then lexical members/A,B/released local rx,ry,rz",
+    "support": "authored global zero-restraint flags only; no rank/reduction proof",
+    "basis": "origin plus axes[local_axis][world_component]; projected authored local-y hint; right handed",
+    "mapping": "vectors/rotations/wrenches same-origin proper rotation; points include origin; no eccentric transfer yet"
+  },
+  "limits": {
+    "nodes": 81,
+    "materials": 16,
+    "sections": 32,
+    "members": 128,
+    "panels": 64,
+    "supports": 81,
+    "coordinates": 1254,
+    "input_bytes": 1048576,
+    "core_compile_scratch_bytes": 2097152
+  },
+  "tolerances": {
+    "orthonormal": 1e-10,
+    "orientation_minimum_sine": 1e-08,
+    "rectangle_relative": 1e-10,
+    "isotropic_moduli_relative": 1e-10
+  },
+  "material": "positive-density homogeneous isotropic E/G/nu descriptors; G=E/[2(1+nu)]; orthotropic spatial material deferred",
+  "section": "positive explicit A,Iy,Iz,torsion J; J is not inferred as polar moment; no section-stress recovery",
+  "panel": "four ordered corners of flat rectangle; thickness positive; no shell/drilling operator yet",
+  "frozen_next_gates": {
+    "frame": "SS8.3\u20135 straight prismatic EB plus Saint-Venant torsion; two bending axes, explicit roll; supported small-motion linear elasticity",
+    "shell": "SS8.6 choose/prove compatible Q4 membrane plus MITC4 bending/drilling formulation before assembly; no hidden grounding or mass",
+    "mass": "SS8.10 prove physical massless/drilling admission separately; no blanket planar mass-policy change",
+    "scene": "SS8.13 verified selected bundle plus structural sidecar; no auto-weld/material inference/mesh FEM adoption",
+    "future_numerical_budgets": {
+      "residual": 1e-10,
+      "matched_reference_relative": 1e-06,
+      "matched_reference_floor": 1e-09,
+      "selected_global_response": 0.02,
+      "selected_interior_stress": 0.05,
+      "selected_low_mode": 0.005,
+      "selected_transient_trace": 0.01,
+      "selected_phase_degrees": 1
+    },
+    "future_resource_ceilings": {
+      "transient_free": 256,
+      "transient_full": 512,
+      "numerical_scratch": 134217728,
+      "worker_steps": 16384,
+      "job_bytes": 67108864,
+      "segment_bytes": 2097152,
+      "viewer_bytes": 33554432,
+      "selected_wall_seconds": 60,
+      "cancel_seconds": 5,
+      "strict_rss_bytes": 536870912,
+      "sanitized_rss_bytes": 805306368
+    }
+  },
+  "fixtures": [
+    "examples/spatial_frame_foundation.json",
+    "examples/spatial_shell_foundation.json"
+  ],
+  "exclusions": [
+    "spatial stiffness/mass/solve/rank admission",
+    "joints/offset force transfer",
+    "loads beyond retained gravity metadata",
+    "warped/general shell meshes/drilling formulation",
+    "spatial orthotropy/stress/limits",
+    "spatial dynamic histories",
+    "scene conversion/3D native viewer",
+    "contact/nonlinearity/buckling/fracture/free flight/solids/product certification"
+  ],
+  "planar_compatibility": "legacy schemas, masks and numerical sources unchanged; source-bound direct before/after comparison required",
+  "qualification_policy": "SS8.1 freezes conventions, descriptor fixtures and ceiling/tolerance policy; later element/reference/time/mesh cases must be frozen before each dependent kernel is tuned, not silently called qualified now",
+  "planned_reference_cases_not_implemented": [
+    {
+      "id": "frame3d_axial_bending_torsion",
+      "length_m": 2,
+      "youngs_modulus_pa": 10000000000.0,
+      "shear_modulus_pa": 4000000000.0,
+      "area_m2": 0.02,
+      "iy_m4": 6.666666666666667e-05,
+      "iz_m4": 1.6666666666666667e-05,
+      "torsion_j_m4": 4.58e-05,
+      "force_n": 1000,
+      "torque_nm": 100,
+      "roll_radians": [
+        0,
+        1.5707963267948966
+      ],
+      "references": [
+        "axial FL/EA",
+        "local-y tip FL^3/(3EIz)",
+        "local-z tip FL^3/(3EIy)",
+        "twist TL/GJ"
+      ],
+      "scope": "freeze benchmark parameters only; no element/solve implementation"
+    },
+    {
+      "id": "shell3d_flat_reduction",
+      "size_m": [
+        2,
+        1
+      ],
+      "thickness_m": 0.018,
+      "youngs_modulus_pa": 10000000000.0,
+      "poisson_ratio": 0.25,
+      "density_kg_m3": 600,
+      "pressure_pa": 1000,
+      "mesh_sequence_per_axis": [
+        2,
+        4,
+        8
+      ],
+      "scope": "candidate raw membrane/plate reduction and noncoplanar assembly fixture; boundary/field locations and accepted mesh capacities frozen before shell kernel work, no current shell solve"
+    },
+    {
+      "id": "spatial_coordinate_covariance",
+      "rotation_axis": [
+        1,
+        2,
+        3
+      ],
+      "rotation_angles_rad": [
+        0.13,
+        0.71,
+        1.9
+      ],
+      "reference": "independent Rodrigues proper rotation and work invariance",
+      "scope": "implemented foundation tests"
+    }
+  ],
+  "reference_policy": "analytical equations and independent scalar Rodrigues/work identities now; OpenSees3D beam/ShellMITC4 are validation-only future candidates, with exact element/mass/drilling mapping and tool versions pinned before their numerical gates"
+}

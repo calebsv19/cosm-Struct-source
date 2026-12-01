@@ -1,0 +1,54 @@
+{
+  "schema": "structural_sim_ss8_dynamics_contract_v1",
+  "scope": [
+    "SS8.10",
+    "SS8.11",
+    "SS8.12"
+  ],
+  "core_version": "0.20.0",
+  "core_sim_version": "0.8.1",
+  "program_version": "0.1.0",
+  "ss8_qualified": false,
+  "budgets": {
+    "physical_relative_residual": 1e-10,
+    "matched_discrete_trace_relative": 1e-06
+  },
+  "mass": {
+    "frame": "consistent axial/Hermite bending plus rho*(Iy+Iz) torsion; slender EB bending rotary inertia omitted",
+    "shell": "Q4 translational + tangent rotary rho*t^3/12; zero normal/drilling mass",
+    "payload": "explicit world COM offset and symmetric PSD triangle-admissible tensor; inertia only, gravity authored separately"
+  },
+  "massless": {
+    "policy": "exact unforced algebraic condensation; no fictitious mass",
+    "rank_negative": -1e-11,
+    "rank_zero": 1e-11,
+    "rank_positive": 1e-08,
+    "ambiguous": "refuse",
+    "loaded_nullspace": "refuse",
+    "singular_stiffness": "refuse",
+    "inertial_inactive_gauge": "refuse"
+  },
+  "drilling": {
+    "global_fraction_max": 0.01,
+    "cell_fraction_max": 0.1,
+    "modal": "raw eigenpairs with per-direction initial-displacement admission",
+    "transaction": "check initialization, every candidate and restore before publish"
+  },
+  "support": {
+    "channels": 8,
+    "components": 6,
+    "history": "explicit named support, C2",
+    "lift": "compatible static elastic spatial lift"
+  },
+  "bounds": {
+    "full": 512,
+    "free_before_condensation": 256,
+    "peak_scratch_bytes": 134217728,
+    "steps": 1000000,
+    "durable_steps": 16384,
+    "durable_bytes": 67108864,
+    "segment_bytes": 2097152
+  },
+  "stopping_before": "SS8.13",
+  "integrator": "existing Newmark beta1/4 gamma1/2 and core_sim_time0.8.1; no duplicate stepper"
+}

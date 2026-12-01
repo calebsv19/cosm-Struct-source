@@ -1,0 +1,58 @@
+{
+  "schema": "structural_sim_yield_region_accuracy_v1",
+  "base_contract_sha256": "d4b8b112dd33d845c3afb04174b2c0928e5d021717131bf038be63e31f636e6a",
+  "mesh": {
+    "uniform": [
+      0.0,
+      0.0625,
+      0.125,
+      0.1875,
+      0.25,
+      0.3125,
+      0.375,
+      0.4375,
+      0.5
+    ],
+    "graded": [
+      0,
+      0.005,
+      0.015,
+      0.03,
+      0.05,
+      0.075,
+      0.1,
+      0.14,
+      0.5
+    ]
+  },
+  "rules": [
+    "midpoint16",
+    "composite_lobatto16"
+  ],
+  "cases": [
+    "elastic",
+    "plastic"
+  ],
+  "increments": [
+    1,
+    4,
+    8
+  ],
+  "tolerances": {
+    "onset_relative": 0.005,
+    "root_surface_q_relative": 0.05,
+    "front_over_span": 0.01,
+    "peak_shape_relative": 0.01,
+    "residual_shape_relative": 0.03,
+    "energy_relative": 0.04,
+    "root_residual_curvature_relative": 0.06,
+    "one_sided_residual_curvature_normalized": 0.06
+  },
+  "limits": [
+    "Same physical reference, forces, path, material and two Gauss stations/member",
+    "Fixed authored virgin mesh; no adaptive remeshing or history transfer",
+    "Accuracy gates apply to graded/composite_lobatto16; other three layouts isolate errors",
+    "Small-displacement, positive loading then elastic unloading only; no new failure behavior, dynamics, thermal, UI refresh or release"
+  ],
+  "section_rule": "Depth panels at normalized y=[-1,-.75,-.5,.5,.75,1], four-point Lobatto on each; shared endpoints merged to 16 positive material points. Exact polynomial moments through degree5."
+}

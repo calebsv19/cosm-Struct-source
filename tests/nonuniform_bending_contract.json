@@ -1,0 +1,84 @@
+{
+  "schema": "structural_sim_nonuniform_bending_qualification_v1",
+  "matrix": {
+    "cases": [
+      "elastic",
+      "plastic"
+    ],
+    "members": [
+      2,
+      4,
+      8
+    ],
+    "fibers": [
+      4,
+      8,
+      16
+    ],
+    "increments_per_leg": [
+      1,
+      4,
+      8
+    ]
+  },
+  "physical": {
+    "length_m": 0.5,
+    "width_m": 0.05,
+    "height_m": 0.02,
+    "E_pa": 200000000000.0,
+    "yield_pa": 250000000.0,
+    "H_pa": 20000000000.0,
+    "elastic_peak_force_n": 1000,
+    "plastic_peak_force_n": 2200,
+    "support": "clamped root/free tip",
+    "formulation": "existing small-displacement frame; no corotational coupling",
+    "density_kg_m3": 7850
+  },
+  "path_factors": [
+    0,
+    0.65,
+    0.85,
+    1,
+    0.5,
+    0
+  ],
+  "references": [
+    "statically determinate M(x)=P*(L-x), V=P, N=0",
+    "independent scalar section inversion at each native Gauss station and exact integration of the linear discrete curvature field",
+    "analytic whole-rectangle section response plus4096/8192-cell spatial Simpson integration for continuous curvature/shape/energy",
+    "native first-Gauss yield bracket versus discrete section prediction and exact physical-surface onset"
+  ],
+  "tolerances": {
+    "discrete_relative": 1e-06,
+    "displacement_absolute_m": 1e-09,
+    "rotation_absolute_rad": 1e-09,
+    "curvature_absolute_per_m": 1e-08,
+    "force_absolute_n": 0.0001,
+    "moment_absolute_nm": 1e-05,
+    "material_strain_absolute": 1e-10,
+    "material_stress_absolute_pa": 10,
+    "energy_absolute_j": 1e-06,
+    "balance_n_nm": 0.0001,
+    "reference_refinement_relative": 1e-07,
+    "reference_refinement_absolute": 1e-10,
+    "finest_peak_shape_relative": 0.03,
+    "finest_residual_shape_relative": 0.08,
+    "finest_dissipation_relative": 0.08,
+    "finest_energy_relative": 0.08,
+    "finest_elastic_shape_relative": 0.005,
+    "finest_onset_force_relative": 0.1,
+    "finest_section_front_absolute_span_fraction": 0.06,
+    "external_work_error_over_peak_material_work": 0.03,
+    "increment_shape_absolute": 1e-08,
+    "increment_energy_absolute_j": 1e-06,
+    "yielded_history_q_threshold": 1e-12,
+    "onset_probe_relative_half_width": 0.0001
+  },
+  "limits": [
+    "fixed two Gauss stations per member; 8-member/9-node/16-fiber capacity",
+    "yield-front bracket describes discrete yielded section history; continuous surface yield front is separately reported",
+    "no assumed monotonic error trend; coarse sections/Gauss sampling can miss yielding",
+    "positive monotonic loading then elastic unloading only; no reversal cycles, softening/localization or damage",
+    "no large-rotation coupling, thermal or dynamic qualification, contact, collapse, calibrated material or release"
+  ]
+}

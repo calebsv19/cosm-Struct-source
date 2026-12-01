@@ -1,0 +1,11 @@
+{
+  "schema": "structural_sim_prescribed_member_temperature_v1",
+  "members": [
+    {
+      "member": "beam",
+      "temperature_k": 343.15,
+      "stress_free_temperature_k": 293.15,
+      "expansion_per_k": 1.2e-05
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+Struct 0.2.1 shared build inputs
+Copyright (c) 2026 Caleb S. V.
+
+This export includes 101 files from core_structural 0.34.1 and eight files
+from core_scene 1.12.0. The included files are the exact inputs listed
+in MANIFEST.json. See LICENSE for the Apache License, Version 2.0.

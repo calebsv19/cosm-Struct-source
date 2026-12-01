@@ -1,0 +1,140 @@
+{
+  "schema": "structural_sim_plastic_frame_experiment_v1",
+  "title": "Frame brace break | bounded motion and settling",
+  "nodes": [
+    {
+      "id": "base-left",
+      "x_m": 0,
+      "y_m": 0,
+      "fixed": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "id": "base-right",
+      "x_m": 2,
+      "y_m": 0,
+      "fixed": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "id": "top-left",
+      "x_m": 0,
+      "y_m": 2,
+      "fixed": [
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "id": "top-right",
+      "x_m": 2,
+      "y_m": 2,
+      "fixed": [
+        false,
+        false,
+        false
+      ]
+    }
+  ],
+  "members": [
+    {
+      "id": "left-column",
+      "node_a": "base-left",
+      "node_b": "top-left",
+      "width_m": 0.05,
+      "height_m": 0.08
+    },
+    {
+      "id": "roof",
+      "node_a": "top-left",
+      "node_b": "top-right",
+      "width_m": 0.05,
+      "height_m": 0.08
+    },
+    {
+      "id": "right-column",
+      "node_a": "base-right",
+      "node_b": "top-right",
+      "width_m": 0.05,
+      "height_m": 0.08
+    },
+    {
+      "id": "diagonal",
+      "node_a": "base-left",
+      "node_b": "top-right",
+      "width_m": 0.01,
+      "height_m": 0.008
+    }
+  ],
+  "material_profiles": [
+    {
+      "id": "steel-frame-demo",
+      "name": "Illustrative steel | 80 MPa yield",
+      "source": "shared/core/core_structural/UNIAXIAL.md",
+      "notes": "Illustrative E/Y/H; member removal is prescribed by scenario, not calibrated steel fracture.",
+      "law": "uniaxial_isotropic_hardening",
+      "properties": {
+        "youngs_modulus_pa": 200000000000.0,
+        "yield_stress_pa": 80000000,
+        "hardening_modulus_pa": 5000000000.0,
+        "reference_temperature_k": 293.15,
+        "expansion_per_k": 1.2e-05
+      }
+    }
+  ],
+  "material_assignments": [
+    {
+      "target": "left-column",
+      "profile": "steel-frame-demo"
+    },
+    {
+      "target": "roof",
+      "profile": "steel-frame-demo"
+    },
+    {
+      "target": "right-column",
+      "profile": "steel-frame-demo"
+    },
+    {
+      "target": "diagonal",
+      "profile": "steel-frame-demo"
+    }
+  ],
+  "loads": [
+    {
+      "node": "top-right",
+      "fx_n": 15000,
+      "fy_n": -5000,
+      "mz_nm": 0
+    }
+  ],
+  "controls": {
+    "load_factor": 0,
+    "maximum_load_factor": 1
+  },
+  "failure": {
+    "member": "diagonal",
+    "source": "Illustrative accumulated-plastic-strain criterion; not calibrated steel fracture data",
+    "notes": "At strain threshold remove only this brace, retain survivor history and position, start zero velocity and hold event load for bounded damped motion. No further failure.",
+    "plastic_strain": 0.001
+  },
+  "dynamics": {
+    "dt_s": 0.001,
+    "duration_s": 3,
+    "alpha_m_per_s": 8,
+    "density_kg_m3": 7850,
+    "added_mass_kg": [
+      0,
+      0,
+      50,
+      50
+    ]
+  }
+}

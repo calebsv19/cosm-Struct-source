@@ -1,0 +1,846 @@
+{
+  "schema": "structural_sim_spatial_model_v1",
+  "profile": "assembly_3d",
+  "coordinate_system": "right_handed_z_up_meters",
+  "length_unit": "m",
+  "gravity_m_s2": [
+    0,
+    0,
+    0
+  ],
+  "nodes": [
+    {
+      "id": "shelf-n0-0",
+      "xyz_m": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "id": "shelf-n1-0",
+      "xyz_m": [
+        0.33333333333333,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "id": "shelf-n2-0",
+      "xyz_m": [
+        0.66666666666667,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "id": "shelf-n3-0",
+      "xyz_m": [
+        1.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "id": "shelf-n0-1",
+      "xyz_m": [
+        0.0,
+        0.33333333333333,
+        0.0
+      ]
+    },
+    {
+      "id": "shelf-n1-1",
+      "xyz_m": [
+        0.33333333333333,
+        0.33333333333333,
+        0.0
+      ]
+    },
+    {
+      "id": "shelf-n2-1",
+      "xyz_m": [
+        0.66666666666667,
+        0.33333333333333,
+        0.0
+      ]
+    },
+    {
+      "id": "shelf-n3-1",
+      "xyz_m": [
+        1.0,
+        0.33333333333333,
+        0.0
+      ]
+    },
+    {
+      "id": "shelf-n0-2",
+      "xyz_m": [
+        0.0,
+        0.66666666666667,
+        0.0
+      ]
+    },
+    {
+      "id": "shelf-n1-2",
+      "xyz_m": [
+        0.33333333333333,
+        0.66666666666667,
+        0.0
+      ]
+    },
+    {
+      "id": "shelf-n2-2",
+      "xyz_m": [
+        0.66666666666667,
+        0.66666666666667,
+        0.0
+      ]
+    },
+    {
+      "id": "shelf-n3-2",
+      "xyz_m": [
+        1.0,
+        0.66666666666667,
+        0.0
+      ]
+    },
+    {
+      "id": "shelf-n0-3",
+      "xyz_m": [
+        0.0,
+        1.0,
+        0.0
+      ]
+    },
+    {
+      "id": "shelf-n1-3",
+      "xyz_m": [
+        0.33333333333333,
+        1.0,
+        0.0
+      ]
+    },
+    {
+      "id": "shelf-n2-3",
+      "xyz_m": [
+        0.66666666666667,
+        1.0,
+        0.0
+      ]
+    },
+    {
+      "id": "shelf-n3-3",
+      "xyz_m": [
+        1.0,
+        1.0,
+        0.0
+      ]
+    },
+    {
+      "id": "rail-0-0",
+      "xyz_m": [
+        0.0,
+        0.0,
+        0
+      ]
+    },
+    {
+      "id": "rail-0-1",
+      "xyz_m": [
+        0.3333333333333333,
+        0.0,
+        0
+      ]
+    },
+    {
+      "id": "rail-0-2",
+      "xyz_m": [
+        0.6666666666666666,
+        0.0,
+        0
+      ]
+    },
+    {
+      "id": "rail-0-3",
+      "xyz_m": [
+        1.0,
+        0.0,
+        0
+      ]
+    },
+    {
+      "id": "rail-3-0",
+      "xyz_m": [
+        0.0,
+        1.0,
+        0
+      ]
+    },
+    {
+      "id": "rail-3-1",
+      "xyz_m": [
+        0.3333333333333333,
+        1.0,
+        0
+      ]
+    },
+    {
+      "id": "rail-3-2",
+      "xyz_m": [
+        0.6666666666666666,
+        1.0,
+        0
+      ]
+    },
+    {
+      "id": "rail-3-3",
+      "xyz_m": [
+        1.0,
+        1.0,
+        0
+      ]
+    }
+  ],
+  "materials": [
+    {
+      "id": "mat",
+      "youngs_modulus_pa": 10000000000.0,
+      "shear_modulus_pa": 4000000000.0,
+      "poisson_ratio": 0.25,
+      "density_kg_m3": 600,
+      "allowable_tension_pa": 10000000.0,
+      "allowable_compression_pa": 10000000.0,
+      "allowable_shear_pa": 1000000.0
+    }
+  ],
+  "sections": [
+    {
+      "id": "sec",
+      "area_m2": 0.02,
+      "iy_m4": 6.666e-05,
+      "iz_m4": 1.666e-05,
+      "torsion_j_m4": 4.58e-05,
+      "extreme_y_m": 0.05,
+      "extreme_z_m": 0.1,
+      "shear_area_y_m2": 0.013333333333333334,
+      "shear_area_z_m2": 0.013333333333333334,
+      "torsion_modulus_m3": 0.0005
+    }
+  ],
+  "members": [
+    {
+      "id": "beam-0-1",
+      "node_a": "rail-0-0",
+      "node_b": "rail-0-1",
+      "material": "mat",
+      "section": "sec",
+      "local_y_hint": [
+        0,
+        1,
+        0
+      ]
+    },
+    {
+      "id": "beam-0-2",
+      "node_a": "rail-0-1",
+      "node_b": "rail-0-2",
+      "material": "mat",
+      "section": "sec",
+      "local_y_hint": [
+        0,
+        1,
+        0
+      ]
+    },
+    {
+      "id": "beam-0-3",
+      "node_a": "rail-0-2",
+      "node_b": "rail-0-3",
+      "material": "mat",
+      "section": "sec",
+      "local_y_hint": [
+        0,
+        1,
+        0
+      ]
+    },
+    {
+      "id": "beam-3-1",
+      "node_a": "rail-3-0",
+      "node_b": "rail-3-1",
+      "material": "mat",
+      "section": "sec",
+      "local_y_hint": [
+        0,
+        1,
+        0
+      ]
+    },
+    {
+      "id": "beam-3-2",
+      "node_a": "rail-3-1",
+      "node_b": "rail-3-2",
+      "material": "mat",
+      "section": "sec",
+      "local_y_hint": [
+        0,
+        1,
+        0
+      ]
+    },
+    {
+      "id": "beam-3-3",
+      "node_a": "rail-3-2",
+      "node_b": "rail-3-3",
+      "material": "mat",
+      "section": "sec",
+      "local_y_hint": [
+        0,
+        1,
+        0
+      ]
+    }
+  ],
+  "panels": [
+    {
+      "id": "shelf-c0-0",
+      "nodes": [
+        "shelf-n0-0",
+        "shelf-n1-0",
+        "shelf-n1-1",
+        "shelf-n0-1"
+      ],
+      "material": "mat",
+      "thickness_m": 0.02,
+      "material_angle_rad": 0,
+      "deflection_limit_m": 0.01
+    },
+    {
+      "id": "shelf-c1-0",
+      "nodes": [
+        "shelf-n1-0",
+        "shelf-n2-0",
+        "shelf-n2-1",
+        "shelf-n1-1"
+      ],
+      "material": "mat",
+      "thickness_m": 0.02,
+      "material_angle_rad": 0,
+      "deflection_limit_m": 0.01
+    },
+    {
+      "id": "shelf-c2-0",
+      "nodes": [
+        "shelf-n2-0",
+        "shelf-n3-0",
+        "shelf-n3-1",
+        "shelf-n2-1"
+      ],
+      "material": "mat",
+      "thickness_m": 0.02,
+      "material_angle_rad": 0,
+      "deflection_limit_m": 0.01
+    },
+    {
+      "id": "shelf-c0-1",
+      "nodes": [
+        "shelf-n0-1",
+        "shelf-n1-1",
+        "shelf-n1-2",
+        "shelf-n0-2"
+      ],
+      "material": "mat",
+      "thickness_m": 0.02,
+      "material_angle_rad": 0,
+      "deflection_limit_m": 0.01
+    },
+    {
+      "id": "shelf-c1-1",
+      "nodes": [
+        "shelf-n1-1",
+        "shelf-n2-1",
+        "shelf-n2-2",
+        "shelf-n1-2"
+      ],
+      "material": "mat",
+      "thickness_m": 0.02,
+      "material_angle_rad": 0,
+      "deflection_limit_m": 0.01
+    },
+    {
+      "id": "shelf-c2-1",
+      "nodes": [
+        "shelf-n2-1",
+        "shelf-n3-1",
+        "shelf-n3-2",
+        "shelf-n2-2"
+      ],
+      "material": "mat",
+      "thickness_m": 0.02,
+      "material_angle_rad": 0,
+      "deflection_limit_m": 0.01
+    },
+    {
+      "id": "shelf-c0-2",
+      "nodes": [
+        "shelf-n0-2",
+        "shelf-n1-2",
+        "shelf-n1-3",
+        "shelf-n0-3"
+      ],
+      "material": "mat",
+      "thickness_m": 0.02,
+      "material_angle_rad": 0,
+      "deflection_limit_m": 0.01
+    },
+    {
+      "id": "shelf-c1-2",
+      "nodes": [
+        "shelf-n1-2",
+        "shelf-n2-2",
+        "shelf-n2-3",
+        "shelf-n1-3"
+      ],
+      "material": "mat",
+      "thickness_m": 0.02,
+      "material_angle_rad": 0,
+      "deflection_limit_m": 0.01
+    },
+    {
+      "id": "shelf-c2-2",
+      "nodes": [
+        "shelf-n2-2",
+        "shelf-n3-2",
+        "shelf-n3-3",
+        "shelf-n2-3"
+      ],
+      "material": "mat",
+      "thickness_m": 0.02,
+      "material_angle_rad": 0,
+      "deflection_limit_m": 0.01
+    }
+  ],
+  "supports": [
+    {
+      "id": "fix-rail-0-0",
+      "node": "rail-0-0",
+      "dof_mask": 63
+    },
+    {
+      "id": "fix-rail-3-0",
+      "node": "rail-3-0",
+      "dof_mask": 63
+    }
+  ],
+  "loads": [
+    {
+      "id": "load-shelf-c0-0",
+      "target": "shelf-c0-0",
+      "kind": 2,
+      "local": 1,
+      "values": [
+        0,
+        0,
+        -1000,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "load-shelf-c1-0",
+      "target": "shelf-c1-0",
+      "kind": 2,
+      "local": 1,
+      "values": [
+        0,
+        0,
+        -1000,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "load-shelf-c2-0",
+      "target": "shelf-c2-0",
+      "kind": 2,
+      "local": 1,
+      "values": [
+        0,
+        0,
+        -1000,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "load-shelf-c0-1",
+      "target": "shelf-c0-1",
+      "kind": 2,
+      "local": 1,
+      "values": [
+        0,
+        0,
+        -1000,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "load-shelf-c1-1",
+      "target": "shelf-c1-1",
+      "kind": 2,
+      "local": 1,
+      "values": [
+        0,
+        0,
+        -1000,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "load-shelf-c2-1",
+      "target": "shelf-c2-1",
+      "kind": 2,
+      "local": 1,
+      "values": [
+        0,
+        0,
+        -1000,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "load-shelf-c0-2",
+      "target": "shelf-c0-2",
+      "kind": 2,
+      "local": 1,
+      "values": [
+        0,
+        0,
+        -1000,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "load-shelf-c1-2",
+      "target": "shelf-c1-2",
+      "kind": 2,
+      "local": 1,
+      "values": [
+        0,
+        0,
+        -1000,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "load-shelf-c2-2",
+      "target": "shelf-c2-2",
+      "kind": 2,
+      "local": 1,
+      "values": [
+        0,
+        0,
+        -1000,
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "joint-rail-0-0",
+      "node_a": "rail-0-0",
+      "node_b": "shelf-n0-0",
+      "kind": 0,
+      "dof_mask": 7,
+      "axis_x": [
+        1,
+        0,
+        0
+      ],
+      "local_y_hint": [
+        0,
+        1,
+        0
+      ],
+      "offset_a_m": [
+        0,
+        0,
+        0
+      ],
+      "offset_b_m": [
+        0,
+        0,
+        0
+      ],
+      "stiffness": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "joint-rail-0-1",
+      "node_a": "rail-0-1",
+      "node_b": "shelf-n1-0",
+      "kind": 0,
+      "dof_mask": 7,
+      "axis_x": [
+        1,
+        0,
+        0
+      ],
+      "local_y_hint": [
+        0,
+        1,
+        0
+      ],
+      "offset_a_m": [
+        0,
+        0,
+        0
+      ],
+      "offset_b_m": [
+        0,
+        0,
+        0
+      ],
+      "stiffness": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "joint-rail-0-2",
+      "node_a": "rail-0-2",
+      "node_b": "shelf-n2-0",
+      "kind": 0,
+      "dof_mask": 7,
+      "axis_x": [
+        1,
+        0,
+        0
+      ],
+      "local_y_hint": [
+        0,
+        1,
+        0
+      ],
+      "offset_a_m": [
+        0,
+        0,
+        0
+      ],
+      "offset_b_m": [
+        0,
+        0,
+        0
+      ],
+      "stiffness": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "joint-rail-0-3",
+      "node_a": "rail-0-3",
+      "node_b": "shelf-n3-0",
+      "kind": 0,
+      "dof_mask": 7,
+      "axis_x": [
+        1,
+        0,
+        0
+      ],
+      "local_y_hint": [
+        0,
+        1,
+        0
+      ],
+      "offset_a_m": [
+        0,
+        0,
+        0
+      ],
+      "offset_b_m": [
+        0,
+        0,
+        0
+      ],
+      "stiffness": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "joint-rail-3-0",
+      "node_a": "rail-3-0",
+      "node_b": "shelf-n0-3",
+      "kind": 0,
+      "dof_mask": 7,
+      "axis_x": [
+        1,
+        0,
+        0
+      ],
+      "local_y_hint": [
+        0,
+        1,
+        0
+      ],
+      "offset_a_m": [
+        0,
+        0,
+        0
+      ],
+      "offset_b_m": [
+        0,
+        0,
+        0
+      ],
+      "stiffness": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "joint-rail-3-1",
+      "node_a": "rail-3-1",
+      "node_b": "shelf-n1-3",
+      "kind": 0,
+      "dof_mask": 7,
+      "axis_x": [
+        1,
+        0,
+        0
+      ],
+      "local_y_hint": [
+        0,
+        1,
+        0
+      ],
+      "offset_a_m": [
+        0,
+        0,
+        0
+      ],
+      "offset_b_m": [
+        0,
+        0,
+        0
+      ],
+      "stiffness": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "joint-rail-3-2",
+      "node_a": "rail-3-2",
+      "node_b": "shelf-n2-3",
+      "kind": 0,
+      "dof_mask": 7,
+      "axis_x": [
+        1,
+        0,
+        0
+      ],
+      "local_y_hint": [
+        0,
+        1,
+        0
+      ],
+      "offset_a_m": [
+        0,
+        0,
+        0
+      ],
+      "offset_b_m": [
+        0,
+        0,
+        0
+      ],
+      "stiffness": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "joint-rail-3-3",
+      "node_a": "rail-3-3",
+      "node_b": "shelf-n3-3",
+      "kind": 0,
+      "dof_mask": 7,
+      "axis_x": [
+        1,
+        0,
+        0
+      ],
+      "local_y_hint": [
+        0,
+        1,
+        0
+      ],
+      "offset_a_m": [
+        0,
+        0,
+        0
+      ],
+      "offset_b_m": [
+        0,
+        0,
+        0
+      ],
+      "stiffness": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  ]
+}

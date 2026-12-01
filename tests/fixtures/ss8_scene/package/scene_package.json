@@ -1,0 +1,23 @@
+{
+	"schema_family":	"sculpt_scene_package",
+	"schema_variant":	"sculpt_scene_package_v1",
+	"schema_version":	1,
+	"scene_id":	"ss8_structural_mapping",
+	"authoring":	{
+		"path":	"scene_authoring.json",
+		"schema_variant":	"scene_authoring_v1"
+	},
+	"runtime":	{
+		"path":	"scene_runtime.json",
+		"schema_variant":	"scene_runtime_v1",
+		"state":	"compiled"
+	},
+	"dependencies":	{
+		"path":	"scene_dependencies.json",
+		"state":	"compiled"
+	},
+	"export_receipt":	{
+		"path":	"scene_export_receipt.json",
+		"state":	"verified"
+	}
+}

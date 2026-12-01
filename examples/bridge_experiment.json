@@ -1,0 +1,639 @@
+{
+  "schema": "structural_sim_experiment_v1",
+  "title": "Braced bridge | moving load",
+  "model": {
+    "schema": "structural_sim_model_v1",
+    "profile": "frame_2d",
+    "length_unit": "m",
+    "gravity_m_s2": [
+      0,
+      0,
+      0
+    ],
+    "nodes": [
+      {
+        "id": "d0",
+        "x_m": 0.0,
+        "y_m": 0
+      },
+      {
+        "id": "d1",
+        "x_m": 0.25,
+        "y_m": 0
+      },
+      {
+        "id": "d2",
+        "x_m": 0.5,
+        "y_m": 0
+      },
+      {
+        "id": "d3",
+        "x_m": 0.75,
+        "y_m": 0
+      },
+      {
+        "id": "d4",
+        "x_m": 1.0,
+        "y_m": 0
+      },
+      {
+        "id": "d5",
+        "x_m": 1.25,
+        "y_m": 0
+      },
+      {
+        "id": "d6",
+        "x_m": 1.5,
+        "y_m": 0
+      },
+      {
+        "id": "d7",
+        "x_m": 1.75,
+        "y_m": 0
+      },
+      {
+        "id": "d8",
+        "x_m": 2.0,
+        "y_m": 0
+      },
+      {
+        "id": "d9",
+        "x_m": 2.25,
+        "y_m": 0
+      },
+      {
+        "id": "d10",
+        "x_m": 2.5,
+        "y_m": 0
+      },
+      {
+        "id": "d11",
+        "x_m": 2.75,
+        "y_m": 0
+      },
+      {
+        "id": "d12",
+        "x_m": 3.0,
+        "y_m": 0
+      },
+      {
+        "id": "d13",
+        "x_m": 3.25,
+        "y_m": 0
+      },
+      {
+        "id": "d14",
+        "x_m": 3.5,
+        "y_m": 0
+      },
+      {
+        "id": "d15",
+        "x_m": 3.75,
+        "y_m": 0
+      },
+      {
+        "id": "d16",
+        "x_m": 4.0,
+        "y_m": 0
+      },
+      {
+        "id": "d17",
+        "x_m": 4.25,
+        "y_m": 0
+      },
+      {
+        "id": "d18",
+        "x_m": 4.5,
+        "y_m": 0
+      },
+      {
+        "id": "d19",
+        "x_m": 4.75,
+        "y_m": 0
+      },
+      {
+        "id": "d20",
+        "x_m": 5.0,
+        "y_m": 0
+      },
+      {
+        "id": "d21",
+        "x_m": 5.25,
+        "y_m": 0
+      },
+      {
+        "id": "d22",
+        "x_m": 5.5,
+        "y_m": 0
+      },
+      {
+        "id": "d23",
+        "x_m": 5.75,
+        "y_m": 0
+      },
+      {
+        "id": "d24",
+        "x_m": 6.0,
+        "y_m": 0
+      },
+      {
+        "id": "d25",
+        "x_m": 6.25,
+        "y_m": 0
+      },
+      {
+        "id": "d26",
+        "x_m": 6.5,
+        "y_m": 0
+      },
+      {
+        "id": "d27",
+        "x_m": 6.75,
+        "y_m": 0
+      },
+      {
+        "id": "d28",
+        "x_m": 7.0,
+        "y_m": 0
+      },
+      {
+        "id": "d29",
+        "x_m": 7.25,
+        "y_m": 0
+      },
+      {
+        "id": "d30",
+        "x_m": 7.5,
+        "y_m": 0
+      },
+      {
+        "id": "d31",
+        "x_m": 7.75,
+        "y_m": 0
+      },
+      {
+        "id": "d32",
+        "x_m": 8.0,
+        "y_m": 0
+      },
+      {
+        "id": "t2",
+        "x_m": 2,
+        "y_m": 1.5
+      },
+      {
+        "id": "t4",
+        "x_m": 4,
+        "y_m": 1.5
+      },
+      {
+        "id": "t6",
+        "x_m": 6,
+        "y_m": 1.5
+      }
+    ],
+    "materials": [
+      {
+        "id": "steel_example",
+        "youngs_modulus_pa": 200000000000.0,
+        "poisson_ratio": 0.25,
+        "density_kg_m3": 7850,
+        "allowable_tension_pa": 250000000.0,
+        "allowable_compression_pa": 250000000.0,
+        "allowable_shear_pa": 140000000.0
+      }
+    ],
+    "sections": [
+      {
+        "id": "rect",
+        "width_m": 0.08,
+        "height_m": 0.16
+      }
+    ],
+    "members": [
+      {
+        "id": "deck0",
+        "node_a": "d0",
+        "node_b": "d1",
+        "material": "steel_example",
+        "section": "rect",
+        "release_a": false,
+        "release_b": false
+      },
+      {
+        "id": "deck1",
+        "node_a": "d1",
+        "node_b": "d2",
+        "material": "steel_example",
+        "section": "rect",
+        "release_a": false,
+        "release_b": false
+      },
+      {
+        "id": "deck2",
+        "node_a": "d2",
+        "node_b": "d3",
+        "material": "steel_example",
+        "section": "rect",
+        "release_a": false,
+        "release_b": false
+      },
+      {
+        "id": "deck3",
+        "node_a": "d3",
+        "node_b": "d4",
+        "material": "steel_example",
+        "section": "rect",
+        "release_a": false,
+        "release_b": false
+      },
+      {
+        "id": "deck4",
+        "node_a": "d4",
+        "node_b": "d5",
+        "material": "steel_example",
+        "section": "rect",
+        "release_a": false,
+        "release_b": false
+      },
+      {
+        "id": "deck5",
+        "node_a": "d5",
+        "node_b": "d6",
+        "material": "steel_example",
+        "section": "rect",
+        "release_a": false,
+        "release_b": false
+      },
+      {
+        "id": "deck6",
+        "node_a": "d6",
+        "node_b": "d7",
+        "material": "steel_example",
+        "section": "rect",
+        "release_a": false,
+        "release_b": false
+      },
+      {
+        "id": "deck7",
+        "node_a": "d7",
+        "node_b": "d8",
+        "material": "steel_example",
+        "section": "rect",
+        "release_a": false,
+        "release_b": false
+      },
+      {
+        "id": "deck8",
+        "node_a": "d8",
+        "node_b": "d9",
+        "material": "steel_example",
+        "section": "rect",
+        "release_a": false,
+        "release_b": false
+      },
+      {
+        "id": "deck9",
+        "node_a": "d9",
+        "node_b": "d10",
+        "material": "steel_example",
+        "section": "rect",
+        "release_a": false,
+        "release_b": false
+      },
+      {
+        "id": "deck10",
+        "node_a": "d10",
+        "node_b": "d11",
+        "material": "steel_example",
+        "section": "rect",
+        "release_a": false,
+        "release_b": false
+      },
+      {
+        "id": "deck11",
+        "node_a": "d11",
+        "node_b": "d12",
+        "material": "steel_example",
+        "section": "rect",
+        "release_a": false,
+        "release_b": false
+      },
+      {
+        "id": "deck12",
+        "node_a": "d12",
+        "node_b": "d13",
+        "material": "steel_example",
+        "section": "rect",
+        "release_a": false,
+        "release_b": false
+      },
+      {
+        "id": "deck13",
+        "node_a": "d13",
+        "node_b": "d14",
+        "material": "steel_example",
+        "section": "rect",
+        "release_a": false,
+        "release_b": false
+      },
+      {
+        "id": "deck14",
+        "node_a": "d14",
+        "node_b": "d15",
+        "material": "steel_example",
+        "section": "rect",
+        "release_a": false,
+        "release_b": false
+      },
+      {
+        "id": "deck15",
+        "node_a": "d15",
+        "node_b": "d16",
+        "material": "steel_example",
+        "section": "rect",
+        "release_a": false,
+        "release_b": false
+      },
+      {
+        "id": "deck16",
+        "node_a": "d16",
+        "node_b": "d17",
+        "material": "steel_example",
+        "section": "rect",
+        "release_a": false,
+        "release_b": false
+      },
+      {
+        "id": "deck17",
+        "node_a": "d17",
+        "node_b": "d18",
+        "material": "steel_example",
+        "section": "rect",
+        "release_a": false,
+        "release_b": false
+      },
+      {
+        "id": "deck18",
+        "node_a": "d18",
+        "node_b": "d19",
+        "material": "steel_example",
+        "section": "rect",
+        "release_a": false,
+        "release_b": false
+      },
+      {
+        "id": "deck19",
+        "node_a": "d19",
+        "node_b": "d20",
+        "material": "steel_example",
+        "section": "rect",
+        "release_a": false,
+        "release_b": false
+      },
+      {
+        "id": "deck20",
+        "node_a": "d20",
+        "node_b": "d21",
+        "material": "steel_example",
+        "section": "rect",
+        "release_a": false,
+        "release_b": false
+      },
+      {
+        "id": "deck21",
+        "node_a": "d21",
+        "node_b": "d22",
+        "material": "steel_example",
+        "section": "rect",
+        "release_a": false,
+        "release_b": false
+      },
+      {
+        "id": "deck22",
+        "node_a": "d22",
+        "node_b": "d23",
+        "material": "steel_example",
+        "section": "rect",
+        "release_a": false,
+        "release_b": false
+      },
+      {
+        "id": "deck23",
+        "node_a": "d23",
+        "node_b": "d24",
+        "material": "steel_example",
+        "section": "rect",
+        "release_a": false,
+        "release_b": false
+      },
+      {
+        "id": "deck24",
+        "node_a": "d24",
+        "node_b": "d25",
+        "material": "steel_example",
+        "section": "rect",
+        "release_a": false,
+        "release_b": false
+      },
+      {
+        "id": "deck25",
+        "node_a": "d25",
+        "node_b": "d26",
+        "material": "steel_example",
+        "section": "rect",
+        "release_a": false,
+        "release_b": false
+      },
+      {
+        "id": "deck26",
+        "node_a": "d26",
+        "node_b": "d27",
+        "material": "steel_example",
+        "section": "rect",
+        "release_a": false,
+        "release_b": false
+      },
+      {
+        "id": "deck27",
+        "node_a": "d27",
+        "node_b": "d28",
+        "material": "steel_example",
+        "section": "rect",
+        "release_a": false,
+        "release_b": false
+      },
+      {
+        "id": "deck28",
+        "node_a": "d28",
+        "node_b": "d29",
+        "material": "steel_example",
+        "section": "rect",
+        "release_a": false,
+        "release_b": false
+      },
+      {
+        "id": "deck29",
+        "node_a": "d29",
+        "node_b": "d30",
+        "material": "steel_example",
+        "section": "rect",
+        "release_a": false,
+        "release_b": false
+      },
+      {
+        "id": "deck30",
+        "node_a": "d30",
+        "node_b": "d31",
+        "material": "steel_example",
+        "section": "rect",
+        "release_a": false,
+        "release_b": false
+      },
+      {
+        "id": "deck31",
+        "node_a": "d31",
+        "node_b": "d32",
+        "material": "steel_example",
+        "section": "rect",
+        "release_a": false,
+        "release_b": false
+      },
+      {
+        "id": "post2",
+        "node_a": "d8",
+        "node_b": "t2",
+        "material": "steel_example",
+        "section": "rect",
+        "release_a": false,
+        "release_b": false
+      },
+      {
+        "id": "post4",
+        "node_a": "d16",
+        "node_b": "t4",
+        "material": "steel_example",
+        "section": "rect",
+        "release_a": false,
+        "release_b": false
+      },
+      {
+        "id": "post6",
+        "node_a": "d24",
+        "node_b": "t6",
+        "material": "steel_example",
+        "section": "rect",
+        "release_a": false,
+        "release_b": false
+      },
+      {
+        "id": "top2",
+        "node_a": "t2",
+        "node_b": "t4",
+        "material": "steel_example",
+        "section": "rect",
+        "release_a": false,
+        "release_b": false
+      },
+      {
+        "id": "top4",
+        "node_a": "t4",
+        "node_b": "t6",
+        "material": "steel_example",
+        "section": "rect",
+        "release_a": false,
+        "release_b": false
+      },
+      {
+        "id": "brace0",
+        "node_a": "d0",
+        "node_b": "t2",
+        "material": "steel_example",
+        "section": "rect",
+        "release_a": false,
+        "release_b": false
+      },
+      {
+        "id": "brace2",
+        "node_a": "t2",
+        "node_b": "d16",
+        "material": "steel_example",
+        "section": "rect",
+        "release_a": false,
+        "release_b": false
+      },
+      {
+        "id": "brace4",
+        "node_a": "d16",
+        "node_b": "t6",
+        "material": "steel_example",
+        "section": "rect",
+        "release_a": false,
+        "release_b": false
+      },
+      {
+        "id": "brace6",
+        "node_a": "t6",
+        "node_b": "d32",
+        "material": "steel_example",
+        "section": "rect",
+        "release_a": false,
+        "release_b": false
+      }
+    ],
+    "panels": [],
+    "supports": [
+      {
+        "id": "left",
+        "node": "d0",
+        "dof_mask": 3
+      },
+      {
+        "id": "right",
+        "node": "d32",
+        "dof_mask": 2
+      }
+    ],
+    "connections": [],
+    "loads": []
+  },
+  "path": [
+    "deck0",
+    "deck1",
+    "deck2",
+    "deck3",
+    "deck4",
+    "deck5",
+    "deck6",
+    "deck7",
+    "deck8",
+    "deck9",
+    "deck10",
+    "deck11",
+    "deck12",
+    "deck13",
+    "deck14",
+    "deck15",
+    "deck16",
+    "deck17",
+    "deck18",
+    "deck19",
+    "deck20",
+    "deck21",
+    "deck22",
+    "deck23",
+    "deck24",
+    "deck25",
+    "deck26",
+    "deck27",
+    "deck28",
+    "deck29",
+    "deck30",
+    "deck31"
+  ],
+  "controls": {
+    "force_n": 10000,
+    "position": 0.5,
+    "maximum_force_n": 50000
+  }
+}

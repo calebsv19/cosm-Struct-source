@@ -1,0 +1,95 @@
+{
+  "schema": "structural_sim_ss2_qualification_packet_v1",
+  "state": "qualified",
+  "native_source_api": "0.4.1",
+  "stop_before": "SS3",
+  "reference": {
+    "tool": "OpenSees",
+    "runtime_version": "3.8.0",
+    "package": "openseespymac",
+    "package_version": "3.8.0.0",
+    "capability": "bilinear FourNodeQuad PlaneStress; exact matching discrete comparisons",
+    "capability_reference": "https://opensees.github.io/OpenSeesDocumentation/user/manual/model/elements/Quad.html",
+    "execution": "19 matched Q4 cases/4864 comparisons passed",
+    "redistribution": "none; validation-only optional environment; inspect current license before any future redistribution",
+    "license_observed": {
+      "source": "https://github.com/OpenSees/OpenSees/blob/master/COPYRIGHT",
+      "observed_at": "2026-10-13",
+      "summary": "UC Regents permission includes internal use/reproduction/modification by other entities; commercial product incorporation/distribution requires separate permission. Preserve required notices. This solver bundles no OpenSees code or binary.",
+      "package_readback": "Confirm notices/license in the pinned optional environment at SS2.10; this observation is upstream COPYRIGHT, not a new package install."
+    },
+    "package_readback": "Pinned installed runtime/native module/license hashes retained in qualification evidence"
+  },
+  "tolerances": {
+    "relative": 1e-06,
+    "translation_floor_m": 1e-10,
+    "reaction_force_floor_n": 1e-07,
+    "reaction_moment_floor_nm": 1e-07,
+    "stress_floor_pa": 0.01,
+    "energy_floor_j": 1e-12
+  },
+  "analytical_reference": {
+    "tension": {
+      "strain_x": 0.0001,
+      "strain_y": -2.5e-05,
+      "resultant_n": 20000,
+      "energy_j": 2
+    },
+    "shear": {
+      "gamma_xy": 0.00025,
+      "energy_j": 5
+    },
+    "orthotropic": {
+      "strain_x": 5e-05,
+      "strain_y": -1.25e-05
+    },
+    "pure_bending_nu_zero": {
+      "curvature_per_m": 6e-05,
+      "tip_centroid_uy_m": 0.00012,
+      "tip_rotation_rad": 0.00012,
+      "energy_j": 0.06,
+      "stress_law": "sx=-E*curvature*y; sy=txy=0",
+      "displacement_law": "ux=-curvature*x*y; uy=curvature*x*x/2; clamped x=0; rigid end moment",
+      "reference": "exact linear isotropic plane-stress solution at nu=0; not a coarse Q4 claim"
+    }
+  },
+  "remaining_qualification": [],
+  "inputs": [
+    {
+      "path": "examples/membrane_2d.json",
+      "sha256": "b6f074bd8b66879cb9305eaac6965307ec2465372910e68ac9e89b7469426801"
+    },
+    {
+      "path": "examples/membrane_orthotropic.json",
+      "sha256": "e0e5bf2a069addf994b8504d401cd5a04bdcb0abe56489cca5ad1616f62069a7"
+    },
+    {
+      "path": "examples/membrane_shear.json",
+      "sha256": "59b0485b1ca07c86f83cfee9e90201607421e59ac9e506ed8bfffdbf3737231b"
+    },
+    {
+      "path": "examples/membrane_tension.json",
+      "sha256": "201a75cfa02e35419ef78a9196bd81df14043e0f1da0e8c913a9278c1e268223"
+    },
+    {
+      "path": "examples/membrane_thick.json",
+      "sha256": "d6a9201a16a364a1c969ea497e6c7b8974acf5cb6bdc5fb272974194faa3950f"
+    },
+    {
+      "path": "examples/membrane_two_panel.json",
+      "sha256": "5461ff4a11703fdd2d11fe73cb779cc9836cda1d2a7bef80de77c8c2f401f9f9"
+    },
+    {
+      "path": "tests/ss2_qualification_inputs/pure_bending_nu_zero.json",
+      "sha256": "2bbcd83f05ee0620117b1528e24e9bb2e12416d1ab65e986c5de80ed66665b89"
+    }
+  ],
+  "continuum_reference": {
+    "tool": "scikit-fem",
+    "version": "11.0.0",
+    "solver": "SciPy1.15.3 Q2 sparse solve",
+    "license": "BSD-3-Clause notices inspected in pinned environment",
+    "checks": 519
+  },
+  "qualified_envelope_reference": "docs/membrane_qualification.md"
+}

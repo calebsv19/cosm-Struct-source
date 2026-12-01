@@ -1,0 +1,18 @@
+#include "proof.h"
+#include "stress.h"
+#include <math.h>
+#include <stdio.h>
+static void pointer(unsigned type,int x){SDL_Event e={0};e.type=type;if(type==SDL_MOUSEMOTION){e.motion.x=x;e.motion.y=225;}else{e.button.button=SDL_BUTTON_LEFT;e.button.x=x;e.button.y=225;}SDL_PushEvent(&e);}
+bool ss_pf_proof(SSPlasticFrameLab *s,int width,double seconds,const char *root,FILE *trace,char capture[4096]){
+ if(s&&s->doc.minimum<0){extern bool ss_pf_cyclic_proof(SSPlasticFrameLab *,int,double,const char *,FILE *,char [4096]);return ss_pf_cyclic_proof(s,width,seconds,root,trace,capture);}
+ if(s&&s->doc.model.corotational){extern bool ss_pf_geometry_proof(SSPlasticFrameLab *,int,double,const char *,FILE *,char [4096]);return ss_pf_geometry_proof(s,width,seconds,root,trace,capture);}
+ if(s&&s->doc.progressive){extern bool ss_pf_progressive_proof(SSPlasticFrameLab *,int,double,const char *,FILE *,char [4096]);return ss_pf_progressive_proof(s,width,seconds,root,trace,capture);}
+ if(s&&s->doc.joint_failure){extern bool ss_pf_jfailure_proof(SSPlasticFrameLab *,int,double,const char *,FILE *,char [4096]);return ss_pf_jfailure_proof(s,width,seconds,root,trace,capture);}
+ if(s&&s->doc.joint_compare){extern bool ss_pf_joint_proof(SSPlasticFrameLab *,int,double,const char *,FILE *,char [4096]);return ss_pf_joint_proof(s,width,seconds,root,trace,capture);}
+ if(s&&s->doc.motion){extern bool ss_pf_motion_proof(SSPlasticFrameLab *,int,double,const char *,FILE *,char [4096]);return ss_pf_motion_proof(s,width,seconds,root,trace,capture);}
+ if(!s)return false;static int previous=-1;static bool captures[3];int phase=seconds<.4?0:seconds<2.4?1:seconds<3?2:seconds<5?3:seconds<5.8?4:5,start=width-345;
+ if(phase!=previous){if(phase==1)pointer(SDL_MOUSEBUTTONDOWN,start);if(phase==2){pointer(SDL_MOUSEMOTION,start+285);pointer(SDL_MOUSEBUTTONUP,start+285);}if(phase==3)pointer(SDL_MOUSEBUTTONDOWN,start+285);if(phase==4){pointer(SDL_MOUSEMOTION,start);pointer(SDL_MOUSEBUTTONUP,start);}if(phase==5){SDL_Event e={0};e.type=SDL_KEYDOWN;e.key.keysym.sym=SDLK_r;SDL_PushEvent(&e);}previous=phase;}
+ if(phase==1||phase==3){double t=fmin(1,(seconds-(phase==1?.4:3))/2);int x=start+(int)(285*(phase==1?t:1-t));if(!s->slider)pointer(SDL_MOUSEBUTTONDOWN,x);pointer(SDL_MOUSEMOTION,x);}
+ double q=0,u=0;for(size_t p=0;p<2*s->doc.model.members*s->doc.model.fibers;p++)q=fmax(q,s->accepted.state.material[p].accumulated_plastic_strain);for(size_t n=0;n<s->doc.model.nodes;n++)u=fmax(u,fabs(s->accepted.state.displacement[3*n]));if(trace)fprintf(trace,"{\"seconds\":%.9g,\"phase\":%d,\"slider\":%s,\"accepted\":%llu,\"requested\":%llu,\"factor\":%.12g,\"sway_m\":%.12g,\"plastic_strain\":%.12g,\"refused\":%u,\"failed\":%s,\"event_dissipation_j\":%.12g,\"brace_axial_pa\":%.12g,\"brace_q\":%.12g,\"strain_threshold\":%.12g,\"failure_factor\":%.12g}\n",seconds,phase,s->slider?"true":"false",(unsigned long long)s->accepted_revision,(unsigned long long)s->requested_revision,s->accepted_factor,u,q,s->refused,s->accepted.failure_reached?"true":"false",s->accepted.event_dissipation_j,ss_pf_stress(&s->doc,&s->accepted,s->doc.failure_member).axial_pa[0],ss_pf_stress(&s->doc,&s->accepted,s->doc.failure_member).plastic_strain,s->doc.failure_plastic_strain,s->accepted.failure_factor);
+ for(unsigned i=0;i<3;i++)if(!captures[i]&&seconds>=(double[]){2.8,5.5,6.2}[i]){captures[i]=true;snprintf(capture,4096,"%s/frame-%u.ppm",root,i);}static bool stress_captured[2];if(s->doc.failure_plastic_strain)for(unsigned i=0;i<2;i++)if(!stress_captured[i]&&seconds>=(double[]){.75,1.45}[i]){stress_captured[i]=true;snprintf(capture,4096,"%s/stress-before-%u.ppm",root,i);}return seconds<6.7;
+}

@@ -1,0 +1,16 @@
+Struct
+Copyright (c) 2026 Caleb S. V.
+
+Struct's first-party source is distributed under the Apache License, Version
+2.0. See LICENSE. The exact bundled core_structural and core_scene build
+inputs have their own LICENSE, NOTICE, and manifest under
+third_party/shared-overlay.
+
+The source build uses the separately obtained public fabriC revisions listed
+in SOURCE.json. Preserve their upstream licenses and notices. fabriC contains
+cJSON, copyright (c) 2009-2017 Dave Gamble and contributors, under the MIT
+License, and separately licensed fonts. See the pinned fabriC NOTICE and
+asset license files for their terms.
+
+SDL2, SDL2_ttf, Vulkan, MoltenVK, and the Khronos validation layer are
+separate native dependencies with their respective upstream terms.

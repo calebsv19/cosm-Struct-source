@@ -1,0 +1,162 @@
+{
+  "schema": "structural_sim_surface_experiment_v1",
+  "title": "Cabinet base | moving weight footprint",
+  "model": {
+    "schema": "structural_sim_model_v1",
+    "profile": "plate_2d",
+    "length_unit": "m",
+    "gravity_m_s2": [
+      0,
+      0,
+      0
+    ],
+    "nodes": [
+      {
+        "id": "a",
+        "x_m": 0,
+        "y_m": 0
+      },
+      {
+        "id": "b",
+        "x_m": 0.9,
+        "y_m": 0
+      },
+      {
+        "id": "c",
+        "x_m": 0.9,
+        "y_m": 0.55
+      },
+      {
+        "id": "d",
+        "x_m": 0,
+        "y_m": 0.55
+      }
+    ],
+    "materials": [],
+    "sections": [],
+    "members": [],
+    "panels": [
+      {
+        "id": "base",
+        "nodes": [
+          "a",
+          "b",
+          "c",
+          "d"
+        ],
+        "material": "board-demo",
+        "thickness_m": 0.018,
+        "divisions_x": 8,
+        "divisions_y": 6,
+        "displacement_limit_m": 0.002
+      }
+    ],
+    "supports": [],
+    "connections": [],
+    "loads": [],
+    "regions": [
+      {
+        "id": "edge0",
+        "panel": "base",
+        "edge": 0,
+        "start": 0,
+        "end": 1
+      },
+      {
+        "id": "edge1",
+        "panel": "base",
+        "edge": 1,
+        "start": 0,
+        "end": 1
+      },
+      {
+        "id": "edge2",
+        "panel": "base",
+        "edge": 2,
+        "start": 0,
+        "end": 1
+      },
+      {
+        "id": "edge3",
+        "panel": "base",
+        "edge": 3,
+        "start": 0,
+        "end": 1
+      }
+    ],
+    "region_supports": [
+      {
+        "id": "support0",
+        "region": "edge0",
+        "dof_mask": 40
+      },
+      {
+        "id": "support1",
+        "region": "edge1",
+        "dof_mask": 24
+      },
+      {
+        "id": "support2",
+        "region": "edge2",
+        "dof_mask": 40
+      },
+      {
+        "id": "support3",
+        "region": "edge3",
+        "dof_mask": 24
+      }
+    ]
+  },
+  "surface": {
+    "panel_id": "base",
+    "patch_size_m": [
+      0.16,
+      0.12
+    ]
+  },
+  "controls": {
+    "force_n": 200,
+    "x": 0.5,
+    "y": 0.5,
+    "maximum_force_n": 1500
+  },
+  "assessment": {
+    "schema": "structural_sim_surface_assessment_v1",
+    "id": "base-sag",
+    "bounds_uv": [
+      0,
+      0,
+      1,
+      1
+    ],
+    "reference_nodes": [
+      "a",
+      "b",
+      "d"
+    ],
+    "deflection_limit_m": 0.002
+  },
+  "material_profiles": [
+    {
+      "id": "board-demo",
+      "name": "Illustrative isotropic board",
+      "source": "examples/cabinet_base_experiment.json",
+      "notes": "Retained demonstration properties; not calibrated plywood, a product grade or a wood failure model.",
+      "law": "isotropic_plate_elastic",
+      "properties": {
+        "youngs_modulus_pa": 8000000000.0,
+        "poisson_ratio": 0.25,
+        "density_kg_m3": 650,
+        "allowable_tension_pa": 20000000.0,
+        "allowable_compression_pa": 15000000.0,
+        "allowable_shear_pa": 3000000.0
+      }
+    }
+  ],
+  "material_assignments": [
+    {
+      "target": "base",
+      "profile": "board-demo"
+    }
+  ]
+}

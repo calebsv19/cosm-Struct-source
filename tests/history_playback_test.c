@@ -1,0 +1,25 @@
+#include "../src/desktop/history_controls.h"
+#include "../src/render/history.h"
+#include <assert.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+static unsigned checks;
+#define CHECK(x) do{checks++;assert(x);}while(0)
+int main(int argc,char **argv){assert(argc==2);FILE *f=fopen(argv[1],"rb");assert(f);fseek(f,0,SEEK_END);long n=ftell(f);rewind(f);char *bytes=malloc((size_t)n+1);assert(bytes);assert(fread(bytes,1,(size_t)n,f)==(size_t)n);bytes[n]=0;fclose(f);SSWorkbenchView a,b;ss_workbench_view_init(&a);ss_workbench_view_init(&b);SSInspection sa={0},sb={0};CHECK(ss_history_replace(&a.history,&sa,bytes,(size_t)n));CHECK(ss_history_replace(&b.history,&sb,bytes,(size_t)n));ss_workbench_sync(&a,&sa,1120,680);ss_workbench_sync(&b,&sb,1120,680);double zoom=a.view.camera.zoom,pan=a.view.camera.pan_x;int count=cJSON_GetArraySize(cJSON_GetObjectItemCaseSensitive(a.history.root,"frames"));CHECK(count>=2);const cJSON *state=cJSON_GetObjectItemCaseSensitive(cJSON_GetArrayItem(cJSON_GetObjectItemCaseSensitive(a.history.root,"frames"),count-1),"state");double end=cJSON_GetObjectItemCaseSensitive(state,"time_s")->valuedouble;
+ a.history.playing=b.history.playing=true;ss_history_advance(&a.history,&sa,end*1.01);for(int i=0;i<100;i++)ss_history_advance(&b.history,&sb,end*1.01/100);CHECK(a.history.selected==b.history.selected&&a.history.selected==(unsigned)count-1);CHECK(!a.history.playing&&!b.history.playing);char *one=cJSON_PrintUnformatted(sa.root),*two=cJSON_PrintUnformatted(sb.root);CHECK(!strcmp(one,two));free(one);free(two);ss_workbench_sync(&a,&sa,1120,680);CHECK(a.view.camera.zoom==zoom&&a.view.camera.pan_x==pan);
+ SDL_Event e={0};e.type=SDL_KEYDOWN;e.key.keysym.sym=SDLK_LEFT;CHECK(ss_history_event(&a,&sa,&e));CHECK(a.history.selected==(unsigned)count-2);e.key.keysym.sym=SDLK_SPACE;CHECK(ss_history_event(&a,&sa,&e));CHECK(a.history.playing);e.key.keysym.sym=SDLK_END;CHECK(ss_history_event(&a,&sa,&e));CHECK(!a.history.playing&&a.history.selected==(unsigned)count-1);e.key.keysym.sym=SDLK_s;CHECK(ss_history_event(&a,&sa,&e));CHECK(!a.history.shared);e.key.keysym.sym=SDLK_RIGHTBRACKET;CHECK(ss_history_event(&a,&sa,&e));CHECK(a.physical.quantity==1);unsigned generation=sa.generation;CHECK(!ss_history_replace(&a.history,&sa,"{}",2));CHECK(sa.generation==generation&&a.history.root);CHECK(!ss_history_show(&a.history,&sa,999999));CHECK(sa.generation==generation);a.history.playing=true;double cursor=a.history.cursor;CHECK(!ss_history_advance(&a.history,&sa,-1)&&a.history.cursor==cursor);
+ e=(SDL_Event){0};e.type=SDL_MOUSEBUTTONDOWN;e.button.button=SDL_BUTTON_LEFT;e.button.x=24;e.button.y=(int)(a.view.height+SS_VIEW_BOTTOM-90);CHECK(ss_history_event(&a,&sa,&e));CHECK(a.history.selected==0);e.type=SDL_KEYDOWN;e.key.keysym.sym=SDLK_END;CHECK(ss_history_event(&a,&sa,&e));a.physical.quantity=9;const cJSON *points=cJSON_GetObjectItemCaseSensitive(cJSON_GetObjectItemCaseSensitive(cJSON_GetObjectItemCaseSensitive(sa.root,"dynamic"),"inspection"),"points"),*point=NULL;bool picked=false;cJSON_ArrayForEach(point,points){bool valid;(void)ss_history_value(point,9,&valid);if(!valid)continue;float x,y;SSPoint p={cJSON_GetObjectItemCaseSensitive(point,"x_m")->valuedouble,cJSON_GetObjectItemCaseSensitive(point,"y_m")->valuedouble};if(!ss_view_project(&a.view,p,&x,&y))continue;e=(SDL_Event){0};e.type=SDL_MOUSEBUTTONDOWN;e.button.button=SDL_BUTTON_LEFT;e.button.x=(int)x;e.button.y=(int)y;picked=ss_history_event(&a,&sa,&e)&&a.selection.id[0];if(picked)break;}CHECK(picked);CHECK(a.view.camera.zoom==zoom&&a.view.camera.pan_x==pan);
+ /* Malformed physical vectors must refuse before any renderer access. */
+ for(unsigned bad=0;bad<4;bad++){
+  cJSON *copy=cJSON_Duplicate(a.history.root,1),*frame=cJSON_GetArrayItem(cJSON_GetObjectItemCaseSensitive(copy,"frames"),0),*inspection=cJSON_GetObjectItemCaseSensitive(frame,"inspection"),*point=cJSON_GetArrayItem(cJSON_GetObjectItemCaseSensitive(inspection,"points"),0);
+  if(bad==0)cJSON_DeleteItemFromObjectCaseSensitive(point,"u");
+  if(bad==1)cJSON_ReplaceItemInObjectCaseSensitive(point,"components",cJSON_CreateNumber(-1));
+  if(bad==2)cJSON_ReplaceItemInObjectCaseSensitive(point,"kind",cJSON_CreateString("node"));
+  if(bad==3)cJSON_ReplaceItemInObjectCaseSensitive(inspection,"points",cJSON_CreateObject());
+  char *invalid=ss_history_print(copy);unsigned saved=sa.generation,selected=a.history.selected;
+  CHECK(invalid&&!ss_history_replace(&a.history,&sa,invalid,strlen(invalid)));
+  CHECK(sa.generation==saved&&a.history.selected==selected);
+  free(invalid);cJSON_Delete(copy);
+ }
+ KitRenderContext ctx;CHECK(kit_render_context_init(&ctx,KIT_RENDER_BACKEND_NULL,CORE_THEME_PRESET_DARK_DEFAULT,CORE_FONT_PRESET_DAW_DEFAULT).code==CORE_OK);a.physical.results=true;for(unsigned q=0;q<24;q++){a.physical.quantity=q;CHECK(ss_shell_draw_view(&ctx,&sa,&a,1120,680));}kit_render_context_shutdown(&ctx);ss_history_destroy(&a.history);ss_history_destroy(&b.history);ss_inspection_destroy(&sa);ss_inspection_destroy(&sb);free(bytes);printf("SS7 saved playback: %u checks passed\n",checks);return 0;}

@@ -1,0 +1,149 @@
+{
+  "schema": "structural_sim_spatial_model_v1",
+  "profile": "frame_3d",
+  "coordinate_system": "right_handed_z_up_meters",
+  "length_unit": "m",
+  "gravity_m_s2": [
+    0,
+    0,
+    0
+  ],
+  "nodes": [
+    {
+      "id": "a",
+      "xyz_m": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "b",
+      "xyz_m": [
+        2,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "c",
+      "xyz_m": [
+        2,
+        0,
+        0
+      ]
+    }
+  ],
+  "materials": [
+    {
+      "id": "mat",
+      "youngs_modulus_pa": 10000000000.0,
+      "shear_modulus_pa": 4000000000.0,
+      "poisson_ratio": 0.25,
+      "density_kg_m3": 600,
+      "allowable_tension_pa": 10000000.0,
+      "allowable_compression_pa": 10000000.0,
+      "allowable_shear_pa": 1000000.0
+    }
+  ],
+  "sections": [
+    {
+      "id": "sec",
+      "area_m2": 0.02,
+      "iy_m4": 6.666e-05,
+      "iz_m4": 1.666e-05,
+      "torsion_j_m4": 4.58e-05,
+      "extreme_y_m": 0.05,
+      "extreme_z_m": 0.1,
+      "shear_area_y_m2": 0.013333333333333334,
+      "shear_area_z_m2": 0.013333333333333334,
+      "torsion_modulus_m3": 0.0005
+    }
+  ],
+  "members": [
+    {
+      "id": "beam",
+      "node_a": "a",
+      "node_b": "b",
+      "material": "mat",
+      "section": "sec",
+      "local_y_hint": [
+        0,
+        1,
+        0
+      ],
+      "release_a": 0,
+      "release_b": 0,
+      "deflection_limit_m": 0.01
+    }
+  ],
+  "panels": [],
+  "supports": [
+    {
+      "id": "anchor",
+      "node": "a",
+      "dof_mask": 63
+    }
+  ],
+  "loads": [
+    {
+      "id": "tip",
+      "target": "c",
+      "kind": 0,
+      "local": 0,
+      "values": [
+        100,
+        -1000,
+        -700,
+        100,
+        30,
+        20
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "joint",
+      "node_a": "b",
+      "node_b": "c",
+      "kind": 1,
+      "dof_mask": 63,
+      "axis_x": [
+        1,
+        0,
+        0
+      ],
+      "local_y_hint": [
+        0,
+        1,
+        0
+      ],
+      "offset_a_m": [
+        0,
+        0,
+        0
+      ],
+      "offset_b_m": [
+        0,
+        0,
+        0
+      ],
+      "stiffness": [
+        1000000.0,
+        2000000.0,
+        3000000.0,
+        40000.0,
+        50000.0,
+        60000.0
+      ],
+      "force_limits": [
+        1000,
+        1000,
+        1000,
+        1000,
+        1000,
+        1000
+      ]
+    }
+  ]
+}

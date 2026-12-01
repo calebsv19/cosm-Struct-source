@@ -1,0 +1,56 @@
+{
+  "schema": "structural_sim_dynamic_run_v1",
+  "request_id": "ss7_cantilever_nodal_base",
+  "model_path": "examples/cantilever_nodal.json",
+  "model_sha256": "f79eea318cb58c494b4c2efc8dc996bbd1f4300d6c23adce0fea1bb9e08475fc",
+  "config": {
+    "period": {
+      "numerator": 1,
+      "denominator": 10000
+    },
+    "steps": 400,
+    "history": {
+      "knots": [
+        {
+          "time_s": 0,
+          "value": 0
+        },
+        {
+          "time_s": 0.04,
+          "value": 0
+        }
+      ],
+      "outside": "hold"
+    },
+    "damping": {
+      "alpha_m": 0.3,
+      "beta_k": 1e-06
+    },
+    "support_motions": [
+      {
+        "support_id": "*",
+        "component": 1,
+        "history": {
+          "knots": [
+            {
+              "time_s": 0,
+              "value": 0
+            },
+            {
+              "time_s": 0.02,
+              "value": 0.001
+            },
+            {
+              "time_s": 0.04,
+              "value": 0
+            }
+          ],
+          "interpolation": "smooth",
+          "outside": "hold"
+        }
+      }
+    ]
+  },
+  "sample_every": 2,
+  "segment_steps": 16
+}

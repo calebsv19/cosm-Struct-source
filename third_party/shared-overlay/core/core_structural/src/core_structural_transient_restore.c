@@ -1,0 +1,23 @@
+#include "core_structural_transient_internal.h"
+#include <math.h>
+#include <float.h>
+static bool near(double a,double b){return isfinite(a)&&isfinite(b)&&fabs(a-b)<=1e-12+1e-8*(fabs(a)+fabs(b));}
+CoreStructuralStatus core_structural_transient_restore(CoreStructuralTransient *o,const CoreStructuralTransientState *state,CoreStructuralDiagnostic *d){
+    if(!o||!state)return cs_diagnostic(d,CORE_STRUCTURAL_INVALID_ARGUMENT,NULL,"Missing checkpoint owner/state");const CoreStructuralDynamicView *v=core_structural_dynamic_view(o->system);size_t n=v->free_coordinates;
+    if(state->tick>o->settings.maximum_steps||state->physical.coordinates!=n||(!isfinite(state->physical.time)||fabs(state->physical.time-(o->origin+state->tick*o->settings.dt_s))>4*DBL_EPSILON*fmax(fabs(o->origin+state->tick*o->settings.dt_s),DBL_MIN))||!isfinite(state->load_factor))return cs_diagnostic(d,CORE_STRUCTURAL_INVALID_ARGUMENT,NULL,"Checkpoint time/tick/coordinate mismatch");
+    const double *metrics[]={&state->external_work_j,&state->dissipated_work_j,&state->energy_balance_j,&state->full_strain_energy_j,&state->full_kinetic_energy_j,&state->applied_work_j,&state->support_work_j,&state->full_dissipated_work_j,&state->support_quadrature_defect_j,&state->full_energy_balance_j,&state->physical.relative_residual,&state->physical.damping_power_w};for(size_t i=0;i<12;i++)if(!isfinite(*metrics[i]))return cs_diagnostic(d,CORE_STRUCTURAL_INVALID_ARGUMENT,NULL,"Nonfinite checkpoint diagnostic/work");
+    if(state->dissipated_work_j<0||state->full_dissipated_work_j<0||state->physical.relative_residual<0||state->physical.relative_residual>1e-10)return cs_diagnostic(d,CORE_STRUCTURAL_INVALID_ARGUMENT,NULL,"Invalid checkpoint passivity/residual");
+    double force[CORE_STRUCTURAL_TRANSIENT_FREE];CoreStructuralStatus s=st_motion_force(o,state->physical.time,state->load_factor,force,d);if(s!=CORE_STRUCTURAL_OK)return s;double kinetic=0,strain=0,power=0,rnorm=0,snorm=0;
+    for(size_t i=0;i<n;i++){
+        if(!isfinite(state->physical.u[i])||!isfinite(state->physical.v[i])||!isfinite(state->physical.a[i]))return cs_diagnostic(d,CORE_STRUCTURAL_INVALID_ARGUMENT,NULL,"Nonfinite checkpoint state");double r=-force[i],scale=fabs(force[i]);
+        for(size_t j=0;j<n;j++){double ma=v->mass[i*n+j]*state->physical.a[j],ku=v->stiffness[i*n+j]*state->physical.u[j],cv=o->c[i*n+j]*state->physical.v[j];r+=ma+ku+cv;scale+=fabs(ma)+fabs(ku)+fabs(cv);strain+=.5*state->physical.u[i]*v->stiffness[i*n+j]*state->physical.u[j];kinetic+=.5*state->physical.v[i]*v->mass[i*n+j]*state->physical.v[j];power+=state->physical.v[i]*o->c[i*n+j]*state->physical.v[j];}rnorm=hypot(rnorm,r);snorm=hypot(snorm,scale);
+    }
+    double balance=kinetic+strain-o->initial_energy+state->dissipated_work_j-state->external_work_j;
+    if(!isfinite(rnorm)||rnorm/fmax(snorm,1e-300)>1e-10||!near(kinetic,state->physical.kinetic_energy_j)||!near(strain,state->physical.strain_energy_j)||!near(power,state->physical.damping_power_w)||!(v->spatial?fabs(balance-state->energy_balance_j)<=1e-12+1e-8*(fabs(kinetic)+fabs(strain)+o->initial_energy+fabs(state->external_work_j)+state->dissipated_work_j):near(balance,state->energy_balance_j))||fabs(balance)>1e-12+1e-8*(fabs(kinetic)+fabs(strain)+o->initial_energy+fabs(state->external_work_j)+state->dissipated_work_j))return cs_diagnostic(d,CORE_STRUCTURAL_INVALID_ARGUMENT,NULL,"Checkpoint dynamic equilibrium/energy mismatch");
+    CoreStructuralTransientForces full;s=st_forces(o,state,&full,d);if(s!=CORE_STRUCTURAL_OK)return s;double ke=0,se=0;
+    for(size_t i=0;i<full.count;i++){se+=.5*full.u[i]*full.elastic[i];for(size_t j=0;j<full.count;j++)ke+=.5*full.v[i]*o->full_m[i*full.count+j]*full.v[j];}
+    balance=ke+se-o->full_initial_energy+state->full_dissipated_work_j-state->applied_work_j-state->support_work_j;double defect=balance-state->support_quadrature_defect_j;
+    if(!near(ke,state->full_kinetic_energy_j)||!near(se,state->full_strain_energy_j)||!(v->spatial?fabs(balance-state->full_energy_balance_j)<=1e-12+1e-8*(fabs(ke)+fabs(se)+o->full_initial_energy+state->full_dissipated_work_j+fabs(state->applied_work_j)+fabs(state->support_work_j)):near(balance,state->full_energy_balance_j))||fabs(defect)>1e-12+1e-8*(fabs(ke)+fabs(se)+o->full_initial_energy+state->full_dissipated_work_j+fabs(state->applied_work_j)+fabs(state->support_work_j)+fabs(state->support_quadrature_defect_j)))return cs_diagnostic(d,CORE_STRUCTURAL_INVALID_ARGUMENT,NULL,"Checkpoint full support-work balance mismatch");
+    if(o->validate_candidate){s=o->validate_candidate(o,state,d);if(s!=CORE_STRUCTURAL_OK)return s;}
+    o->accepted=*state;return CORE_STRUCTURAL_OK;
+}

@@ -1,0 +1,1 @@
+{"entities":["synthetic_bay"],"geometry":{"description":"Synthetic reference only, not actual101 geometry"},"reference":{"frame":"Local +X inward, +Y along rails, +Z up","geometry_basis":"Synthetic bay inspired by a cabinet load path; not registered to actual101 or fabrication geometry","id":"synthetic_mounting_bay","revision":"1"},"schema":"structural_sim_geometry_reference_v1"}

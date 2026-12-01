@@ -1,0 +1,14 @@
+#include "../src/spatial_view/view.h"
+#include <assert.h>
+#include <math.h>
+#include <stdlib.h>
+#include <stdio.h>
+#include <string.h>
+static void key(S3View *v,SDL_Keycode k){SDL_Event e={0};e.type=SDL_KEYDOWN;e.key.keysym.sym=k;assert(s3_event(v,&e));}
+static char *load(const char *path,size_t *size){FILE *f=fopen(path,"rb");assert(f);assert(fseek(f,0,SEEK_END)==0);long n=ftell(f);assert(n>0);rewind(f);char *s=malloc((size_t)n+1);assert(s);assert(fread(s,1,(size_t)n,f)==(size_t)n);fclose(f);s[n]=0;*size=(size_t)n;return s;}
+int main(int argc,char **argv){assert(argc==2);size_t n;char *bytes=load(argv[1],&n);S3View v;s3_init(&v);assert(s3_replace(&v,bytes,n));assert(s3_thermal(v.root));v.x=16;v.y=96;v.w=830;v.h=534;v.ready=true;assert(s3_fit(&v));CoreViewport3DState camera=v.camera;cJSON *accepted=v.root;
+ assert(v.frame==0);key(&v,SDLK_LEFT);assert(v.frame==0);key(&v,SDLK_RIGHT);assert(v.frame==1);char text[256];s3_thermal_label(&v,text,sizeof(text));assert(strstr(text,"sample 20")&&strstr(text,"200/1 s")&&strstr(text,"quasi-static"));key(&v,SDLK_HOME);assert(v.frame==0);key(&v,SDLK_SPACE);assert(v.playing);s3_advance(&v,199.9);assert(v.frame==0);s3_advance(&v,.2);assert(v.frame==1);s3_advance(&v,NAN);assert(v.frame==1);s3_advance(&v,-1);assert(v.frame==1);s3_advance(&v,400);assert(v.frame==3&&!v.playing);key(&v,SDLK_SPACE);assert(v.frame==0&&v.playing);key(&v,SDLK_SPACE);assert(!v.playing);key(&v,SDLK_END);key(&v,SDLK_RIGHT);assert(v.frame==3);key(&v,SDLK_PAGEUP);assert(v.frame==2);key(&v,SDLK_PAGEDOWN);assert(v.frame==3);
+ SDL_Event e={0};e.type=SDL_MOUSEBUTTONDOWN;e.button.button=SDL_BUTTON_LEFT;e.button.x=(int)(v.x+v.w/3);e.button.y=(int)(v.y+v.h+62);s3_event(&v,&e);assert(v.frame==1);assert(!memcmp(&camera,&v.camera,sizeof(camera)));
+ assert(!s3_replace(&v,"{}",2));assert(v.root==accepted&&v.frame==1);cJSON *bad=cJSON_Duplicate(v.root,1);cJSON *f=cJSON_GetArrayItem(cJSON_GetObjectItemCaseSensitive(bad,"frames"),1);cJSON *t=cJSON_GetObjectItemCaseSensitive(f,"thermal_sample");cJSON_SetNumberValue(cJSON_GetObjectItemCaseSensitive(t,"sample"),0);char *raw=cJSON_PrintUnformatted(bad);assert(!s3_replace(&v,raw,strlen(raw)));assert(v.root==accepted&&v.frame==1);free(raw);cJSON_Delete(bad);
+ bad=cJSON_Duplicate(v.root,1);cJSON_AddNumberToObject(bad,"initial_sample",1);raw=cJSON_PrintUnformatted(bad);assert(!s3_replace(&v,raw,strlen(raw)));free(raw);cJSON_ReplaceItemInObjectCaseSensitive(bad,"initial_sample",cJSON_CreateNumber(40));raw=cJSON_PrintUnformatted(bad);assert(s3_replace(&v,raw,strlen(raw)));assert(v.frame==2&&v.cursor==400&&!v.playing);free(raw);cJSON_Delete(bad);
+ cJSON *r=s3_readback(&v);assert(cJSON_IsFalse(cJSON_GetObjectItemCaseSensitive(r,"physical_time_advance")));assert(cJSON_Compare(s3_frame(&v),cJSON_GetObjectItemCaseSensitive(r,"frame"),1));cJSON_Delete(r);s3_destroy(&v);free(bytes);puts("Thermal native navigation/playback/exact labels/rollback PASS");return 0;}

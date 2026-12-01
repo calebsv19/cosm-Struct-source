@@ -1,0 +1,118 @@
+{
+  "schema": "structural_sim_plastic_frame_experiment_v1",
+  "title": "Semi-rigid joints | compare load paths",
+  "nodes": [
+    {
+      "id": "base-left",
+      "x_m": 0,
+      "y_m": 0,
+      "fixed": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "id": "base-right",
+      "x_m": 2,
+      "y_m": 0,
+      "fixed": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "id": "top-left",
+      "x_m": 0,
+      "y_m": 2,
+      "fixed": [
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "id": "top-right",
+      "x_m": 2,
+      "y_m": 2,
+      "fixed": [
+        false,
+        false,
+        false
+      ]
+    }
+  ],
+  "members": [
+    {
+      "id": "left-column",
+      "node_a": "base-left",
+      "node_b": "top-left",
+      "width_m": 0.05,
+      "height_m": 0.08
+    },
+    {
+      "id": "roof",
+      "node_a": "top-left",
+      "node_b": "top-right",
+      "width_m": 0.05,
+      "height_m": 0.08
+    },
+    {
+      "id": "right-column",
+      "node_a": "base-right",
+      "node_b": "top-right",
+      "width_m": 0.05,
+      "height_m": 0.08
+    }
+  ],
+  "material_profiles": [
+    {
+      "id": "steel-frame-demo",
+      "name": "Illustrative steel | 80 MPa yield",
+      "source": "shared/core/core_structural/UNIAXIAL.md",
+      "notes": "Illustrative E/Y/H; member removal is prescribed by scenario, not calibrated steel fracture.",
+      "law": "uniaxial_isotropic_hardening",
+      "properties": {
+        "youngs_modulus_pa": 200000000000.0,
+        "yield_stress_pa": 80000000,
+        "hardening_modulus_pa": 5000000000.0,
+        "reference_temperature_k": 293.15,
+        "expansion_per_k": 1.2e-05
+      }
+    }
+  ],
+  "material_assignments": [
+    {
+      "target": "left-column",
+      "profile": "steel-frame-demo"
+    },
+    {
+      "target": "roof",
+      "profile": "steel-frame-demo"
+    },
+    {
+      "target": "right-column",
+      "profile": "steel-frame-demo"
+    }
+  ],
+  "loads": [
+    {
+      "node": "top-right",
+      "fx_n": 8000,
+      "fy_n": -2666.6666666666665,
+      "mz_nm": 0
+    }
+  ],
+  "controls": {
+    "load_factor": 0,
+    "maximum_load_factor": 1
+  },
+  "joint_comparison": {
+    "member": "roof",
+    "moderate_nm_per_rad": 200000,
+    "flexible_nm_per_rad": 20000,
+    "source": "Illustrative reversible rotational springs; not measured connection data",
+    "notes": "Both roof ends have exact shared translations and independent beam-end rotations. Compare rigid, moderate and flexible under identical load history; no joint failure."
+  }
+}

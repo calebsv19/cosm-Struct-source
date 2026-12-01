@@ -1,0 +1,56 @@
+{
+  "schema": "structural_sim_dynamic_run_v1",
+  "request_id": "ss7_plate_shelf_patch_base",
+  "model_path": "examples/dynamic_plate_model.json",
+  "model_sha256": "f03bc5bd43d885f740da2ce34da9a0156b2527c068b64ff77676cb5685abf1c1",
+  "config": {
+    "period": {
+      "numerator": 1,
+      "denominator": 10000
+    },
+    "steps": 400,
+    "history": {
+      "knots": [
+        {
+          "time_s": 0,
+          "value": 0
+        },
+        {
+          "time_s": 0.04,
+          "value": 0
+        }
+      ],
+      "outside": "hold"
+    },
+    "damping": {
+      "alpha_m": 0.3,
+      "beta_k": 1e-06
+    },
+    "support_motions": [
+      {
+        "support_id": "*",
+        "component": 0,
+        "history": {
+          "knots": [
+            {
+              "time_s": 0,
+              "value": 0
+            },
+            {
+              "time_s": 0.02,
+              "value": 0.001
+            },
+            {
+              "time_s": 0.04,
+              "value": 0
+            }
+          ],
+          "interpolation": "smooth",
+          "outside": "hold"
+        }
+      }
+    ]
+  },
+  "sample_every": 2,
+  "segment_steps": 16
+}

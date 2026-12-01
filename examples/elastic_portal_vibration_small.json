@@ -1,0 +1,256 @@
+{
+  "schema": "structural_sim_elastic_vibration_experiment_v1",
+  "title": "Portal | harmonic sway and ring-down",
+  "frame": {
+    "schema": "structural_sim_plastic_frame_experiment_v1",
+    "title": "Held compression | elastic portal",
+    "nodes": [
+      {
+        "id": "base-left",
+        "x_m": 0,
+        "y_m": 0,
+        "fixed": [
+          true,
+          true,
+          true
+        ]
+      },
+      {
+        "id": "left-low",
+        "x_m": 0,
+        "y_m": 0.6666666666666666,
+        "fixed": [
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "id": "left-high",
+        "x_m": 0,
+        "y_m": 1.3333333333333333,
+        "fixed": [
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "id": "top-left",
+        "x_m": 0,
+        "y_m": 2,
+        "fixed": [
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "id": "roof-mid",
+        "x_m": 1,
+        "y_m": 2,
+        "fixed": [
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "id": "top-right",
+        "x_m": 2,
+        "y_m": 2,
+        "fixed": [
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "id": "right-high",
+        "x_m": 2,
+        "y_m": 1.3333333333333333,
+        "fixed": [
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "id": "right-low",
+        "x_m": 2,
+        "y_m": 0.6666666666666666,
+        "fixed": [
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "id": "base-right",
+        "x_m": 2,
+        "y_m": 0,
+        "fixed": [
+          true,
+          true,
+          true
+        ]
+      }
+    ],
+    "members": [
+      {
+        "id": "member-1",
+        "node_a": "base-left",
+        "node_b": "left-low",
+        "width_m": 0.05,
+        "height_m": 0.02
+      },
+      {
+        "id": "member-2",
+        "node_a": "left-low",
+        "node_b": "left-high",
+        "width_m": 0.05,
+        "height_m": 0.02
+      },
+      {
+        "id": "member-3",
+        "node_a": "left-high",
+        "node_b": "top-left",
+        "width_m": 0.05,
+        "height_m": 0.02
+      },
+      {
+        "id": "member-4",
+        "node_a": "top-left",
+        "node_b": "roof-mid",
+        "width_m": 0.05,
+        "height_m": 0.02
+      },
+      {
+        "id": "member-5",
+        "node_a": "roof-mid",
+        "node_b": "top-right",
+        "width_m": 0.05,
+        "height_m": 0.02
+      },
+      {
+        "id": "member-6",
+        "node_a": "top-right",
+        "node_b": "right-high",
+        "width_m": 0.05,
+        "height_m": 0.02
+      },
+      {
+        "id": "member-7",
+        "node_a": "right-high",
+        "node_b": "right-low",
+        "width_m": 0.05,
+        "height_m": 0.02
+      },
+      {
+        "id": "member-8",
+        "node_a": "right-low",
+        "node_b": "base-right",
+        "width_m": 0.05,
+        "height_m": 0.02
+      }
+    ],
+    "material_profiles": [
+      {
+        "id": "illustrative-elastic",
+        "name": "Illustrative elastic reference steel",
+        "source": "docs/portal_forcing_qualification.md",
+        "notes": "Assigned reference properties; not calibrated product data.",
+        "law": "uniaxial_isotropic_hardening",
+        "properties": {
+          "youngs_modulus_pa": 200000000000.0,
+          "yield_stress_pa": 1000000000.0,
+          "hardening_modulus_pa": 5000000000.0,
+          "reference_temperature_k": 293.15,
+          "expansion_per_k": 1.2e-05
+        }
+      }
+    ],
+    "material_assignments": [
+      {
+        "target": "member-1",
+        "profile": "illustrative-elastic"
+      },
+      {
+        "target": "member-2",
+        "profile": "illustrative-elastic"
+      },
+      {
+        "target": "member-3",
+        "profile": "illustrative-elastic"
+      },
+      {
+        "target": "member-4",
+        "profile": "illustrative-elastic"
+      },
+      {
+        "target": "member-5",
+        "profile": "illustrative-elastic"
+      },
+      {
+        "target": "member-6",
+        "profile": "illustrative-elastic"
+      },
+      {
+        "target": "member-7",
+        "profile": "illustrative-elastic"
+      },
+      {
+        "target": "member-8",
+        "profile": "illustrative-elastic"
+      }
+    ],
+    "loads": [
+      {
+        "node": "top-left",
+        "fx_n": 0,
+        "fy_n": -300,
+        "mz_nm": 0
+      },
+      {
+        "node": "top-right",
+        "fx_n": 0,
+        "fy_n": -300,
+        "mz_nm": 0
+      }
+    ],
+    "controls": {
+      "load_factor": 1,
+      "maximum_load_factor": 1
+    },
+    "geometry": {
+      "formulation": "corotational",
+      "maximum_chord_rotation_rad": 0.75
+    }
+  },
+  "dynamics": {
+    "dt_s": 0.0005,
+    "duration_s": 1,
+    "alpha_m_per_s": 8,
+    "density_kg_m3": 7850,
+    "sample_every_ticks": 20
+  },
+  "excitation": {
+    "kind": "sine",
+    "frequency_hz": 3.637468947,
+    "force_until_s": 0.5,
+    "nodal_amplitudes": [
+      {
+        "node": "top-left",
+        "fx_n": 0.002,
+        "fy_n": 0,
+        "mz_nm": 0
+      },
+      {
+        "node": "top-right",
+        "fx_n": 0.002,
+        "fy_n": 0,
+        "mz_nm": 0
+      }
+    ]
+  }
+}

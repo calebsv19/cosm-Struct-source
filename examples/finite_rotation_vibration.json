@@ -1,0 +1,16 @@
+{
+  "schema": "structural_sim_vibration_qualification_recipe_v1",
+  "title": "Intact elastic cantilever | static pull and damped release",
+  "support": "cantilever",
+  "members": 8,
+  "length_m": 2,
+  "width_m": 0.05,
+  "height_m": 0.02,
+  "density_kg_m3": 7850,
+  "seed_peak_lateral_m": 0.0001,
+  "dt_s": 0.0005,
+  "duration_s": 0.5,
+  "alpha_m_per_s": 8,
+  "reference_rotation_rad": 0,
+  "notes": "Headless qualification recipe, not a native/MCP scene. The runner derives a first-mode elastic static pull from independent K/M, releases the force at zero velocity and uses the public intact-vibration owner. Existing fixed-reference diagonal inertia; no joint/member failure or UI. Physical/material constants are frozen by tests/frame_vibration_contract.json."
+}

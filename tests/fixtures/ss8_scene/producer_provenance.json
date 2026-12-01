@@ -1,0 +1,9 @@
+{
+  "producer": "agent_scene_tool",
+  "producer_sha256": "99343d4918f4501eba597a2dd389e74de4d545425e1e864832c8a2959c00a355",
+  "request_sha256": "3fed41be67375a65e67bf2df1589875c6aa5c338876feadc5671291f0c4cb240",
+  "authoring_sha256": "1de3c2b6fd6655789f4d3564fbc21ce57e745910b6961d16b5724df92312dbb9",
+  "scene_id": "ss8_structural_mapping",
+  "determinism_check": true,
+  "package": "unchanged core_scene_compile0.8.0 publication with typed SculptScenePackage descriptor; native verifier pins expected bundle"
+}

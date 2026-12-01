@@ -1,0 +1,53 @@
+{
+  "schema": "portal_harmonic_forcing_v1",
+  "model": "3/2/3 fixed-base portal; same assigned section/diagonal inertia as convergence checkpoint",
+  "held_n_per_corner": 300,
+  "matrix": {
+    "frequency_ratios": [
+      0.8,
+      1.0,
+      1.2
+    ],
+    "alpha_per_s": [
+      0,
+      8
+    ],
+    "dt_s": [
+      0.0005,
+      0.00025
+    ],
+    "duration_s": 1,
+    "static_modal_amplitude_m": 2e-07,
+    "cutoff_time_s": 0.5,
+    "cutoff_ratios": [
+      1.0
+    ]
+  },
+  "tolerances": {
+    "history_absolute": 2e-10,
+    "history_over_static_amplitude": 0.01,
+    "analytic_finest_over_static_amplitude": 0.01,
+    "timestep_ratio": 0.5,
+    "timestep_floor": 0.0005,
+    "energy_absolute_j": 1e-12,
+    "energy_relative": 0.005,
+    "force_moment_absolute": 0.0001,
+    "work_absolute_j": 1e-12,
+    "work_relative": 1e-08,
+    "steady_transfer_relative": 0.01,
+    "forced_passive_alpha": 8
+  },
+  "references": [
+    "Independent loaded energy/AD equilibrium and K/diagonal M mode reused from portal convergence",
+    "Independent scalar forced Newmark plus closed-form zero-initial-state sine response, including exact undamped resonance limit",
+    "Analytic transient retained; particular harmonic fit subtracts the declared homogeneous transient and is not a measured steady-state claim",
+    "Forcing work uses trapezoidal endpoint forces and accepted displacement; incremental energy subtracts held-load potential"
+  ],
+  "controls": [
+    "12 continuous sine histories plus4 cutoff/ring-down histories, all ticks verified",
+    "Same force endpoint after cancellation retries exactly; state, canonical points, held vector and caller output remain atomic",
+    "NaN/unused-coordinate/stale/overload/yield refusal remains atomic",
+    "Legacy unforced/held histories exact; core strict/sanitizer and full strict app gates"
+  ],
+  "stop": "Bounded elastic forcing only; no changed inertia, changing compressive preload, follower force, plastic/joint dynamics, general collapse, UI/MCP, Desktop interaction, packaging, VERSION, commit/adoption or release. Additive API remains unreleased pending separate version decision. Frozen criteria cannot be loosened after measurement."
+}

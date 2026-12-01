@@ -1,0 +1,60 @@
+{
+  "schema": "structural_sim_ss7_dynamic_baseline_contract_v1",
+  "contract_id": "SS7_modal_history_damping_v1",
+  "program_version": "0.1.0",
+  "core_version": "0.20.0",
+  "scope": [
+    "SS7.4",
+    "SS7.5",
+    "SS7.6"
+  ],
+  "profiles": [
+    "frame_2d",
+    "membrane_2d",
+    "plate_2d"
+  ],
+  "mass": "consistent frame/Q4; plate rho*t and rho*t^3/12; identical constraint pullback; no ghost mass",
+  "limits": {
+    "free_coordinates": 768,
+    "full_coordinates": 2048,
+    "panel_nodes": 512,
+    "panel_cells": 512,
+    "modal_count": 16,
+    "history_knots": 128,
+    "scratch_estimate_bytes": 134217728,
+    "inspection_matrix_free_limit": 256
+  },
+  "budgets": {
+    "modal_relative_residual": 1e-10,
+    "mass_orthogonality": 1e-08,
+    "matched_discrete_relative": 1e-06,
+    "selected_low_mode_continuum_relative": 0.005,
+    "initial_relative_residual": 1e-10
+  },
+  "history": {
+    "interpolation": [
+      "linear",
+      "smooth_quintic_C2"
+    ],
+    "outside": [
+      "hold",
+      "reject"
+    ],
+    "knots": "strict increasing finite seconds; right derivative at internal linear knot, left at final knot",
+    "meaning": "scalar baseline force factor; derivative metadata; no support-motion advancement"
+  },
+  "initial": [
+    "zero",
+    "static_preload",
+    "authored_reduced_u_v_with_equilibrium_acceleration"
+  ],
+  "damping": {
+    "rayleigh": "alpha_M[1/s]*M+beta_K[s]*K; passive nonnegative coefficients",
+    "modal_fit": "two distinct positive rad/s anchors; reject nonpassive fit",
+    "dashpot": "explicit passive generalized rank-one C-augmentation API; initial-state builder uses Rayleigh only"
+  },
+  "physical_time_advance": false,
+  "ss7_qualified": false,
+  "next": "SS7.7\u2013SS7.8 transactional transient stepping",
+  "rebaseline_note": "SS8.1\u20132 additive spatial descriptors/bases/order; planar numerical sources unchanged. Additive SS7.9\u2013SS7.11 support/checkpoint API and native core_sim0.8.1 time adapter; prior fixed-support numerical contracts unchanged. Historical evidence stays frozen."
+}

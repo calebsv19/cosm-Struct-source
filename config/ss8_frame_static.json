@@ -1,0 +1,47 @@
+{
+  "schema": "structural_sim_ss8_frame_static_contract_v1",
+  "scope": [
+    "SS8.3",
+    "SS8.4",
+    "SS8.5"
+  ],
+  "core_version": "0.20.0",
+  "element": "linear small-displacement isotropic uniform-section Euler Bernoulli axial biaxial bending Saint Venant torsion",
+  "coordinates": "global ux uy uz rx ry rz, then independent member end released local rotations",
+  "constraints": "zero supports, exact or diagonal passive elastic selected local axes; coincident physical attachment points with world rigid offsets",
+  "caps": {
+    "coordinates": 512,
+    "free_coordinates": 256,
+    "scratch_bytes": 134217728,
+    "load_factor_magnitude": 1000000
+  },
+  "tolerances": {
+    "scaled_pivot_minimum": 1e-10,
+    "projected_relative_residual": 1e-10,
+    "reference_relative": 1e-06,
+    "reference_absolute_si": 1e-09
+  },
+  "corpus": [
+    "six cantilever wrench axes",
+    "biaxial roll",
+    "uniform local/global force and gravity",
+    "skew portal",
+    "released end rotations",
+    "exact and elastic connectors",
+    "eccentric virtual work",
+    "hinge",
+    "rotation covariance",
+    "projected planar parity",
+    "rank conditioning overflow capacity refusals",
+    "transactional rollback",
+    "CLI agent MCP parity"
+  ],
+  "reference": {
+    "openseespy": "3.7.1.2",
+    "openseespymac": "3.8.0.0",
+    "runtime_dependency": false
+  },
+  "limits": "normal stresses at authored extreme corners; conservative shear effective-area/torsion-modulus bound; conservative chord deflection component bound; exact joint force partition not assessed",
+  "next": "SS8.6\u2013SS8.9 implemented separately; next SS8.10 inertia/modal gate, unstarted",
+  "ss8_qualified": false
+}

@@ -1,0 +1,114 @@
+{
+  "schema": "structural_sim_scene_selection_v1",
+  "package_path": "tests/fixtures/ss8_scene/package",
+  "expected_bundle_sha256": "d7a36e8666779c1868eed5ca31a3ac143c4831ef2a5d42e6df0df86206936d80",
+  "geometry_convention": "sculpt_structural_baked_world_v1",
+  "gravity_m_s2": [
+    0,
+    0,
+    0
+  ],
+  "materials": [
+    {
+      "id": "wood",
+      "youngs_modulus_pa": 10000000000.0,
+      "shear_modulus_pa": 4000000000.0,
+      "poisson_ratio": 0.25,
+      "density_kg_m3": 600,
+      "allowable_tension_pa": 10000000.0,
+      "allowable_compression_pa": 10000000.0,
+      "allowable_shear_pa": 1000000.0
+    }
+  ],
+  "objects": [
+    {
+      "object_id": "beam",
+      "role": "beam",
+      "material": "wood",
+      "deflection_limit_m": 0.01,
+      "torsion_j_m4": 4.58e-05
+    },
+    {
+      "object_id": "shelf",
+      "role": "panel",
+      "material": "wood",
+      "deflection_limit_m": 0.01,
+      "thickness_m": 0.02,
+      "divisions": [
+        2,
+        2
+      ],
+      "material_angle_rad": 0
+    },
+    {
+      "object_id": "plane",
+      "role": "reference"
+    }
+  ],
+  "supports": [
+    {
+      "id": "anchor",
+      "target": {
+        "object_id": "beam",
+        "node": "a"
+      },
+      "dof_mask": 63
+    },
+    {
+      "id": "fix0",
+      "target": {
+        "object_id": "shelf",
+        "node": "0:0"
+      },
+      "dof_mask": 63
+    },
+    {
+      "id": "fix1",
+      "target": {
+        "object_id": "shelf",
+        "node": "0:1"
+      },
+      "dof_mask": 63
+    },
+    {
+      "id": "fix2",
+      "target": {
+        "object_id": "shelf",
+        "node": "0:2"
+      },
+      "dof_mask": 63
+    }
+  ],
+  "loads": [
+    {
+      "id": "tip",
+      "object_id": "beam",
+      "kind": 0,
+      "node": "b",
+      "local": false,
+      "values": [
+        0,
+        0,
+        -100,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "pressure",
+      "object_id": "shelf",
+      "kind": 2,
+      "local": true,
+      "values": [
+        0,
+        0,
+        -100,
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "connections": []
+}

@@ -1,0 +1,81 @@
+{
+  "schema": "structural_sim_ss8_shell_static_contract_v1",
+  "scope": [
+    "SS8.6",
+    "SS8.7",
+    "SS8.8",
+    "SS8.9"
+  ],
+  "core_version": "0.20.0",
+  "element": "explicit flat rectangular Q4 membrane plus rectangular MITC4 bending, full 2x2 quadrature, homogeneous thickness",
+  "mesh": "explicit conforming four-node cells; shared node IDs express continuity; coincident distinct IDs remain separate; no automatic meshing or welding",
+  "drilling": {
+    "strain": "theta_z - (v_x-u_y)/2",
+    "coefficient": "factor*t*min(Gxy,Gxz,Gyz)",
+    "default_factor": 0.001,
+    "admitted_factor_range": [
+      1e-05,
+      0.01
+    ],
+    "global_energy_fraction_max": 0.01,
+    "cell_energy_fraction_max": 0.1,
+    "ground_springs": false,
+    "mass": false
+  },
+  "material": "isotropic or orthotropic plane stress and transverse shear, rotated material axes; no laminate B coupling",
+  "loads": "global nodal wrench; uniform member force; uniform panel local/global force per area; uniform edge local/global force per length; gravity counted once per cell",
+  "geometry": {
+    "rectangle_relative_tolerance": 1e-10,
+    "max_aspect_ratio": 20,
+    "thickness_over_min_edge_range": [
+      0.0001,
+      0.5
+    ]
+  },
+  "caps": {
+    "nodes": 81,
+    "panels": 64,
+    "members": 128,
+    "connections": 64,
+    "loads": 128,
+    "coordinates": 512,
+    "free_coordinates": 256,
+    "scratch_bytes": 134217728,
+    "supports": 81
+  },
+  "tolerances": {
+    "scaled_pivot_minimum": 1e-10,
+    "projected_relative_residual": 1e-10,
+    "operator_patch_relative": 1e-10,
+    "reference_relative": 1e-06,
+    "reference_absolute_si": 1e-09,
+    "drilling_sensitivity_response_relative": 0.01
+  },
+  "qualification": [
+    "six rigid modes, rank18 and positive deformation",
+    "constant membrane/bending/shear patches",
+    "separate planar membrane and plate operator/recovery reduction",
+    "thin/thick and drilling sensitivity",
+    "isotropic and orthotropic plate refinement",
+    "normal reversal and world/material-axis covariance",
+    "orthogonal corner, open box and frame-supported shelf",
+    "exact elastic eccentric translation distributors",
+    "direct drilling dominated loading refusal",
+    "independent OpenSees and Navier references",
+    "transaction, transport, resource and prior planar/frame compatibility",
+    "fine plate center deflection<2% and raw interior Gauss moment/stress error<8% against Mindlin Navier"
+  ],
+  "fields": "raw 2x2 Gauss locations and local/world positions; N/M/Q, membrane strain, curvature, top/bottom material stresses; sampled assessed-only stress/normal-displacement limits",
+  "next": "SS8.10 spatial inertia and modal gate; unstarted",
+  "ss8_qualified": false,
+  "reference_comparison_scope": {
+    "matched_plate_fields_relative": 1e-06,
+    "reason": "OpenSees ShellMITC4 uses a B-bar membrane and different drilling coefficient; Q4 membrane operators are instead matched separately to the qualified native planar kernel. Noncoplanar global comparisons are bounded corroboration, not exact element equivalence.",
+    "Navier_boundary": "hard simply supported: w=0 on all edges, rx=0 on x edges, ry=0 on y edges; pure plate in-plane/drill coordinates fixed zero",
+    "unmatched_OpenSees_Bbar_Q4_assembly_global_translation_relative": 0.01,
+    "rotation_scope": "Do not combine m and rad in a global norm. Unmatched assembly rotations include drilling and are reported separately, without a uniform1% claim; matched plate rotations use strict tolerance.",
+    "matched_reactions": "absolute difference <=1e-6*max(1,reference component,applied wrench 1-norm); keeps near-zero free-DOF reference roundoff separate from displacement/field tolerances",
+    "load_amplitude": "Navier and matched external plates use pressure=-1000*(t/.02)^3 Pa to retain small displacement through thickness sweep"
+  },
+  "mesh_refinement_gate": "8x8 cells/9x9 nodes, with uncoupled in-plane and drill coordinates fixed for pure plate reduction; full512/free256/scratch128MiB unchanged"
+}

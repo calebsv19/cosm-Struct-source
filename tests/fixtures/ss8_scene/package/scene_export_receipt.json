@@ -1,0 +1,12 @@
+{
+  "schema_family":"codework_scene_export",
+  "schema_variant":"scene_export_receipt_v1",
+  "schema_version":1,
+  "publication":{"mode":"create_only_atomic_directory","published_at_ns":1792085118000000000},
+  "compiler":{"name":"core_scene_compile","version":"0.8.0","normalization":"v0.7_content_addressed_dependency_payloads"},
+  "authoring":{"path":"scene_authoring.json","sha256":"1de3c2b6fd6655789f4d3564fbc21ce57e745910b6961d16b5724df92312dbb9","bytes":24763},
+  "runtime":{"path":"scene_runtime.json","sha256":"9bb4ea0acb0dceba810f61b18fc4aa9bce809ea6511d31fea6416c5f944c5272","bytes":22836},
+  "dependencies":{"path":"scene_dependencies.json","sha256":"7bd5c5acac10de84a1084447bd1ba3e59ea087cd7d908e933b37b2377fe0700c","bytes":133,"count":0},
+  "package_manifest":{"path":"scene_package.json","sha256":"d827f75320215c4d9cbdc341f1c8490422dd3ebda7625fc74b914002b6e6f0fe","bytes":526},
+  "bundle_sha256":"d7a36e8666779c1868eed5ca31a3ac143c4831ef2a5d42e6df0df86206936d80"
+}

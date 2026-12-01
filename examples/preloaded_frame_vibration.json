@@ -1,0 +1,12 @@
+{
+  "schema":"structural_sim_preloaded_vibration_qualification_recipe_v1",
+  "title":"Pinned column | held compression and released modal pull",
+  "support":"pinned",
+  "members":8,
+  "preload_factor_of_euler":0.5,
+  "seed_peak_lateral_m":0.0001,
+  "dt_s":0.00025,
+  "duration_s":1,
+  "alpha_m_per_s":8,
+  "notes":"Headless qualification recipe. Fixed physical/material constants are in tests/preloaded_vibration_contract.json. Establish dead compression first; add independent first-mode static perturbation; release only that perturbation at zero velocity while compression stays held. No UI/MCP scene, follower force, preload ramp or new failure behavior."
+}

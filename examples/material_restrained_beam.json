@@ -1,0 +1,32 @@
+{
+  "schema": "structural_sim_plastic_experiment_v1",
+  "title": "Steel beam | assigned material | restrained",
+  "support": "restrained",
+  "material_profiles": [
+    {
+      "id": "steel-demo-250",
+      "name": "Illustrative steel | 250 MPa yield",
+      "source": "shared/core/core_structural/UNIAXIAL.md",
+      "notes": "Existing qualified demonstration values; hardening and thermal coefficients are illustrative, not a certified steel grade.",
+      "law": "uniaxial_isotropic_hardening",
+      "properties": {
+        "youngs_modulus_pa": 200000000000.0,
+        "yield_stress_pa": 250000000.0,
+        "hardening_modulus_pa": 5000000000.0,
+        "reference_temperature_k": 293.15,
+        "expansion_per_k": 1.2e-05
+      }
+    }
+  ],
+  "material_assignments": [
+    {
+      "target": "beam",
+      "profile": "steel-demo-250"
+    }
+  ],
+  "controls": {
+    "force_n": 0,
+    "temperature_c": 20,
+    "gradient_k": 0
+  }
+}

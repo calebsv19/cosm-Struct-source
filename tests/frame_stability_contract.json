@@ -1,0 +1,77 @@
+{
+  "schema": "structural_sim_stability_qualification_v1",
+  "matrix": {
+    "supports": [
+      "cantilever",
+      "pinned"
+    ],
+    "members": [
+      2,
+      4,
+      8
+    ],
+    "fibers": [
+      4,
+      8,
+      16
+    ],
+    "precritical_euler_factors": [
+      -0.5,
+      0,
+      0.25,
+      0.5,
+      0.75
+    ],
+    "load_increments": [
+      1,
+      4
+    ]
+  },
+  "physical": {
+    "length_m": 2,
+    "width_m": 0.05,
+    "height_m": 0.02,
+    "E_pa": 200000000000.0,
+    "yield_pa": 1000000000.0,
+    "H_pa": 5000000000.0,
+    "transverse_force_n": 0.01,
+    "geometry": "straight, corotational; fixed root axial translation; cantilever clamp or both ends transverse supported; pinned tip axial free"
+  },
+  "references": [
+    "Euler cantilever and pinned critical loads using exact rectangular I",
+    "linear beam-column tip-force or central-force amplification",
+    "independent second variation of elastic chord/rotation energy at uniformly shortened straight state; pure Python Gaussian/Cholesky, no native matrix/eigen imports"
+  ],
+  "tolerances": {
+    "critical_vs_independent_discrete_relative": 1e-05,
+    "finest_critical_vs_euler_relative": 0.02,
+    "finest_precritical_continuum_relative": 0.05,
+    "precritical_discrete_relative": 0.0001,
+    "displacement_absolute_m": 2e-09,
+    "rotation_absolute_rad": 2e-09,
+    "matrix_relative": 1e-08,
+    "matrix_absolute": 1e-05,
+    "balance_n_nm": 0.0001,
+    "increment_displacement_m": 2e-09,
+    "increment_rotation_rad": 2e-09,
+    "finest_mode_cosine_min": 0.99,
+    "critical_bisection_relative_width": 1e-09
+  },
+  "classification": {
+    "mechanisms": {
+      "root_pin": 1,
+      "free": 3
+    },
+    "subcritical_factor_of_discrete": 0.9,
+    "supercritical_factor_of_discrete": 1.01,
+    "numerical_refusal": "one Newton iteration on stable transverse-load problem must report NONCONVERGENCE; preserve owner/output",
+    "unstable_refusal": "public step may refuse UNDERCONSTRAINED or bounded NONCONVERGENCE; report actual reason, never relabel; independent candidate spectrum must be negative",
+    "atomicity": "byte-identical accepted owner and untouched caller output on every tested refusal"
+  },
+  "limits": [
+    "elastic planar straight-column bifurcation and small lateral perturbations only",
+    "no postbuckling path, collapse, imperfections campaign, inelastic buckling, thermal buckling, dynamic/contact/failure changes",
+    "native test-only candidate evaluator is separate from public-owner admission; rejected states are never committed",
+    "critical refinement compared to discrete reference separately from physical continuum; no EI rescaling; no extrapolation beyond8members16fibers"
+  ]
+}

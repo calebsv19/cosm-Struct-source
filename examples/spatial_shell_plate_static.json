@@ -1,0 +1,791 @@
+{
+  "schema": "structural_sim_spatial_model_v1",
+  "profile": "shell_3d",
+  "coordinate_system": "right_handed_z_up_meters",
+  "length_unit": "m",
+  "gravity_m_s2": [
+    0,
+    0,
+    0
+  ],
+  "nodes": [
+    {
+      "id": "plate-n0-0",
+      "xyz_m": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "id": "plate-n1-0",
+      "xyz_m": [
+        0.25,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "id": "plate-n2-0",
+      "xyz_m": [
+        0.5,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "id": "plate-n3-0",
+      "xyz_m": [
+        0.75,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "id": "plate-n4-0",
+      "xyz_m": [
+        1.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "id": "plate-n0-1",
+      "xyz_m": [
+        0.0,
+        0.25,
+        0.0
+      ]
+    },
+    {
+      "id": "plate-n1-1",
+      "xyz_m": [
+        0.25,
+        0.25,
+        0.0
+      ]
+    },
+    {
+      "id": "plate-n2-1",
+      "xyz_m": [
+        0.5,
+        0.25,
+        0.0
+      ]
+    },
+    {
+      "id": "plate-n3-1",
+      "xyz_m": [
+        0.75,
+        0.25,
+        0.0
+      ]
+    },
+    {
+      "id": "plate-n4-1",
+      "xyz_m": [
+        1.0,
+        0.25,
+        0.0
+      ]
+    },
+    {
+      "id": "plate-n0-2",
+      "xyz_m": [
+        0.0,
+        0.5,
+        0.0
+      ]
+    },
+    {
+      "id": "plate-n1-2",
+      "xyz_m": [
+        0.25,
+        0.5,
+        0.0
+      ]
+    },
+    {
+      "id": "plate-n2-2",
+      "xyz_m": [
+        0.5,
+        0.5,
+        0.0
+      ]
+    },
+    {
+      "id": "plate-n3-2",
+      "xyz_m": [
+        0.75,
+        0.5,
+        0.0
+      ]
+    },
+    {
+      "id": "plate-n4-2",
+      "xyz_m": [
+        1.0,
+        0.5,
+        0.0
+      ]
+    },
+    {
+      "id": "plate-n0-3",
+      "xyz_m": [
+        0.0,
+        0.75,
+        0.0
+      ]
+    },
+    {
+      "id": "plate-n1-3",
+      "xyz_m": [
+        0.25,
+        0.75,
+        0.0
+      ]
+    },
+    {
+      "id": "plate-n2-3",
+      "xyz_m": [
+        0.5,
+        0.75,
+        0.0
+      ]
+    },
+    {
+      "id": "plate-n3-3",
+      "xyz_m": [
+        0.75,
+        0.75,
+        0.0
+      ]
+    },
+    {
+      "id": "plate-n4-3",
+      "xyz_m": [
+        1.0,
+        0.75,
+        0.0
+      ]
+    },
+    {
+      "id": "plate-n0-4",
+      "xyz_m": [
+        0.0,
+        1.0,
+        0.0
+      ]
+    },
+    {
+      "id": "plate-n1-4",
+      "xyz_m": [
+        0.25,
+        1.0,
+        0.0
+      ]
+    },
+    {
+      "id": "plate-n2-4",
+      "xyz_m": [
+        0.5,
+        1.0,
+        0.0
+      ]
+    },
+    {
+      "id": "plate-n3-4",
+      "xyz_m": [
+        0.75,
+        1.0,
+        0.0
+      ]
+    },
+    {
+      "id": "plate-n4-4",
+      "xyz_m": [
+        1.0,
+        1.0,
+        0.0
+      ]
+    }
+  ],
+  "materials": [
+    {
+      "id": "mat",
+      "youngs_modulus_pa": 10000000000.0,
+      "shear_modulus_pa": 4000000000.0,
+      "poisson_ratio": 0.25,
+      "density_kg_m3": 600,
+      "allowable_tension_pa": 10000000.0,
+      "allowable_compression_pa": 10000000.0,
+      "allowable_shear_pa": 1000000.0
+    }
+  ],
+  "sections": [],
+  "members": [],
+  "panels": [
+    {
+      "id": "plate-c0-0",
+      "nodes": [
+        "plate-n0-0",
+        "plate-n1-0",
+        "plate-n1-1",
+        "plate-n0-1"
+      ],
+      "material": "mat",
+      "thickness_m": 0.02,
+      "material_angle_rad": 0,
+      "deflection_limit_m": 0.01
+    },
+    {
+      "id": "plate-c1-0",
+      "nodes": [
+        "plate-n1-0",
+        "plate-n2-0",
+        "plate-n2-1",
+        "plate-n1-1"
+      ],
+      "material": "mat",
+      "thickness_m": 0.02,
+      "material_angle_rad": 0,
+      "deflection_limit_m": 0.01
+    },
+    {
+      "id": "plate-c2-0",
+      "nodes": [
+        "plate-n2-0",
+        "plate-n3-0",
+        "plate-n3-1",
+        "plate-n2-1"
+      ],
+      "material": "mat",
+      "thickness_m": 0.02,
+      "material_angle_rad": 0,
+      "deflection_limit_m": 0.01
+    },
+    {
+      "id": "plate-c3-0",
+      "nodes": [
+        "plate-n3-0",
+        "plate-n4-0",
+        "plate-n4-1",
+        "plate-n3-1"
+      ],
+      "material": "mat",
+      "thickness_m": 0.02,
+      "material_angle_rad": 0,
+      "deflection_limit_m": 0.01
+    },
+    {
+      "id": "plate-c0-1",
+      "nodes": [
+        "plate-n0-1",
+        "plate-n1-1",
+        "plate-n1-2",
+        "plate-n0-2"
+      ],
+      "material": "mat",
+      "thickness_m": 0.02,
+      "material_angle_rad": 0,
+      "deflection_limit_m": 0.01
+    },
+    {
+      "id": "plate-c1-1",
+      "nodes": [
+        "plate-n1-1",
+        "plate-n2-1",
+        "plate-n2-2",
+        "plate-n1-2"
+      ],
+      "material": "mat",
+      "thickness_m": 0.02,
+      "material_angle_rad": 0,
+      "deflection_limit_m": 0.01
+    },
+    {
+      "id": "plate-c2-1",
+      "nodes": [
+        "plate-n2-1",
+        "plate-n3-1",
+        "plate-n3-2",
+        "plate-n2-2"
+      ],
+      "material": "mat",
+      "thickness_m": 0.02,
+      "material_angle_rad": 0,
+      "deflection_limit_m": 0.01
+    },
+    {
+      "id": "plate-c3-1",
+      "nodes": [
+        "plate-n3-1",
+        "plate-n4-1",
+        "plate-n4-2",
+        "plate-n3-2"
+      ],
+      "material": "mat",
+      "thickness_m": 0.02,
+      "material_angle_rad": 0,
+      "deflection_limit_m": 0.01
+    },
+    {
+      "id": "plate-c0-2",
+      "nodes": [
+        "plate-n0-2",
+        "plate-n1-2",
+        "plate-n1-3",
+        "plate-n0-3"
+      ],
+      "material": "mat",
+      "thickness_m": 0.02,
+      "material_angle_rad": 0,
+      "deflection_limit_m": 0.01
+    },
+    {
+      "id": "plate-c1-2",
+      "nodes": [
+        "plate-n1-2",
+        "plate-n2-2",
+        "plate-n2-3",
+        "plate-n1-3"
+      ],
+      "material": "mat",
+      "thickness_m": 0.02,
+      "material_angle_rad": 0,
+      "deflection_limit_m": 0.01
+    },
+    {
+      "id": "plate-c2-2",
+      "nodes": [
+        "plate-n2-2",
+        "plate-n3-2",
+        "plate-n3-3",
+        "plate-n2-3"
+      ],
+      "material": "mat",
+      "thickness_m": 0.02,
+      "material_angle_rad": 0,
+      "deflection_limit_m": 0.01
+    },
+    {
+      "id": "plate-c3-2",
+      "nodes": [
+        "plate-n3-2",
+        "plate-n4-2",
+        "plate-n4-3",
+        "plate-n3-3"
+      ],
+      "material": "mat",
+      "thickness_m": 0.02,
+      "material_angle_rad": 0,
+      "deflection_limit_m": 0.01
+    },
+    {
+      "id": "plate-c0-3",
+      "nodes": [
+        "plate-n0-3",
+        "plate-n1-3",
+        "plate-n1-4",
+        "plate-n0-4"
+      ],
+      "material": "mat",
+      "thickness_m": 0.02,
+      "material_angle_rad": 0,
+      "deflection_limit_m": 0.01
+    },
+    {
+      "id": "plate-c1-3",
+      "nodes": [
+        "plate-n1-3",
+        "plate-n2-3",
+        "plate-n2-4",
+        "plate-n1-4"
+      ],
+      "material": "mat",
+      "thickness_m": 0.02,
+      "material_angle_rad": 0,
+      "deflection_limit_m": 0.01
+    },
+    {
+      "id": "plate-c2-3",
+      "nodes": [
+        "plate-n2-3",
+        "plate-n3-3",
+        "plate-n3-4",
+        "plate-n2-4"
+      ],
+      "material": "mat",
+      "thickness_m": 0.02,
+      "material_angle_rad": 0,
+      "deflection_limit_m": 0.01
+    },
+    {
+      "id": "plate-c3-3",
+      "nodes": [
+        "plate-n3-3",
+        "plate-n4-3",
+        "plate-n4-4",
+        "plate-n3-4"
+      ],
+      "material": "mat",
+      "thickness_m": 0.02,
+      "material_angle_rad": 0,
+      "deflection_limit_m": 0.01
+    }
+  ],
+  "supports": [
+    {
+      "id": "fix-plate-n0-0",
+      "node": "plate-n0-0",
+      "dof_mask": 63
+    },
+    {
+      "id": "fix-plate-n1-0",
+      "node": "plate-n1-0",
+      "dof_mask": 55
+    },
+    {
+      "id": "fix-plate-n2-0",
+      "node": "plate-n2-0",
+      "dof_mask": 55
+    },
+    {
+      "id": "fix-plate-n3-0",
+      "node": "plate-n3-0",
+      "dof_mask": 55
+    },
+    {
+      "id": "fix-plate-n4-0",
+      "node": "plate-n4-0",
+      "dof_mask": 63
+    },
+    {
+      "id": "fix-plate-n0-1",
+      "node": "plate-n0-1",
+      "dof_mask": 47
+    },
+    {
+      "id": "fix-plate-n1-1",
+      "node": "plate-n1-1",
+      "dof_mask": 35
+    },
+    {
+      "id": "fix-plate-n2-1",
+      "node": "plate-n2-1",
+      "dof_mask": 35
+    },
+    {
+      "id": "fix-plate-n3-1",
+      "node": "plate-n3-1",
+      "dof_mask": 35
+    },
+    {
+      "id": "fix-plate-n4-1",
+      "node": "plate-n4-1",
+      "dof_mask": 47
+    },
+    {
+      "id": "fix-plate-n0-2",
+      "node": "plate-n0-2",
+      "dof_mask": 47
+    },
+    {
+      "id": "fix-plate-n1-2",
+      "node": "plate-n1-2",
+      "dof_mask": 35
+    },
+    {
+      "id": "fix-plate-n2-2",
+      "node": "plate-n2-2",
+      "dof_mask": 35
+    },
+    {
+      "id": "fix-plate-n3-2",
+      "node": "plate-n3-2",
+      "dof_mask": 35
+    },
+    {
+      "id": "fix-plate-n4-2",
+      "node": "plate-n4-2",
+      "dof_mask": 47
+    },
+    {
+      "id": "fix-plate-n0-3",
+      "node": "plate-n0-3",
+      "dof_mask": 47
+    },
+    {
+      "id": "fix-plate-n1-3",
+      "node": "plate-n1-3",
+      "dof_mask": 35
+    },
+    {
+      "id": "fix-plate-n2-3",
+      "node": "plate-n2-3",
+      "dof_mask": 35
+    },
+    {
+      "id": "fix-plate-n3-3",
+      "node": "plate-n3-3",
+      "dof_mask": 35
+    },
+    {
+      "id": "fix-plate-n4-3",
+      "node": "plate-n4-3",
+      "dof_mask": 47
+    },
+    {
+      "id": "fix-plate-n0-4",
+      "node": "plate-n0-4",
+      "dof_mask": 63
+    },
+    {
+      "id": "fix-plate-n1-4",
+      "node": "plate-n1-4",
+      "dof_mask": 55
+    },
+    {
+      "id": "fix-plate-n2-4",
+      "node": "plate-n2-4",
+      "dof_mask": 55
+    },
+    {
+      "id": "fix-plate-n3-4",
+      "node": "plate-n3-4",
+      "dof_mask": 55
+    },
+    {
+      "id": "fix-plate-n4-4",
+      "node": "plate-n4-4",
+      "dof_mask": 63
+    }
+  ],
+  "loads": [
+    {
+      "id": "pressure-plate-c0-0",
+      "target": "plate-c0-0",
+      "kind": 2,
+      "local": 1,
+      "values": [
+        0,
+        0,
+        -1000,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "pressure-plate-c1-0",
+      "target": "plate-c1-0",
+      "kind": 2,
+      "local": 1,
+      "values": [
+        0,
+        0,
+        -1000,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "pressure-plate-c2-0",
+      "target": "plate-c2-0",
+      "kind": 2,
+      "local": 1,
+      "values": [
+        0,
+        0,
+        -1000,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "pressure-plate-c3-0",
+      "target": "plate-c3-0",
+      "kind": 2,
+      "local": 1,
+      "values": [
+        0,
+        0,
+        -1000,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "pressure-plate-c0-1",
+      "target": "plate-c0-1",
+      "kind": 2,
+      "local": 1,
+      "values": [
+        0,
+        0,
+        -1000,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "pressure-plate-c1-1",
+      "target": "plate-c1-1",
+      "kind": 2,
+      "local": 1,
+      "values": [
+        0,
+        0,
+        -1000,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "pressure-plate-c2-1",
+      "target": "plate-c2-1",
+      "kind": 2,
+      "local": 1,
+      "values": [
+        0,
+        0,
+        -1000,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "pressure-plate-c3-1",
+      "target": "plate-c3-1",
+      "kind": 2,
+      "local": 1,
+      "values": [
+        0,
+        0,
+        -1000,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "pressure-plate-c0-2",
+      "target": "plate-c0-2",
+      "kind": 2,
+      "local": 1,
+      "values": [
+        0,
+        0,
+        -1000,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "pressure-plate-c1-2",
+      "target": "plate-c1-2",
+      "kind": 2,
+      "local": 1,
+      "values": [
+        0,
+        0,
+        -1000,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "pressure-plate-c2-2",
+      "target": "plate-c2-2",
+      "kind": 2,
+      "local": 1,
+      "values": [
+        0,
+        0,
+        -1000,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "pressure-plate-c3-2",
+      "target": "plate-c3-2",
+      "kind": 2,
+      "local": 1,
+      "values": [
+        0,
+        0,
+        -1000,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "pressure-plate-c0-3",
+      "target": "plate-c0-3",
+      "kind": 2,
+      "local": 1,
+      "values": [
+        0,
+        0,
+        -1000,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "pressure-plate-c1-3",
+      "target": "plate-c1-3",
+      "kind": 2,
+      "local": 1,
+      "values": [
+        0,
+        0,
+        -1000,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "pressure-plate-c2-3",
+      "target": "plate-c2-3",
+      "kind": 2,
+      "local": 1,
+      "values": [
+        0,
+        0,
+        -1000,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "pressure-plate-c3-3",
+      "target": "plate-c3-3",
+      "kind": 2,
+      "local": 1,
+      "values": [
+        0,
+        0,
+        -1000,
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "connections": []
+}

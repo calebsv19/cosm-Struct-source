@@ -1,0 +1,49 @@
+{
+  "schema": "structural_sim_ss6_baseline_contract_v1",
+  "contract_id": "SS6_static_baseline_v1",
+  "program_version": "0.1.0",
+  "core_version": "0.5.1",
+  "profiles": {
+    "frame_2d": "structural_sim_frame_result_v1",
+    "membrane_2d": "structural_sim_membrane_result_v1",
+    "plate_2d": "structural_sim_plate_result_v1"
+  },
+  "examples": {
+    "frame_2d": "cantilever_nodal.json",
+    "membrane_2d": "membrane_tension.json",
+    "plate_2d": "plate_2d.json"
+  },
+  "entry_budgets": {
+    "relative_response": 0.0000001,
+    "displacement_floor_m": 0.0000000001,
+    "force_floor_n": 0.000001,
+    "moment_floor_nm": 0.000001,
+    "stress_floor_pa": 0.01,
+    "energy_floor_j": 0.000000000001,
+    "backward_error": 0.0000000001
+  },
+  "qualification_budgets": {
+    "matched_discrete_relative": 0.000001,
+    "continuum_global_relative": 0.02,
+    "continuum_interior_field_rms_relative": 0.05,
+    "reference_global_refinement_relative": 0.0025,
+    "reference_interior_refinement_relative": 0.005
+  },
+  "pending_obligations": [
+    "orthotropic_planar_matrix",
+    "representative_connected_assemblies",
+    "limits_and_stress_localization",
+    "resource_and_cancellation_bounds",
+    "independent_differential_corpus",
+    "repeated_clean_runs",
+    "mcp_saved_result_native_inspection_parity",
+    "final_qualification_review"
+  ],
+  "excluded": [
+    "mixed_frame_membrane_plate_shell_assemblies",
+    "dynamics",
+    "3d_scene_mapping",
+    "contact_buckling_fracture",
+    "product_specific_capacity"
+  ]
+}

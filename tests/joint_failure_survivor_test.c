@@ -1,0 +1,10 @@
+#include "core_structural_joint_failure.h"
+#include <math.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+static unsigned checks;static CoreStructuralDiagnostic d;
+#define CHECK(x) do{checks++;if(!(x)){fprintf(stderr,"joint failure %d %s [%s]\n",__LINE__,#x,d.message);exit(1);}}while(0)
+
+static CoreStructuralJointFailureModel model(void){CoreStructuralJointFailureModel m={0};m.frame.nodes=2;m.frame.members=2;m.frame.fibers=2;m.frame.x_m[1]=1;m.frame.fixed[0]=m.frame.fixed[1]=m.frame.fixed[2]=true;for(unsigned e=0;e<2;e++){m.frame.member[e].node_b=1;for(unsigned f=0;f<2;f++){m.frame.member[e].fiber_y_m[f]=f?.02:-.02;m.frame.member[e].fiber_area_m2[f]=.0005;m.frame.member[e].material[f]=(CoreStructuralUniaxialMaterial){2e11,1e9,5e9};}}m.frame.joints=1;m.frame.joint[0]=(CoreStructuralPlasticFrameJoint){0,0,1e6};m.frame.joint_law[0].yield_moment_nm=500;m.frame.joint_law[0].hardening_nm_per_rad=1e5;m.accumulated_rotation_rad=.003;m.load[4]=3200;return m;}
+int main(void){CoreStructuralJointFailureModel m=model();for(size_t e=0;e<2;e++)for(size_t f=0;f<2;f++)m.frame.member[e].material[f].yield_stress_pa=1.1e8;CoreStructuralJointFailure *o=NULL;CHECK(core_structural_joint_failure_create(&m,&o,&d)==CORE_STRUCTURAL_OK);CoreStructuralPlasticFrameResult r,old;CHECK(core_structural_joint_failure_step(o,0,1,64,NULL,NULL,&r,&d)==CORE_STRUCTURAL_OK&&r.failure_reached);double q=0;for(unsigned p=0;p<8;p++)q=fmax(q,r.state.material[p].accumulated_plastic_strain);CHECK(q>0);CHECK(core_structural_joint_failure_step(o,1,0,64,NULL,NULL,&old,&d)==CORE_STRUCTURAL_OK);for(unsigned p=0;p<8;p++)CHECK(old.state.material[p].accumulated_plastic_strain>=r.state.material[p].accumulated_plastic_strain);CHECK(fabs(old.state.displacement[4])>1e-6);CHECK(old.joint_accumulated_rotation_rad[0]==r.joint_accumulated_rotation_rad[0]&&old.joint_moment_nm[0]==0);core_structural_joint_failure_destroy(o);printf("PASS surviving beam plasticity %u checks; peak q %.9g residual %.9g m\n",checks,q,old.state.displacement[4]);return 0;}

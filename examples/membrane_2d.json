@@ -1,0 +1,82 @@
+{
+  "schema": "structural_sim_model_v1",
+  "profile": "membrane_2d",
+  "length_unit": "m",
+  "gravity_m_s2": [
+    0,
+    -9.80665,
+    0
+  ],
+  "nodes": [
+    {
+      "id": "a",
+      "x_m": 0,
+      "y_m": 0
+    },
+    {
+      "id": "b",
+      "x_m": 2,
+      "y_m": 0
+    },
+    {
+      "id": "c",
+      "x_m": 2,
+      "y_m": 1
+    },
+    {
+      "id": "d",
+      "x_m": 0,
+      "y_m": 1
+    }
+  ],
+  "materials": [
+    {
+      "id": "generic",
+      "youngs_modulus_pa": 10000000000.0,
+      "poisson_ratio": 0.25,
+      "density_kg_m3": 600,
+      "allowable_tension_pa": 20000000.0,
+      "allowable_compression_pa": 15000000.0,
+      "allowable_shear_pa": 3000000.0
+    }
+  ],
+  "sections": [],
+  "members": [],
+  "panels": [
+    {
+      "id": "panel",
+      "nodes": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ],
+      "material": "generic",
+      "thickness_m": 0.018
+    }
+  ],
+  "supports": [
+    {
+      "id": "anchor",
+      "node": "a",
+      "dof_mask": 3
+    }
+  ],
+  "connections": [],
+  "loads": [
+    {
+      "id": "tip",
+      "target": "b",
+      "kind": "nodal",
+      "components": [
+        0,
+        -100,
+        0,
+        0,
+        0,
+        0
+      ],
+      "pressure_pa": 0
+    }
+  ]
+}

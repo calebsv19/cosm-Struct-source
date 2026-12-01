@@ -1,0 +1,1241 @@
+{
+  "schema": "structural_sim_spatial_model_v1",
+  "profile": "shell_3d",
+  "coordinate_system": "right_handed_z_up_meters",
+  "length_unit": "m",
+  "gravity_m_s2": [
+    0,
+    0,
+    0
+  ],
+  "nodes": [
+    {
+      "id": "bottom-n0-0",
+      "xyz_m": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "id": "bottom-n1-0",
+      "xyz_m": [
+        0.33333333333333,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "id": "bottom-n2-0",
+      "xyz_m": [
+        0.66666666666667,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "id": "bottom-n3-0",
+      "xyz_m": [
+        1.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "id": "bottom-n0-1",
+      "xyz_m": [
+        0.0,
+        0.33333333333333,
+        0.0
+      ]
+    },
+    {
+      "id": "bottom-n1-1",
+      "xyz_m": [
+        0.33333333333333,
+        0.33333333333333,
+        0.0
+      ]
+    },
+    {
+      "id": "bottom-n2-1",
+      "xyz_m": [
+        0.66666666666667,
+        0.33333333333333,
+        0.0
+      ]
+    },
+    {
+      "id": "bottom-n3-1",
+      "xyz_m": [
+        1.0,
+        0.33333333333333,
+        0.0
+      ]
+    },
+    {
+      "id": "bottom-n0-2",
+      "xyz_m": [
+        0.0,
+        0.66666666666667,
+        0.0
+      ]
+    },
+    {
+      "id": "bottom-n1-2",
+      "xyz_m": [
+        0.33333333333333,
+        0.66666666666667,
+        0.0
+      ]
+    },
+    {
+      "id": "bottom-n2-2",
+      "xyz_m": [
+        0.66666666666667,
+        0.66666666666667,
+        0.0
+      ]
+    },
+    {
+      "id": "bottom-n3-2",
+      "xyz_m": [
+        1.0,
+        0.66666666666667,
+        0.0
+      ]
+    },
+    {
+      "id": "bottom-n0-3",
+      "xyz_m": [
+        0.0,
+        1.0,
+        0.0
+      ]
+    },
+    {
+      "id": "bottom-n1-3",
+      "xyz_m": [
+        0.33333333333333,
+        1.0,
+        0.0
+      ]
+    },
+    {
+      "id": "bottom-n2-3",
+      "xyz_m": [
+        0.66666666666667,
+        1.0,
+        0.0
+      ]
+    },
+    {
+      "id": "bottom-n3-3",
+      "xyz_m": [
+        1.0,
+        1.0,
+        0.0
+      ]
+    },
+    {
+      "id": "back-n0-1",
+      "xyz_m": [
+        0.0,
+        0.0,
+        0.33333333333333
+      ]
+    },
+    {
+      "id": "back-n1-1",
+      "xyz_m": [
+        0.33333333333333,
+        0.0,
+        0.33333333333333
+      ]
+    },
+    {
+      "id": "back-n2-1",
+      "xyz_m": [
+        0.66666666666667,
+        0.0,
+        0.33333333333333
+      ]
+    },
+    {
+      "id": "back-n3-1",
+      "xyz_m": [
+        1.0,
+        0.0,
+        0.33333333333333
+      ]
+    },
+    {
+      "id": "back-n0-2",
+      "xyz_m": [
+        0.0,
+        0.0,
+        0.66666666666667
+      ]
+    },
+    {
+      "id": "back-n1-2",
+      "xyz_m": [
+        0.33333333333333,
+        0.0,
+        0.66666666666667
+      ]
+    },
+    {
+      "id": "back-n2-2",
+      "xyz_m": [
+        0.66666666666667,
+        0.0,
+        0.66666666666667
+      ]
+    },
+    {
+      "id": "back-n3-2",
+      "xyz_m": [
+        1.0,
+        0.0,
+        0.66666666666667
+      ]
+    },
+    {
+      "id": "back-n0-3",
+      "xyz_m": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "id": "back-n1-3",
+      "xyz_m": [
+        0.33333333333333,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "id": "back-n2-3",
+      "xyz_m": [
+        0.66666666666667,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "id": "back-n3-3",
+      "xyz_m": [
+        1.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "id": "left-n1-1",
+      "xyz_m": [
+        0.0,
+        0.33333333333333,
+        0.33333333333333
+      ]
+    },
+    {
+      "id": "left-n2-1",
+      "xyz_m": [
+        0.0,
+        0.66666666666667,
+        0.33333333333333
+      ]
+    },
+    {
+      "id": "left-n3-1",
+      "xyz_m": [
+        0.0,
+        1.0,
+        0.33333333333333
+      ]
+    },
+    {
+      "id": "left-n1-2",
+      "xyz_m": [
+        0.0,
+        0.33333333333333,
+        0.66666666666667
+      ]
+    },
+    {
+      "id": "left-n2-2",
+      "xyz_m": [
+        0.0,
+        0.66666666666667,
+        0.66666666666667
+      ]
+    },
+    {
+      "id": "left-n3-2",
+      "xyz_m": [
+        0.0,
+        1.0,
+        0.66666666666667
+      ]
+    },
+    {
+      "id": "left-n1-3",
+      "xyz_m": [
+        0.0,
+        0.33333333333333,
+        1.0
+      ]
+    },
+    {
+      "id": "left-n2-3",
+      "xyz_m": [
+        0.0,
+        0.66666666666667,
+        1.0
+      ]
+    },
+    {
+      "id": "left-n3-3",
+      "xyz_m": [
+        0.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "id": "right-n1-1",
+      "xyz_m": [
+        1.0,
+        0.33333333333333,
+        0.33333333333333
+      ]
+    },
+    {
+      "id": "right-n2-1",
+      "xyz_m": [
+        1.0,
+        0.66666666666667,
+        0.33333333333333
+      ]
+    },
+    {
+      "id": "right-n3-1",
+      "xyz_m": [
+        1.0,
+        1.0,
+        0.33333333333333
+      ]
+    },
+    {
+      "id": "right-n1-2",
+      "xyz_m": [
+        1.0,
+        0.33333333333333,
+        0.66666666666667
+      ]
+    },
+    {
+      "id": "right-n2-2",
+      "xyz_m": [
+        1.0,
+        0.66666666666667,
+        0.66666666666667
+      ]
+    },
+    {
+      "id": "right-n3-2",
+      "xyz_m": [
+        1.0,
+        1.0,
+        0.66666666666667
+      ]
+    },
+    {
+      "id": "right-n1-3",
+      "xyz_m": [
+        1.0,
+        0.33333333333333,
+        1.0
+      ]
+    },
+    {
+      "id": "right-n2-3",
+      "xyz_m": [
+        1.0,
+        0.66666666666667,
+        1.0
+      ]
+    },
+    {
+      "id": "right-n3-3",
+      "xyz_m": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "id": "top-n1-1",
+      "xyz_m": [
+        0.33333333333333,
+        0.33333333333333,
+        1.0
+      ]
+    },
+    {
+      "id": "top-n2-1",
+      "xyz_m": [
+        0.66666666666667,
+        0.33333333333333,
+        1.0
+      ]
+    },
+    {
+      "id": "top-n1-2",
+      "xyz_m": [
+        0.33333333333333,
+        0.66666666666667,
+        1.0
+      ]
+    },
+    {
+      "id": "top-n2-2",
+      "xyz_m": [
+        0.66666666666667,
+        0.66666666666667,
+        1.0
+      ]
+    },
+    {
+      "id": "top-n1-3",
+      "xyz_m": [
+        0.33333333333333,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "id": "top-n2-3",
+      "xyz_m": [
+        0.66666666666667,
+        1.0,
+        1.0
+      ]
+    }
+  ],
+  "materials": [
+    {
+      "id": "mat",
+      "youngs_modulus_pa": 10000000000.0,
+      "shear_modulus_pa": 4000000000.0,
+      "poisson_ratio": 0.25,
+      "density_kg_m3": 600,
+      "allowable_tension_pa": 10000000.0,
+      "allowable_compression_pa": 10000000.0,
+      "allowable_shear_pa": 1000000.0
+    }
+  ],
+  "sections": [],
+  "members": [],
+  "panels": [
+    {
+      "id": "bottom-c0-0",
+      "nodes": [
+        "bottom-n0-0",
+        "bottom-n1-0",
+        "bottom-n1-1",
+        "bottom-n0-1"
+      ],
+      "material": "mat",
+      "thickness_m": 0.02,
+      "material_angle_rad": 0,
+      "deflection_limit_m": 0.01
+    },
+    {
+      "id": "bottom-c1-0",
+      "nodes": [
+        "bottom-n1-0",
+        "bottom-n2-0",
+        "bottom-n2-1",
+        "bottom-n1-1"
+      ],
+      "material": "mat",
+      "thickness_m": 0.02,
+      "material_angle_rad": 0,
+      "deflection_limit_m": 0.01
+    },
+    {
+      "id": "bottom-c2-0",
+      "nodes": [
+        "bottom-n2-0",
+        "bottom-n3-0",
+        "bottom-n3-1",
+        "bottom-n2-1"
+      ],
+      "material": "mat",
+      "thickness_m": 0.02,
+      "material_angle_rad": 0,
+      "deflection_limit_m": 0.01
+    },
+    {
+      "id": "bottom-c0-1",
+      "nodes": [
+        "bottom-n0-1",
+        "bottom-n1-1",
+        "bottom-n1-2",
+        "bottom-n0-2"
+      ],
+      "material": "mat",
+      "thickness_m": 0.02,
+      "material_angle_rad": 0,
+      "deflection_limit_m": 0.01
+    },
+    {
+      "id": "bottom-c1-1",
+      "nodes": [
+        "bottom-n1-1",
+        "bottom-n2-1",
+        "bottom-n2-2",
+        "bottom-n1-2"
+      ],
+      "material": "mat",
+      "thickness_m": 0.02,
+      "material_angle_rad": 0,
+      "deflection_limit_m": 0.01
+    },
+    {
+      "id": "bottom-c2-1",
+      "nodes": [
+        "bottom-n2-1",
+        "bottom-n3-1",
+        "bottom-n3-2",
+        "bottom-n2-2"
+      ],
+      "material": "mat",
+      "thickness_m": 0.02,
+      "material_angle_rad": 0,
+      "deflection_limit_m": 0.01
+    },
+    {
+      "id": "bottom-c0-2",
+      "nodes": [
+        "bottom-n0-2",
+        "bottom-n1-2",
+        "bottom-n1-3",
+        "bottom-n0-3"
+      ],
+      "material": "mat",
+      "thickness_m": 0.02,
+      "material_angle_rad": 0,
+      "deflection_limit_m": 0.01
+    },
+    {
+      "id": "bottom-c1-2",
+      "nodes": [
+        "bottom-n1-2",
+        "bottom-n2-2",
+        "bottom-n2-3",
+        "bottom-n1-3"
+      ],
+      "material": "mat",
+      "thickness_m": 0.02,
+      "material_angle_rad": 0,
+      "deflection_limit_m": 0.01
+    },
+    {
+      "id": "bottom-c2-2",
+      "nodes": [
+        "bottom-n2-2",
+        "bottom-n3-2",
+        "bottom-n3-3",
+        "bottom-n2-3"
+      ],
+      "material": "mat",
+      "thickness_m": 0.02,
+      "material_angle_rad": 0,
+      "deflection_limit_m": 0.01
+    },
+    {
+      "id": "back-c0-0",
+      "nodes": [
+        "bottom-n0-0",
+        "bottom-n1-0",
+        "back-n1-1",
+        "back-n0-1"
+      ],
+      "material": "mat",
+      "thickness_m": 0.02,
+      "material_angle_rad": 0,
+      "deflection_limit_m": 0.01
+    },
+    {
+      "id": "back-c1-0",
+      "nodes": [
+        "bottom-n1-0",
+        "bottom-n2-0",
+        "back-n2-1",
+        "back-n1-1"
+      ],
+      "material": "mat",
+      "thickness_m": 0.02,
+      "material_angle_rad": 0,
+      "deflection_limit_m": 0.01
+    },
+    {
+      "id": "back-c2-0",
+      "nodes": [
+        "bottom-n2-0",
+        "bottom-n3-0",
+        "back-n3-1",
+        "back-n2-1"
+      ],
+      "material": "mat",
+      "thickness_m": 0.02,
+      "material_angle_rad": 0,
+      "deflection_limit_m": 0.01
+    },
+    {
+      "id": "back-c0-1",
+      "nodes": [
+        "back-n0-1",
+        "back-n1-1",
+        "back-n1-2",
+        "back-n0-2"
+      ],
+      "material": "mat",
+      "thickness_m": 0.02,
+      "material_angle_rad": 0,
+      "deflection_limit_m": 0.01
+    },
+    {
+      "id": "back-c1-1",
+      "nodes": [
+        "back-n1-1",
+        "back-n2-1",
+        "back-n2-2",
+        "back-n1-2"
+      ],
+      "material": "mat",
+      "thickness_m": 0.02,
+      "material_angle_rad": 0,
+      "deflection_limit_m": 0.01
+    },
+    {
+      "id": "back-c2-1",
+      "nodes": [
+        "back-n2-1",
+        "back-n3-1",
+        "back-n3-2",
+        "back-n2-2"
+      ],
+      "material": "mat",
+      "thickness_m": 0.02,
+      "material_angle_rad": 0,
+      "deflection_limit_m": 0.01
+    },
+    {
+      "id": "back-c0-2",
+      "nodes": [
+        "back-n0-2",
+        "back-n1-2",
+        "back-n1-3",
+        "back-n0-3"
+      ],
+      "material": "mat",
+      "thickness_m": 0.02,
+      "material_angle_rad": 0,
+      "deflection_limit_m": 0.01
+    },
+    {
+      "id": "back-c1-2",
+      "nodes": [
+        "back-n1-2",
+        "back-n2-2",
+        "back-n2-3",
+        "back-n1-3"
+      ],
+      "material": "mat",
+      "thickness_m": 0.02,
+      "material_angle_rad": 0,
+      "deflection_limit_m": 0.01
+    },
+    {
+      "id": "back-c2-2",
+      "nodes": [
+        "back-n2-2",
+        "back-n3-2",
+        "back-n3-3",
+        "back-n2-3"
+      ],
+      "material": "mat",
+      "thickness_m": 0.02,
+      "material_angle_rad": 0,
+      "deflection_limit_m": 0.01
+    },
+    {
+      "id": "left-c0-0",
+      "nodes": [
+        "bottom-n0-0",
+        "bottom-n0-1",
+        "left-n1-1",
+        "back-n0-1"
+      ],
+      "material": "mat",
+      "thickness_m": 0.02,
+      "material_angle_rad": 0,
+      "deflection_limit_m": 0.01
+    },
+    {
+      "id": "left-c1-0",
+      "nodes": [
+        "bottom-n0-1",
+        "bottom-n0-2",
+        "left-n2-1",
+        "left-n1-1"
+      ],
+      "material": "mat",
+      "thickness_m": 0.02,
+      "material_angle_rad": 0,
+      "deflection_limit_m": 0.01
+    },
+    {
+      "id": "left-c2-0",
+      "nodes": [
+        "bottom-n0-2",
+        "bottom-n0-3",
+        "left-n3-1",
+        "left-n2-1"
+      ],
+      "material": "mat",
+      "thickness_m": 0.02,
+      "material_angle_rad": 0,
+      "deflection_limit_m": 0.01
+    },
+    {
+      "id": "left-c0-1",
+      "nodes": [
+        "back-n0-1",
+        "left-n1-1",
+        "left-n1-2",
+        "back-n0-2"
+      ],
+      "material": "mat",
+      "thickness_m": 0.02,
+      "material_angle_rad": 0,
+      "deflection_limit_m": 0.01
+    },
+    {
+      "id": "left-c1-1",
+      "nodes": [
+        "left-n1-1",
+        "left-n2-1",
+        "left-n2-2",
+        "left-n1-2"
+      ],
+      "material": "mat",
+      "thickness_m": 0.02,
+      "material_angle_rad": 0,
+      "deflection_limit_m": 0.01
+    },
+    {
+      "id": "left-c2-1",
+      "nodes": [
+        "left-n2-1",
+        "left-n3-1",
+        "left-n3-2",
+        "left-n2-2"
+      ],
+      "material": "mat",
+      "thickness_m": 0.02,
+      "material_angle_rad": 0,
+      "deflection_limit_m": 0.01
+    },
+    {
+      "id": "left-c0-2",
+      "nodes": [
+        "back-n0-2",
+        "left-n1-2",
+        "left-n1-3",
+        "back-n0-3"
+      ],
+      "material": "mat",
+      "thickness_m": 0.02,
+      "material_angle_rad": 0,
+      "deflection_limit_m": 0.01
+    },
+    {
+      "id": "left-c1-2",
+      "nodes": [
+        "left-n1-2",
+        "left-n2-2",
+        "left-n2-3",
+        "left-n1-3"
+      ],
+      "material": "mat",
+      "thickness_m": 0.02,
+      "material_angle_rad": 0,
+      "deflection_limit_m": 0.01
+    },
+    {
+      "id": "left-c2-2",
+      "nodes": [
+        "left-n2-2",
+        "left-n3-2",
+        "left-n3-3",
+        "left-n2-3"
+      ],
+      "material": "mat",
+      "thickness_m": 0.02,
+      "material_angle_rad": 0,
+      "deflection_limit_m": 0.01
+    },
+    {
+      "id": "right-c0-0",
+      "nodes": [
+        "bottom-n3-0",
+        "bottom-n3-1",
+        "right-n1-1",
+        "back-n3-1"
+      ],
+      "material": "mat",
+      "thickness_m": 0.02,
+      "material_angle_rad": 0,
+      "deflection_limit_m": 0.01
+    },
+    {
+      "id": "right-c1-0",
+      "nodes": [
+        "bottom-n3-1",
+        "bottom-n3-2",
+        "right-n2-1",
+        "right-n1-1"
+      ],
+      "material": "mat",
+      "thickness_m": 0.02,
+      "material_angle_rad": 0,
+      "deflection_limit_m": 0.01
+    },
+    {
+      "id": "right-c2-0",
+      "nodes": [
+        "bottom-n3-2",
+        "bottom-n3-3",
+        "right-n3-1",
+        "right-n2-1"
+      ],
+      "material": "mat",
+      "thickness_m": 0.02,
+      "material_angle_rad": 0,
+      "deflection_limit_m": 0.01
+    },
+    {
+      "id": "right-c0-1",
+      "nodes": [
+        "back-n3-1",
+        "right-n1-1",
+        "right-n1-2",
+        "back-n3-2"
+      ],
+      "material": "mat",
+      "thickness_m": 0.02,
+      "material_angle_rad": 0,
+      "deflection_limit_m": 0.01
+    },
+    {
+      "id": "right-c1-1",
+      "nodes": [
+        "right-n1-1",
+        "right-n2-1",
+        "right-n2-2",
+        "right-n1-2"
+      ],
+      "material": "mat",
+      "thickness_m": 0.02,
+      "material_angle_rad": 0,
+      "deflection_limit_m": 0.01
+    },
+    {
+      "id": "right-c2-1",
+      "nodes": [
+        "right-n2-1",
+        "right-n3-1",
+        "right-n3-2",
+        "right-n2-2"
+      ],
+      "material": "mat",
+      "thickness_m": 0.02,
+      "material_angle_rad": 0,
+      "deflection_limit_m": 0.01
+    },
+    {
+      "id": "right-c0-2",
+      "nodes": [
+        "back-n3-2",
+        "right-n1-2",
+        "right-n1-3",
+        "back-n3-3"
+      ],
+      "material": "mat",
+      "thickness_m": 0.02,
+      "material_angle_rad": 0,
+      "deflection_limit_m": 0.01
+    },
+    {
+      "id": "right-c1-2",
+      "nodes": [
+        "right-n1-2",
+        "right-n2-2",
+        "right-n2-3",
+        "right-n1-3"
+      ],
+      "material": "mat",
+      "thickness_m": 0.02,
+      "material_angle_rad": 0,
+      "deflection_limit_m": 0.01
+    },
+    {
+      "id": "right-c2-2",
+      "nodes": [
+        "right-n2-2",
+        "right-n3-2",
+        "right-n3-3",
+        "right-n2-3"
+      ],
+      "material": "mat",
+      "thickness_m": 0.02,
+      "material_angle_rad": 0,
+      "deflection_limit_m": 0.01
+    },
+    {
+      "id": "top-c0-0",
+      "nodes": [
+        "back-n0-3",
+        "back-n1-3",
+        "top-n1-1",
+        "left-n1-3"
+      ],
+      "material": "mat",
+      "thickness_m": 0.02,
+      "material_angle_rad": 0,
+      "deflection_limit_m": 0.01
+    },
+    {
+      "id": "top-c1-0",
+      "nodes": [
+        "back-n1-3",
+        "back-n2-3",
+        "top-n2-1",
+        "top-n1-1"
+      ],
+      "material": "mat",
+      "thickness_m": 0.02,
+      "material_angle_rad": 0,
+      "deflection_limit_m": 0.01
+    },
+    {
+      "id": "top-c2-0",
+      "nodes": [
+        "back-n2-3",
+        "back-n3-3",
+        "right-n1-3",
+        "top-n2-1"
+      ],
+      "material": "mat",
+      "thickness_m": 0.02,
+      "material_angle_rad": 0,
+      "deflection_limit_m": 0.01
+    },
+    {
+      "id": "top-c0-1",
+      "nodes": [
+        "left-n1-3",
+        "top-n1-1",
+        "top-n1-2",
+        "left-n2-3"
+      ],
+      "material": "mat",
+      "thickness_m": 0.02,
+      "material_angle_rad": 0,
+      "deflection_limit_m": 0.01
+    },
+    {
+      "id": "top-c1-1",
+      "nodes": [
+        "top-n1-1",
+        "top-n2-1",
+        "top-n2-2",
+        "top-n1-2"
+      ],
+      "material": "mat",
+      "thickness_m": 0.02,
+      "material_angle_rad": 0,
+      "deflection_limit_m": 0.01
+    },
+    {
+      "id": "top-c2-1",
+      "nodes": [
+        "top-n2-1",
+        "right-n1-3",
+        "right-n2-3",
+        "top-n2-2"
+      ],
+      "material": "mat",
+      "thickness_m": 0.02,
+      "material_angle_rad": 0,
+      "deflection_limit_m": 0.01
+    },
+    {
+      "id": "top-c0-2",
+      "nodes": [
+        "left-n2-3",
+        "top-n1-2",
+        "top-n1-3",
+        "left-n3-3"
+      ],
+      "material": "mat",
+      "thickness_m": 0.02,
+      "material_angle_rad": 0,
+      "deflection_limit_m": 0.01
+    },
+    {
+      "id": "top-c1-2",
+      "nodes": [
+        "top-n1-2",
+        "top-n2-2",
+        "top-n2-3",
+        "top-n1-3"
+      ],
+      "material": "mat",
+      "thickness_m": 0.02,
+      "material_angle_rad": 0,
+      "deflection_limit_m": 0.01
+    },
+    {
+      "id": "top-c2-2",
+      "nodes": [
+        "top-n2-2",
+        "right-n2-3",
+        "right-n3-3",
+        "top-n2-3"
+      ],
+      "material": "mat",
+      "thickness_m": 0.02,
+      "material_angle_rad": 0,
+      "deflection_limit_m": 0.01
+    }
+  ],
+  "supports": [
+    {
+      "id": "fix-bottom-n0-0",
+      "node": "bottom-n0-0",
+      "dof_mask": 63
+    },
+    {
+      "id": "fix-bottom-n1-0",
+      "node": "bottom-n1-0",
+      "dof_mask": 63
+    },
+    {
+      "id": "fix-bottom-n2-0",
+      "node": "bottom-n2-0",
+      "dof_mask": 63
+    },
+    {
+      "id": "fix-bottom-n3-0",
+      "node": "bottom-n3-0",
+      "dof_mask": 63
+    },
+    {
+      "id": "fix-bottom-n0-1",
+      "node": "bottom-n0-1",
+      "dof_mask": 63
+    },
+    {
+      "id": "fix-bottom-n1-1",
+      "node": "bottom-n1-1",
+      "dof_mask": 63
+    },
+    {
+      "id": "fix-bottom-n2-1",
+      "node": "bottom-n2-1",
+      "dof_mask": 63
+    },
+    {
+      "id": "fix-bottom-n3-1",
+      "node": "bottom-n3-1",
+      "dof_mask": 63
+    },
+    {
+      "id": "fix-bottom-n0-2",
+      "node": "bottom-n0-2",
+      "dof_mask": 63
+    },
+    {
+      "id": "fix-bottom-n1-2",
+      "node": "bottom-n1-2",
+      "dof_mask": 63
+    },
+    {
+      "id": "fix-bottom-n2-2",
+      "node": "bottom-n2-2",
+      "dof_mask": 63
+    },
+    {
+      "id": "fix-bottom-n3-2",
+      "node": "bottom-n3-2",
+      "dof_mask": 63
+    },
+    {
+      "id": "fix-bottom-n0-3",
+      "node": "bottom-n0-3",
+      "dof_mask": 63
+    },
+    {
+      "id": "fix-bottom-n1-3",
+      "node": "bottom-n1-3",
+      "dof_mask": 63
+    },
+    {
+      "id": "fix-bottom-n2-3",
+      "node": "bottom-n2-3",
+      "dof_mask": 63
+    },
+    {
+      "id": "fix-bottom-n3-3",
+      "node": "bottom-n3-3",
+      "dof_mask": 63
+    }
+  ],
+  "loads": [
+    {
+      "id": "load-top-c0-0",
+      "target": "top-c0-0",
+      "kind": 2,
+      "local": 0,
+      "values": [
+        0,
+        0,
+        -1000,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "load-top-c1-0",
+      "target": "top-c1-0",
+      "kind": 2,
+      "local": 0,
+      "values": [
+        0,
+        0,
+        -1000,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "load-top-c2-0",
+      "target": "top-c2-0",
+      "kind": 2,
+      "local": 0,
+      "values": [
+        0,
+        0,
+        -1000,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "load-top-c0-1",
+      "target": "top-c0-1",
+      "kind": 2,
+      "local": 0,
+      "values": [
+        0,
+        0,
+        -1000,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "load-top-c1-1",
+      "target": "top-c1-1",
+      "kind": 2,
+      "local": 0,
+      "values": [
+        0,
+        0,
+        -1000,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "load-top-c2-1",
+      "target": "top-c2-1",
+      "kind": 2,
+      "local": 0,
+      "values": [
+        0,
+        0,
+        -1000,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "load-top-c0-2",
+      "target": "top-c0-2",
+      "kind": 2,
+      "local": 0,
+      "values": [
+        0,
+        0,
+        -1000,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "load-top-c1-2",
+      "target": "top-c1-2",
+      "kind": 2,
+      "local": 0,
+      "values": [
+        0,
+        0,
+        -1000,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "load-top-c2-2",
+      "target": "top-c2-2",
+      "kind": 2,
+      "local": 0,
+      "values": [
+        0,
+        0,
+        -1000,
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "connections": []
+}

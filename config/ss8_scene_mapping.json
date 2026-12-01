@@ -1,0 +1,37 @@
+{
+  "schema": "structural_sim_ss8_scene_contract_v1",
+  "slices": [
+    "SS8.13",
+    "SS8.14"
+  ],
+  "geometry_convention": "sculpt_structural_baked_world_v1",
+  "physical_roles": [
+    "beam",
+    "panel"
+  ],
+  "reference_role": "reference",
+  "source_fixture": "tests/fixtures/ss8_scene/package",
+  "expected_bundle_sha256": "d7a36e8666779c1868eed5ca31a3ac143c4831ef2a5d42e6df0df86206936d80",
+  "native_verifier": "core_scene_compile0.8.1",
+  "accepted_bundle_compilers": [
+    "0.8.0",
+    "0.8.1"
+  ],
+  "basis": "proper right-handed baked world frame; identity organizational ancestors; unit remaining scale",
+  "units": "producer meters times world_scale; explicit physical properties SI",
+  "caps": {
+    "assignments": 64,
+    "materials": 16,
+    "nodes": 81,
+    "panels": 64,
+    "members": 128,
+    "supports": 81,
+    "loads": 128,
+    "connections": 64,
+    "package_files": 256,
+    "package_bytes": 16777216
+  },
+  "result_policy": "raw physical fields with exact source/model/map/result identities; additive frozen copy; display-only magnification; no accepted geometry rewrite",
+  "checkpoint_stop": "before SS8.15",
+  "whole_ss8_qualified": false
+}

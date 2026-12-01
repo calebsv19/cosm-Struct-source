@@ -1,0 +1,32 @@
+{
+  "schema": "structural_sim_preloaded_vibration_qualification_v1",
+  "physical": {"length_m":2,"width_m":0.05,"height_m":0.02,"E_pa":200000000000,"yield_pa":1000000000,"H_pa":5000000000,"density_kg_m3":7850,"fibers":16},
+  "matrix": {"supports":["cantilever","pinned"],"members":[4,8],"euler_preload_factors":[0,0.25,0.5,0.75],"history_preloads":[0.25,0.5,0.75],"history_members":8,"timesteps_s":[0.0005,0.00025],"duration_s":1,"seed_peak_lateral_m":0.0001,"damped_preload_factor":0.5,"damping_alpha_per_s":8,"rotated_cantilever_rad":0.4},
+  "references":[
+    "Independent energy Hessian at uniformly shortened perfect state: segment chord h*(1-P/EA), explicit geometric stiffness; existing unchanged frame_stability_reference.matrix",
+    "Unchanged reference-volume diagonal inertia, independent generalized eigenpair; no native K/M imported into reference",
+    "Pinned continuous omega1(P)=omega1(0)*sqrt(1-P/PE), exact rectangular I, small-vibration inextensible Euler-Bernoulli scope; cantilever uses independent discrete preloaded reference without an assumed square-root law",
+    "Incremental mechanical energy = elastic(u)-elastic(held equilibrium)-held dot(u-u_equilibrium)+kinetic; compare against initial modal energy, never total stored compression energy",
+    "Independent scalar Newmark and analytical damped oscillator; fixed global dead preload remains applied while perturbation load is removed"
+  ],
+  "tolerances": {
+    "matrix_relative":0.000000001,"stiffness_absolute":0.00001,"mass_absolute":0.000000000001,
+    "equilibrium_displacement_m":0.000000002,"equilibrium_balance_n_nm":0.0001,
+    "eigen_residual_relative":0.0000001,"finest_pinned_continuum_frequency_relative":0.03,
+    "history_normalized_absolute":0.002,"history_absolute_m_rad":0.000000002,
+    "initial_modal_energy_relative":0.002,"energy_over_initial_vibration":0.002,"energy_absolute_j":0.0000000001,
+    "damped_energy_increase_over_initial":0.00000001,"damped_final_fraction_max":0.01,
+    "constant_load_work_absolute_j":0.0000000001,"constant_load_work_relative":0.00000001,
+    "finest_analytical_history_normalized":0.002,"measured_frequency_relative":0.002,
+    "timestep_refinement_ratio_max":0.45,"timestep_refinement_floor":0.00001
+  },
+  "classification": {
+    "load_separation":"Every initial and dynamic output contains held load only; released seed vector is copied and not retained as forcing",
+    "stationary_hold":"Zero released load remains at held equilibrium for100 ticks at0.75PE",
+    "instability":"Request1.02 times independently bracketed discrete critical load; construction refuses without publishing an owner; retain actual encountered diagnostic",
+    "atomicity":"Four sampled cancellation boundaries preserve state, canonical point checkpoints and caller output; retry matches uncanceled owner; stale/refused requests preserve held load",
+    "zero_preload":"Original constructor and new zero-held constructor match exactly; prior sampled zero-preload histories and static/cyclic regressions remain unchanged"
+  },
+  "verification":["Fresh strict and ASan/UBSan archives/probes and new public-owner unit test","Both frozen preload qualification lanes, readable headless recipe, prior zero-preload/static/cyclic acceptance","Full strict app regression/smoke and all shared core tests in strict/sanitizer"],
+  "stop":"Fixed supports and constant dead preload, small elastic perturbations only. No preload ramp during motion, follower force, initial-velocity import, plastic vibration, new failure/contact/collapse, UI/MCP integration, Desktop refresh, VERSION change, adoption or release. Criteria must remain fixed after measurement."
+}

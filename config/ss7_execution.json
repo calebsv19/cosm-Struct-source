@@ -1,0 +1,59 @@
+{
+  "schema": "structural_sim_ss7_execution_contract_v1",
+  "scope": [
+    "SS7.9",
+    "SS7.10",
+    "SS7.11"
+  ],
+  "core_version": "0.20.0",
+  "core_sim_version": "0.8.1",
+  "program_version": "0.1.0",
+  "ss7_qualified": false,
+  "support_motion": {
+    "channels": 8,
+    "history": "C2 quintic displacement/rotation with analytic velocity/acceleration; hold/reject outside",
+    "target": "common base * or independently compatible authored support; rotation about global origin",
+    "coordinates": "common base q relative; named supports canonical zero-free affine lift; full fields absolute",
+    "impulses": false
+  },
+  "energy": {
+    "reduced": "Newmark effective-force balance unchanged",
+    "physical": "full absolute strain/kinetic, endpoint applied and support work, nonnegative midpoint damping",
+    "quadrature": "report raw full balance and separate support kinematic quadrature defect; corrected check1e-12J+1e-8 relative; raw defect must converge under dt refinement"
+  },
+  "time": {
+    "authority": "core_sim_time exact rational period/cadence and integer budgets; core_sim accepted tick pass",
+    "maximum_rate": 1000000000,
+    "origin_s": 0,
+    "frame_tick_budget": 16,
+    "manual_advance_tick_budget": 64,
+    "drop_time": false,
+    "pause": "hold pending model-time budget; paused elapsed time is not admitted",
+    "checkpoint": "accepted physical state plus pending exact ticks and pause; frame counters are presentation only"
+  },
+  "durability": {
+    "request": "exact request/model bytes, native+host identity and config digest in one atomic receipt",
+    "history": "immutable chained bounded segments with end checkpoint; publication fsync/link",
+    "replay": "same request/attempt is readback, never auto restart",
+    "resume": "new named attempt bound to explicit parent checkpoint SHA256; original terminal remains immutable",
+    "cancel": "accepted tick boundary; one native step may finish",
+    "reader": "independent of native solver/source model"
+  },
+  "limits": {
+    "core_free": 256,
+    "core_full": 512,
+    "core_estimate_bytes": 134217728,
+    "worker_steps": 16384,
+    "worker_attempts": 32,
+    "worker_segments": 4096,
+    "segment_bytes": 2097152,
+    "job_output_bytes": 67108864
+  },
+  "budgets": {
+    "physical_relative_residual": 1e-10,
+    "matched_discrete_trace_relative": 1e-06,
+    "matched_discrete_trace_floor": 1e-09,
+    "analytic_selected_response_relative": 0.01
+  },
+  "next": "SS7.12 time-resolved limits and inspection; final qualification remains SS7.15"
+}

@@ -1,0 +1,28 @@
+#define _DARWIN_C_SOURCE
+#include "../src/spatial_view/session.h"
+#include <assert.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <sys/stat.h>
+#include <unistd.h>
+static unsigned checks;
+#define CHECK(x) do{assert(x);checks++;}while(0)
+static void same(S3View *v,const cJSON *before){cJSON *now=s3_display(v);CHECK(cJSON_Compare(now,before,1));cJSON_Delete(now);}
+static void bad_view(S3View *v,cJSON *bad,const cJSON *before){char *raw=cJSON_PrintUnformatted(bad);CHECK(!s3_replace(v,raw,strlen(raw)));same(v,before);free(raw);cJSON_Delete(bad);}
+static void write_raw(const char *p,const char *s){FILE *f=fopen(p,"wb");CHECK(f!=NULL);CHECK(fputs(s,f)>=0);CHECK(fclose(f)==0);}
+int main(int argc,char **argv){CHECK(argc==3);S3View v;s3_init(&v);cJSON *view=s3_json_read(argv[1],32u*1024u*1024u);CHECK(view);char *raw=cJSON_PrintUnformatted(view);CHECK(s3_replace(&v,raw,strlen(raw)));free(raw);v.x=16;v.y=96;v.w=830;v.h=534;v.ready=true;CHECK(s3_fit(&v));cJSON *before=s3_display(&v),*bad;
+ for(int k=0;k<8;k++){bad=cJSON_Duplicate(view,1);cJSON *frames=cJSON_GetObjectItemCaseSensitive(bad,"frames"),*f=cJSON_GetArrayItem(frames,0),*time=cJSON_GetObjectItemCaseSensitive(f,"thermal_sample");if(k==0)cJSON_ReplaceItemInObjectCaseSensitive(bad,"schema",cJSON_CreateString("unknown"));if(k==1)cJSON_ReplaceItemInObjectCaseSensitive(bad,"physical_time_advance",cJSON_CreateBool(true));if(k==2)cJSON_ReplaceItemInObjectCaseSensitive(time,"time_den",cJSON_CreateNumber(0));if(k==3)cJSON_ReplaceItemInObjectCaseSensitive(time,"sample",cJSON_CreateNumber(.5));if(k==4){cJSON *p=cJSON_GetArrayItem(cJSON_GetObjectItemCaseSensitive(f,"points"),0);cJSON_ReplaceItemInObjectCaseSensitive(p,"index",cJSON_CreateNumber(4096));}if(k==5){cJSON *cells=cJSON_GetObjectItemCaseSensitive(f,"cells");while(cJSON_GetArraySize(cells)<65)cJSON_AddItemToArray(cells,cJSON_Duplicate(cJSON_GetArrayItem(cells,0),1));}if(k==6){cJSON *other=cJSON_GetArrayItem(cJSON_GetObjectItemCaseSensitive(cJSON_GetObjectItemCaseSensitive(bad,"comparison"),"frames"),0);cJSON_ReplaceItemInObjectCaseSensitive(cJSON_GetObjectItemCaseSensitive(other,"thermal_sample"),"sample",cJSON_CreateNumber(1));}if(k==7){cJSON *points=cJSON_GetObjectItemCaseSensitive(f,"points");while(cJSON_GetArraySize(points)<4097)cJSON_AddItemToArray(points,cJSON_CreateNull());}bad_view(&v,bad,before);}
+ size_t big=32u*1024u*1024u+1;char *bytes=malloc(big);CHECK(bytes);memset(bytes,' ',big);char *valid=cJSON_PrintUnformatted(view);memcpy(bytes,valid,strlen(valid));free(valid);CHECK(s3_replace(&v,bytes,big-1));CHECK(!s3_replace(&v,bytes,big));same(&v,before);free(bytes);
+ /* Count bounds without duplicating large physical records: empty records refuse. */
+ bad=cJSON_Duplicate(view,1);cJSON_DeleteItemFromObjectCaseSensitive(bad,"comparison");cJSON_DeleteItemFromObjectCaseSensitive(bad,"frames");cJSON *frames=cJSON_AddArrayToObject(bad,"frames");for(int i=0;i<65;i++){cJSON *f=cJSON_CreateObject();cJSON_AddItemToObject(f,"model",cJSON_CreateObject());cJSON_AddItemToObject(f,"points",cJSON_CreateArray());cJSON *cells=cJSON_AddArrayToObject(f,"cells");cJSON_AddItemToArray(cells,cJSON_CreateObject());cJSON *time=cJSON_AddObjectToObject(f,"thermal_sample");cJSON_AddNumberToObject(time,"sample",i);cJSON_AddNumberToObject(time,"time_num",i);cJSON_AddNumberToObject(time,"time_den",1);cJSON_AddNumberToObject(f,"time_s",i);cJSON_AddNullToObject(f,"tick");cJSON_AddItemToArray(frames,f);}bad_view(&v,bad,before);
+ char fifo[8192];snprintf(fifo,sizeof(fifo),"%s/pipe",argv[2]);CHECK(mkfifo(fifo,0600)==0);CHECK(s3_json_read(fifo,16384)==NULL);CHECK(unlink(fifo)==0);
+ S3Session session;CHECK(s3_session_start(&session,&v,argv[2],"qualification"));S3Session duplicate;CHECK(!s3_session_start(&duplicate,&v,argv[2],"qualification"));
+ char pending[8256],diagnostic[8256];snprintf(pending,sizeof(pending),"%s/pending.json",session.root);snprintf(diagnostic,sizeof(diagnostic),"%s/inbox-refusal.json",session.root);
+ write_raw(pending,"{");CHECK(s3_session_poll(&session,&v));CHECK(access(pending,F_OK)!=0);cJSON *d=s3_json_read(diagnostic,16384);CHECK(d&&!strcmp(ss_string(d,"status"),"invalid_inbox"));cJSON_Delete(d);same(&v,before);
+ CHECK(mkfifo(pending,0600)==0);CHECK(s3_session_poll(&session,&v));CHECK(access(pending,F_OK)!=0);same(&v,before);
+ write_raw(pending,"{\"request_id\":\"../invalid\"}");CHECK(s3_session_poll(&session,&v));same(&v,before);
+ FILE *large=fopen(pending,"wb");CHECK(large);for(int i=0;i<16385;i++)fputc(' ',large);fclose(large);CHECK(s3_session_poll(&session,&v));CHECK(access(pending,F_OK)!=0);same(&v,before);
+ /* Include these malformed entries in the256 processed-command budget. */
+ while(session.commands<256){unsigned n=session.commands;cJSON *r=cJSON_CreateObject();char id[48];snprintf(id,sizeof(id),"command-%u",n);cJSON_AddStringToObject(r,"session_id","qualification");cJSON_AddStringToObject(r,"request_id",id);cJSON_AddNumberToObject(r,"expected_revision",session.revision);cJSON_AddStringToObject(r,"content_sha256",ss_string(v.root,"content_sha256"));cJSON *cmd=cJSON_AddObjectToObject(r,"command");cJSON_AddStringToObject(cmd,"operation","axes");cJSON_AddBoolToObject(cmd,"value",n%2);CHECK(s3_json_write(pending,r));cJSON_Delete(r);CHECK(s3_session_poll(&session,&v));CHECK(session.commands==n+1);}
+ CHECK(v.close_requested);s3_session_close(&session,&v);char state[8256];snprintf(state,sizeof(state),"%s/state.json",session.root);cJSON *closed=s3_json_read(state,65536);CHECK(closed&&cJSON_IsFalse(cJSON_GetObjectItemCaseSensitive(closed,"active")));cJSON_Delete(closed);cJSON_Delete(before);cJSON_Delete(view);s3_destroy(&v);printf("CP3.7 native qualification PASS %u checks;256 processed commands\n",checks);return 0;}

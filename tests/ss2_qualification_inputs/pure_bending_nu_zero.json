@@ -1,0 +1,105 @@
+{
+  "schema": "structural_sim_model_v1",
+  "profile": "membrane_2d",
+  "length_unit": "m",
+  "gravity_m_s2": [
+    0,
+    0,
+    0
+  ],
+  "nodes": [
+    {
+      "id": "a",
+      "x_m": 0,
+      "y_m": -0.5
+    },
+    {
+      "id": "b",
+      "x_m": 2,
+      "y_m": -0.5
+    },
+    {
+      "id": "c",
+      "x_m": 2,
+      "y_m": 0.5
+    },
+    {
+      "id": "d",
+      "x_m": 0,
+      "y_m": 0.5
+    }
+  ],
+  "materials": [
+    {
+      "id": "mat",
+      "youngs_modulus_pa": 10000000000.0,
+      "poisson_ratio": 0,
+      "density_kg_m3": 600,
+      "allowable_tension_pa": 10000000.0,
+      "allowable_compression_pa": 10000000.0,
+      "allowable_shear_pa": 10000000.0
+    }
+  ],
+  "sections": [],
+  "members": [],
+  "panels": [
+    {
+      "id": "panel",
+      "nodes": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ],
+      "material": "mat",
+      "thickness_m": 0.02,
+      "divisions_x": 2,
+      "divisions_y": 2
+    }
+  ],
+  "supports": [],
+  "connections": [],
+  "loads": [
+    {
+      "id": "moment",
+      "target": "right",
+      "kind": "region_resultant",
+      "components": [
+        0,
+        0,
+        1000,
+        0,
+        0,
+        0
+      ],
+      "pressure_pa": 0
+    }
+  ],
+  "regions": [
+    {
+      "id": "left",
+      "panel": "panel",
+      "edge": 3,
+      "start": 0,
+      "end": 1,
+      "rigid": true
+    },
+    {
+      "id": "right",
+      "panel": "panel",
+      "edge": 1,
+      "start": 0,
+      "end": 1,
+      "rigid": true
+    }
+  ],
+  "region_supports": [
+    {
+      "id": "fixed",
+      "region": "left",
+      "dof_mask": 7,
+      "reference": true
+    }
+  ],
+  "attachments": []
+}

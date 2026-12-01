@@ -1,0 +1,8 @@
+import argparse,json
+from pathlib import Path
+from PIL import Image,ImageChops
+p=argparse.ArgumentParser();p.add_argument('root',type=Path);a=p.parse_args();rows=[json.loads(x) for x in (a.root/'frames.jsonl').read_text().splitlines()];held=[r for r in rows if r['held']];updates=len({r['accepted'] for r in held});assert updates>=40;assert any(r['separated'] and r['held'] for r in rows);final=json.loads((a.root/'readback.json').read_text());v=final['accepted'];assert v['separated'] and v['moment_nm']==0 and v['connected_components']==2 and not final['error'];assert abs(v['peak_damage']-.9)<1e-10;assert v['separation_dissipation_j']>0
+intervals=sorted(b['seconds']-a['seconds'] for a,b in zip(rows,rows[1:]));p95=intervals[int(.95*len(intervals))];assert p95<.1
+images=[Image.open(a.root/f'softening-{i}.ppm').convert('RGB') for i in range(3)];w,h=images[0].size;box=(int(.03*w),int(.14*h),int(.68*w),int(.62*h));diff=ImageChops.difference(images[0].crop(box),images[1].crop(box));changes=sum(1 for v in diff.get_flattened_data() if max(v)>20);assert changes>1000
+for i,img in enumerate(images):img.save(a.root/f'separation-{i}.png')
+log=(a.root/'window.log').read_text();assert not any(t in log for t in ['Validation Error','ERROR: AddressSanitizer','runtime error:']);report=dict(status='passed',held_updates=updates,p95_frame_interval_s=p95,viewport_changed_pixels=changes,event_sag_m=v['separation_sag_m'],event_moment_nm=v['separation_moment_nm'],event_dissipation_j=v['separation_dissipation_j']);(a.root/'qualification.json').write_text(json.dumps(report,indent=2)+'\n');print(json.dumps(report))

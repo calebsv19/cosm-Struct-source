@@ -1,0 +1,56 @@
+{
+  "schema": "structural_sim_dynamic_run_v1",
+  "request_id": "ss7_membrane_tension_base",
+  "model_path": "examples/membrane_tension.json",
+  "model_sha256": "201a75cfa02e35419ef78a9196bd81df14043e0f1da0e8c913a9278c1e268223",
+  "config": {
+    "period": {
+      "numerator": 1,
+      "denominator": 10000
+    },
+    "steps": 400,
+    "history": {
+      "knots": [
+        {
+          "time_s": 0,
+          "value": 0
+        },
+        {
+          "time_s": 0.04,
+          "value": 0
+        }
+      ],
+      "outside": "hold"
+    },
+    "damping": {
+      "alpha_m": 0.3,
+      "beta_k": 1e-06
+    },
+    "support_motions": [
+      {
+        "support_id": "*",
+        "component": 0,
+        "history": {
+          "knots": [
+            {
+              "time_s": 0,
+              "value": 0
+            },
+            {
+              "time_s": 0.02,
+              "value": 0.001
+            },
+            {
+              "time_s": 0.04,
+              "value": 0
+            }
+          ],
+          "interpolation": "smooth",
+          "outside": "hold"
+        }
+      }
+    ]
+  },
+  "sample_every": 2,
+  "segment_steps": 16
+}

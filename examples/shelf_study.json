@@ -1,0 +1,33 @@
+{
+  "schema": "structural_sim_study_v1",
+  "request_id": "shelf-example",
+  "failure_policy": "stop",
+  "cases": [
+    {
+      "id": "baseline",
+      "model_path": "models/plate_shelf_patch.json",
+      "model_sha256": "630b2de3893093329e0fec8f3454061d2b811a5a5f408a9750dae06f737002f5",
+      "load_factor": 1
+    },
+    {
+      "id": "double-load",
+      "model_path": "models/plate_shelf_patch.json",
+      "model_sha256": "630b2de3893093329e0fec8f3454061d2b811a5a5f408a9750dae06f737002f5",
+      "load_factor": 2
+    },
+    {
+      "id": "thicker",
+      "model_path": "models/plate_shelf_patch.json",
+      "model_sha256": "630b2de3893093329e0fec8f3454061d2b811a5a5f408a9750dae06f737002f5",
+      "load_factor": 1,
+      "edits": [
+        {
+          "kind": "panels",
+          "id": "panel",
+          "field": "thickness_m",
+          "value": 0.024
+        }
+      ]
+    }
+  ]
+}

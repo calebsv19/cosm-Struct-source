@@ -1,0 +1,49 @@
+{
+  "schema": "structural_sim_imperfect_stability_qualification_v1",
+  "matrix": {
+    "supports": ["cantilever", "pinned"],
+    "members": [4, 8],
+    "fibers": 16,
+    "imperfections_m": [-0.0002, -0.00002, 0.00002, 0.0002],
+    "euler_factors": [0.25, 0.5, 0.75, 0.9],
+    "increments_per_interval": [1, 4],
+    "rotation_control_rad": 0.5235987755982988
+  },
+  "physical": {
+    "length_m": 2,
+    "width_m": 0.05,
+    "height_m": 0.02,
+    "E_pa": 200000000000,
+    "yield_pa": 1000000000,
+    "H_pa": 5000000000,
+    "geometry": "Stress-free nodal first Euler mode, straight segments; cantilever root clamped, or root x/y fixed and tip y fixed; rotations initially zero relative to each reference chord. Dead tip compression along undeformed global x. No transverse force."
+  },
+  "references": [
+    "Existing independent perfect-column energy Hessian and critical-load bisection, unchanged",
+    "First-order geometric-imperfection forcing from independent energy: K(P) w = P G y0/h - (P/EA) K(P) y0; rotations in y0 are zero; constraints eliminated independently",
+    "Continuum first-mode added deflection a P/(P_E-P), measured at cantilever tip or pinned midpoint; small imperfection and precritical scope only"
+  ],
+  "tolerances": {
+    "discrete_displacement_relative": 0.005,
+    "discrete_displacement_absolute_m": 0.000000002,
+    "finest_continuum_relative": 0.12,
+    "force_moment_balance": 0.0001,
+    "increment_displacement_m": 0.00000002,
+    "rotation_equivariance_m_rad": 0.00000002,
+    "unloaded_displacement_m_rad": 0.00000001,
+    "mirror_displacement_m_rad": 0.00000002
+  },
+  "classification": {
+    "initial_kinematic": "unloaded root-pin one zero mode, free frame three; existing qualification",
+    "elastic_instability": "independent perfect-column critical bracket and negative energy mode beyond critical; actual encountered public refusal retained",
+    "nonconvergence": "stable imperfect column with one Newton iteration; not relabeled instability",
+    "release_support_loss": "single cantilever root rotational joint, existing plastic-rotation trigger and moment release; event command refuses atomically, initial intact tangent positive and isolated released zero-load tangent has one zero mode",
+    "rollback": "accepted result, all uniaxial snapshots and caller output byte-identical on refusal/cancel; retry matches independent clone"
+  },
+  "verification": [
+    "Fresh strict core archive, native headless build and probes",
+    "Strict and ASan/UBSan imperfect matrix, unchanged perfect stability matrix, static JSON and persistent MCP last-accepted-state cases",
+    "Full make test run-headless-smoke and affected signed cyclic adapter regression"
+  ],
+  "stop": "No postbuckling, mass/frequency implementation, contact, new failure law, dynamic collapse, Desktop refresh, release, commit or adoption. Do not tune imperfections or tolerances after measuring."
+}

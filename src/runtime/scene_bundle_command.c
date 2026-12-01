@@ -1,0 +1,10 @@
+#include "command_internal.h"
+#include "core_scene_compile.h"
+#include <string.h>
+CoreStructuralStatus ss_scene_bundle_verify(StructuralSimApp *app,const cJSON *args,cJSON **out,CoreStructuralDiagnostic *d){
+ char receipt[SS_PATH_CAPACITY],resolved[SS_PATH_CAPACITY];const char *path=cJSON_GetObjectItemCaseSensitive(args,"path")->valuestring,*expected=cJSON_GetObjectItemCaseSensitive(args,"expected_bundle_sha256")->valuestring;
+ for(size_t i=0;i<64;i++)if(!((expected[i]>='0'&&expected[i]<='9')||(expected[i]>='a'&&expected[i]<='f'))){memset(d,0,sizeof(*d));d->status=CORE_STRUCTURAL_INVALID_ARGUMENT;snprintf(d->message,sizeof(d->message),"Expected bundle SHA must be lowercase hexadecimal");return d->status;}
+ snprintf(receipt,sizeof(receipt),"%s/scene_export_receipt.json",path);if(!ss_resolve_model_path(app->input_root,receipt,resolved,d))return d->status;char *slash=strrchr(resolved,'/');if(!slash)return CORE_STRUCTURAL_INVALID_ARGUMENT;*slash=0;
+ CoreSceneCompileVerification v;char diagnostic[512]={0};CoreResult s=core_scene_compile_verify_bundle(resolved,expected,&v,diagnostic,sizeof(diagnostic));if(s.code!=CORE_OK){memset(d,0,sizeof(*d));d->status=CORE_STRUCTURAL_INVALID_MODEL;snprintf(d->message,sizeof(d->message),"%.240s",diagnostic[0]?diagnostic:s.message);return d->status;}
+ cJSON *r=cJSON_CreateObject();if(!r)return CORE_STRUCTURAL_ALLOCATION_FAILED;cJSON_AddStringToObject(r,"schema","structural_sim_verified_scene_bundle_v1");cJSON_AddStringToObject(r,"bundle_sha256",v.bundle_sha256);cJSON_AddStringToObject(r,"authoring_sha256",v.authoring_sha256);cJSON_AddStringToObject(r,"runtime_sha256",v.runtime_sha256);cJSON_AddStringToObject(r,"dependency_sha256",v.dependency_sha256);cJSON_AddStringToObject(r,"package_manifest_sha256",v.package_manifest_sha256);cJSON_AddStringToObject(r,"compiler_version",v.compiler_version);cJSON_AddStringToObject(r,"normalization_version",v.normalization_version);cJSON_AddNumberToObject(r,"dependency_count",(double)v.dependency_count);*out=r;return CORE_STRUCTURAL_OK;
+}

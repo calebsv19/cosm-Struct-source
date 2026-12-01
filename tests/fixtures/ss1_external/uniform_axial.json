@@ -1,0 +1,76 @@
+{
+  "schema": "structural_sim_model_v1",
+  "profile": "frame_2d",
+  "length_unit": "m",
+  "gravity_m_s2": [
+    0,
+    0,
+    0
+  ],
+  "nodes": [
+    {
+      "id": "a",
+      "x_m": 0,
+      "y_m": 0
+    },
+    {
+      "id": "b",
+      "x_m": 2,
+      "y_m": 0
+    }
+  ],
+  "materials": [
+    {
+      "id": "generic",
+      "youngs_modulus_pa": 200000000000.0,
+      "poisson_ratio": 0.25,
+      "density_kg_m3": 600,
+      "allowable_tension_pa": 20000000.0,
+      "allowable_compression_pa": 15000000.0,
+      "allowable_shear_pa": 3000000.0
+    }
+  ],
+  "sections": [
+    {
+      "id": "rect",
+      "width_m": 0.1,
+      "height_m": 0.2
+    }
+  ],
+  "members": [
+    {
+      "id": "beam",
+      "node_a": "a",
+      "node_b": "b",
+      "material": "generic",
+      "section": "rect",
+      "release_a": false,
+      "release_b": false
+    }
+  ],
+  "panels": [],
+  "supports": [
+    {
+      "id": "anchor",
+      "node": "a",
+      "dof_mask": 7
+    }
+  ],
+  "connections": [],
+  "loads": [
+    {
+      "id": "tip",
+      "target": "beam",
+      "kind": "uniform_local",
+      "components": [
+        1000,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "pressure_pa": 0
+    }
+  ]
+}

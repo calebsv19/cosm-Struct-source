@@ -1,0 +1,10 @@
+#include "scene.h"
+#include <math.h>
+#include <string.h>
+/* Expose the authoritative core utilization and its sample location. This is
+ * an engineering-allowable assessment, not an implemented fracture criterion. */
+cJSON *ss_surface_limits_json(const SSSceneResult *r){
+ const CoreStructuralPlateResult *p=&r->plate;double peak=0;size_t cell=0,point=0;for(size_t i=0;i<p->mesh.cell_count;i++)for(size_t j=0;j<4;j++)if(p->cells[i].points[j].utilization>peak){peak=p->cells[i].points[j].utilization;cell=i;point=j;}
+ const CoreStructuralPlatePoint *g=&p->cells[cell].points[point];double sag=r->assessment.available?r->assessment.maximum:0,ratio=r->assessment.available&&r->assessment.limit>0?sag/r->assessment.limit:0;
+ const char *modes[]={"face_normal_allowable","material_x_allowable","material_y_allowable","in_plane_shear_allowable","average_transverse_shear_allowable"};cJSON *o=cJSON_CreateObject();cJSON_AddStringToObject(o,"scope","Core sampled engineering utilization and relative sag; no yielding, crack, delamination or connection failure");cJSON_AddNumberToObject(o,"material_allowable_ratio",peak);cJSON_AddNumberToObject(o,"deflection_ratio",ratio);cJSON_AddStringToObject(o,"governing_mode",ratio>peak?"relative_sag":modes[g->governing_limit]);cJSON_AddNumberToObject(o,"governing_ratio",fmax(ratio,peak));cJSON_AddStringToObject(o,"material_governing_mode",modes[g->governing_limit]);cJSON_AddStringToObject(o,"governing_cell",p->mesh.cells[cell].id);if(ratio>peak){cJSON_AddStringToObject(o,"governing_entity",r->assessment.entity);cJSON_AddNumberToObject(o,"governing_x_m",r->assessment.x);cJSON_AddNumberToObject(o,"governing_y_m",r->assessment.y);}else{cJSON_AddStringToObject(o,"governing_entity",p->mesh.cells[cell].id);cJSON_AddNumberToObject(o,"governing_x_m",g->x_m);cJSON_AddNumberToObject(o,"governing_y_m",g->y_m);}cJSON_AddNumberToObject(o,"sample_x_m",g->x_m);cJSON_AddNumberToObject(o,"sample_y_m",g->y_m);cJSON_AddNumberToObject(o,"thickness_m",r->model.panels[0].thickness_m);cJSON_AddNumberToObject(o,"material_angle_rad",r->model.panels[0].material_angle_rad);return o;
+}

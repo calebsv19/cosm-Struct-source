@@ -1,0 +1,41 @@
+{
+  "schema": "structural_sim_material_beam_experiment_v1",
+  "title": "Steel comparison | 80 mm depth",
+  "geometry": {
+    "span_m": 1,
+    "width_m": 0.05,
+    "depth_m": 0.08,
+    "elements": 4
+  },
+  "material_profiles": [
+    {
+      "id": "steel-demo-250",
+      "name": "Illustrative steel | 250 MPa yield",
+      "source": "shared/core/core_structural/UNIAXIAL.md",
+      "notes": "Existing qualified demonstration values; hardening and thermal coefficients are illustrative, not a certified steel grade.",
+      "law": "uniaxial_isotropic_hardening",
+      "properties": {
+        "youngs_modulus_pa": 200000000000.0,
+        "yield_stress_pa": 250000000.0,
+        "hardening_modulus_pa": 5000000000.0,
+        "reference_temperature_k": 293.15,
+        "expansion_per_k": 1.2e-05
+      }
+    }
+  ],
+  "material_assignments": [
+    {
+      "target": "beam",
+      "profile": "steel-demo-250"
+    }
+  ],
+  "controls": {
+    "force_n": 0,
+    "maximum_force_n": 18000
+  },
+  "limits": {
+    "deflection_limit_m": 0.01,
+    "allowable_tension_pa": 300000000.0,
+    "allowable_compression_pa": 300000000.0
+  }
+}

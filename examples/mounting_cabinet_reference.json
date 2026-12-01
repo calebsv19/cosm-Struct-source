@@ -1,0 +1,862 @@
+{
+  "schema": "structural_sim_mounting_assembly_v1",
+  "id": "eccentric_cabinet_reference",
+  "coordinate_system": "right_handed_z_up_meters",
+  "reference": {
+    "id": "synthetic_mounting_bay",
+    "revision": "1",
+    "frame": "Local +X inward, +Y along rails, +Z up",
+    "geometry_basis": "Synthetic bay inspired by a cabinet load path; not registered to actual101 or fabrication geometry"
+  },
+  "load_case": {
+    "id": "self_weight",
+    "description": "20 kg authored cabinet/payload plus rail density gravity; no vehicle service acceleration rating",
+    "basis": {
+      "status": "assumed",
+      "source": "Synthetic reference input; not a measured van property"
+    }
+  },
+  "parts": [
+    {
+      "id": "cabinet",
+      "role": "cabinet",
+      "member_ids": [],
+      "node_ids": [
+        "cabinet"
+      ],
+      "basis": {
+        "status": "assumed",
+        "source": "Synthetic reference input; not a measured van property"
+      },
+      "source_refs": []
+    },
+    {
+      "id": "inserts",
+      "role": "fastener",
+      "member_ids": [],
+      "node_ids": [],
+      "basis": {
+        "status": "assumed",
+        "source": "Unspecified insert/bolt stack represented by one elastic interface per mounting location"
+      },
+      "source_refs": []
+    },
+    {
+      "id": "rails",
+      "role": "furring",
+      "member_ids": [
+        "rail_00",
+        "rail_01",
+        "rail_10",
+        "rail_11"
+      ],
+      "node_ids": [
+        "r00",
+        "r01",
+        "r02",
+        "r10",
+        "r11",
+        "r12"
+      ],
+      "basis": {
+        "status": "assumed",
+        "source": "Nominal isotropic rail stand-in; no wood strength/grade assigned"
+      },
+      "source_refs": []
+    },
+    {
+      "id": "body",
+      "role": "body_support",
+      "member_ids": [],
+      "node_ids": [
+        "gr00",
+        "br00",
+        "gr02",
+        "br02",
+        "gr10",
+        "br10",
+        "gr12",
+        "br12"
+      ],
+      "basis": {
+        "status": "assumed",
+        "source": "Local rib compliance stand-in; no gauge or capacity inferred"
+      },
+      "source_refs": []
+    }
+  ],
+  "interfaces": [
+    {
+      "id": "body_r00",
+      "connection_id": "body_r00",
+      "stack": [
+        "body",
+        "inserts"
+      ],
+      "behavior": "linear_elastic",
+      "stiffness_basis": {
+        "status": "assumed",
+        "source": "Synthetic reference input; not a measured van property"
+      },
+      "installation_ref": "synthetic_reference",
+      "installation_conditions": "Unknown van gauge, hole/grip, edge distance, tool, preload and body joint details; not a qualified installation",
+      "capacity_checks": []
+    },
+    {
+      "id": "mount_r00",
+      "connection_id": "mount_r00",
+      "stack": [
+        "body",
+        "inserts",
+        "rails"
+      ],
+      "behavior": "linear_elastic",
+      "stiffness_basis": {
+        "status": "assumed",
+        "source": "Synthetic reference input; not a measured van property"
+      },
+      "installation_ref": "synthetic_reference",
+      "installation_conditions": "Unknown van gauge, hole/grip, edge distance, tool, preload and body joint details; not a qualified installation",
+      "capacity_checks": []
+    },
+    {
+      "id": "tie_r01",
+      "connection_id": "tie_r01",
+      "stack": [
+        "cabinet",
+        "rails"
+      ],
+      "behavior": "exact_tie",
+      "stiffness_basis": {
+        "status": "assumed",
+        "source": "Synthetic reference input; not a measured van property"
+      },
+      "installation_ref": "synthetic_reference",
+      "installation_conditions": "Unknown van gauge, hole/grip, edge distance, tool, preload and body joint details; not a qualified installation",
+      "capacity_checks": []
+    },
+    {
+      "id": "body_r02",
+      "connection_id": "body_r02",
+      "stack": [
+        "body",
+        "inserts"
+      ],
+      "behavior": "linear_elastic",
+      "stiffness_basis": {
+        "status": "assumed",
+        "source": "Synthetic reference input; not a measured van property"
+      },
+      "installation_ref": "synthetic_reference",
+      "installation_conditions": "Unknown van gauge, hole/grip, edge distance, tool, preload and body joint details; not a qualified installation",
+      "capacity_checks": []
+    },
+    {
+      "id": "mount_r02",
+      "connection_id": "mount_r02",
+      "stack": [
+        "body",
+        "inserts",
+        "rails"
+      ],
+      "behavior": "linear_elastic",
+      "stiffness_basis": {
+        "status": "assumed",
+        "source": "Synthetic reference input; not a measured van property"
+      },
+      "installation_ref": "synthetic_reference",
+      "installation_conditions": "Unknown van gauge, hole/grip, edge distance, tool, preload and body joint details; not a qualified installation",
+      "capacity_checks": []
+    },
+    {
+      "id": "body_r10",
+      "connection_id": "body_r10",
+      "stack": [
+        "body",
+        "inserts"
+      ],
+      "behavior": "linear_elastic",
+      "stiffness_basis": {
+        "status": "assumed",
+        "source": "Synthetic reference input; not a measured van property"
+      },
+      "installation_ref": "synthetic_reference",
+      "installation_conditions": "Unknown van gauge, hole/grip, edge distance, tool, preload and body joint details; not a qualified installation",
+      "capacity_checks": []
+    },
+    {
+      "id": "mount_r10",
+      "connection_id": "mount_r10",
+      "stack": [
+        "body",
+        "inserts",
+        "rails"
+      ],
+      "behavior": "linear_elastic",
+      "stiffness_basis": {
+        "status": "assumed",
+        "source": "Synthetic reference input; not a measured van property"
+      },
+      "installation_ref": "synthetic_reference",
+      "installation_conditions": "Unknown van gauge, hole/grip, edge distance, tool, preload and body joint details; not a qualified installation",
+      "capacity_checks": []
+    },
+    {
+      "id": "tie_r11",
+      "connection_id": "tie_r11",
+      "stack": [
+        "cabinet",
+        "rails"
+      ],
+      "behavior": "exact_tie",
+      "stiffness_basis": {
+        "status": "assumed",
+        "source": "Synthetic reference input; not a measured van property"
+      },
+      "installation_ref": "synthetic_reference",
+      "installation_conditions": "Unknown van gauge, hole/grip, edge distance, tool, preload and body joint details; not a qualified installation",
+      "capacity_checks": []
+    },
+    {
+      "id": "body_r12",
+      "connection_id": "body_r12",
+      "stack": [
+        "body",
+        "inserts"
+      ],
+      "behavior": "linear_elastic",
+      "stiffness_basis": {
+        "status": "assumed",
+        "source": "Synthetic reference input; not a measured van property"
+      },
+      "installation_ref": "synthetic_reference",
+      "installation_conditions": "Unknown van gauge, hole/grip, edge distance, tool, preload and body joint details; not a qualified installation",
+      "capacity_checks": []
+    },
+    {
+      "id": "mount_r12",
+      "connection_id": "mount_r12",
+      "stack": [
+        "body",
+        "inserts",
+        "rails"
+      ],
+      "behavior": "linear_elastic",
+      "stiffness_basis": {
+        "status": "assumed",
+        "source": "Synthetic reference input; not a measured van property"
+      },
+      "installation_ref": "synthetic_reference",
+      "installation_conditions": "Unknown van gauge, hole/grip, edge distance, tool, preload and body joint details; not a qualified installation",
+      "capacity_checks": []
+    }
+  ],
+  "payloads": [
+    {
+      "id": "cabinet_contents",
+      "part_id": "cabinet",
+      "node": "cabinet",
+      "mass_kg": 20,
+      "com_offset_m": [
+        0,
+        0,
+        0
+      ],
+      "basis": {
+        "status": "assumed",
+        "source": "Combined cabinet/contents placeholder; separate actual masses are not yet available"
+      }
+    }
+  ],
+  "model": {
+    "schema": "structural_sim_spatial_model_v1",
+    "profile": "frame_3d",
+    "coordinate_system": "right_handed_z_up_meters",
+    "length_unit": "m",
+    "gravity_m_s2": [
+      0,
+      0,
+      -9.80665
+    ],
+    "nodes": [
+      {
+        "id": "cabinet",
+        "xyz_m": [
+          0.3,
+          0,
+          0.2
+        ]
+      },
+      {
+        "id": "r00",
+        "xyz_m": [
+          0.04,
+          -0.5,
+          0
+        ]
+      },
+      {
+        "id": "gr00",
+        "xyz_m": [
+          0,
+          -0.5,
+          0
+        ]
+      },
+      {
+        "id": "br00",
+        "xyz_m": [
+          0,
+          -0.5,
+          0
+        ]
+      },
+      {
+        "id": "r01",
+        "xyz_m": [
+          0.04,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "r02",
+        "xyz_m": [
+          0.04,
+          0.5,
+          0
+        ]
+      },
+      {
+        "id": "gr02",
+        "xyz_m": [
+          0,
+          0.5,
+          0
+        ]
+      },
+      {
+        "id": "br02",
+        "xyz_m": [
+          0,
+          0.5,
+          0
+        ]
+      },
+      {
+        "id": "r10",
+        "xyz_m": [
+          0.04,
+          -0.5,
+          0.4
+        ]
+      },
+      {
+        "id": "gr10",
+        "xyz_m": [
+          0,
+          -0.5,
+          0.4
+        ]
+      },
+      {
+        "id": "br10",
+        "xyz_m": [
+          0,
+          -0.5,
+          0.4
+        ]
+      },
+      {
+        "id": "r11",
+        "xyz_m": [
+          0.04,
+          0,
+          0.4
+        ]
+      },
+      {
+        "id": "r12",
+        "xyz_m": [
+          0.04,
+          0.5,
+          0.4
+        ]
+      },
+      {
+        "id": "gr12",
+        "xyz_m": [
+          0,
+          0.5,
+          0.4
+        ]
+      },
+      {
+        "id": "br12",
+        "xyz_m": [
+          0,
+          0.5,
+          0.4
+        ]
+      }
+    ],
+    "materials": [
+      {
+        "id": "wood",
+        "youngs_modulus_pa": 10000000000.0,
+        "shear_modulus_pa": 4000000000.0,
+        "poisson_ratio": 0.25,
+        "density_kg_m3": 500
+      }
+    ],
+    "sections": [
+      {
+        "id": "rail",
+        "area_m2": 0.00152,
+        "iy_m4": 2.026666666666667e-07,
+        "iz_m4": 1.829066666666667e-07,
+        "torsion_j_m4": 3.16e-07,
+        "extreme_y_m": 0.019,
+        "extreme_z_m": 0.02
+      }
+    ],
+    "members": [
+      {
+        "id": "rail_00",
+        "node_a": "r00",
+        "node_b": "r01",
+        "material": "wood",
+        "section": "rail",
+        "local_y_hint": [
+          1,
+          0,
+          0
+        ],
+        "release_a": 0,
+        "release_b": 0,
+        "deflection_limit_m": 0.005
+      },
+      {
+        "id": "rail_01",
+        "node_a": "r01",
+        "node_b": "r02",
+        "material": "wood",
+        "section": "rail",
+        "local_y_hint": [
+          1,
+          0,
+          0
+        ],
+        "release_a": 0,
+        "release_b": 0,
+        "deflection_limit_m": 0.005
+      },
+      {
+        "id": "rail_10",
+        "node_a": "r10",
+        "node_b": "r11",
+        "material": "wood",
+        "section": "rail",
+        "local_y_hint": [
+          1,
+          0,
+          0
+        ],
+        "release_a": 0,
+        "release_b": 0,
+        "deflection_limit_m": 0.005
+      },
+      {
+        "id": "rail_11",
+        "node_a": "r11",
+        "node_b": "r12",
+        "material": "wood",
+        "section": "rail",
+        "local_y_hint": [
+          1,
+          0,
+          0
+        ],
+        "release_a": 0,
+        "release_b": 0,
+        "deflection_limit_m": 0.005
+      }
+    ],
+    "panels": [],
+    "supports": [
+      {
+        "id": "support_r00",
+        "node": "gr00",
+        "dof_mask": 63
+      },
+      {
+        "id": "support_r02",
+        "node": "gr02",
+        "dof_mask": 63
+      },
+      {
+        "id": "support_r10",
+        "node": "gr10",
+        "dof_mask": 63
+      },
+      {
+        "id": "support_r12",
+        "node": "gr12",
+        "dof_mask": 63
+      }
+    ],
+    "loads": [],
+    "connections": [
+      {
+        "id": "body_r00",
+        "node_a": "gr00",
+        "node_b": "br00",
+        "kind": 1,
+        "dof_mask": 7,
+        "axis_x": [
+          1,
+          0,
+          0
+        ],
+        "local_y_hint": [
+          0,
+          1,
+          0
+        ],
+        "offset_a_m": [
+          0,
+          0,
+          0
+        ],
+        "offset_b_m": [
+          0,
+          0,
+          0
+        ],
+        "stiffness": [
+          2000000.0,
+          2000000.0,
+          2000000.0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "mount_r00",
+        "node_a": "br00",
+        "node_b": "r00",
+        "kind": 1,
+        "dof_mask": 7,
+        "axis_x": [
+          1,
+          0,
+          0
+        ],
+        "local_y_hint": [
+          0,
+          1,
+          0
+        ],
+        "offset_a_m": [
+          0,
+          0,
+          0
+        ],
+        "offset_b_m": [
+          -0.04,
+          0,
+          0
+        ],
+        "stiffness": [
+          1000000.0,
+          1000000.0,
+          1000000.0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "tie_r01",
+        "node_a": "cabinet",
+        "node_b": "r01",
+        "kind": 0,
+        "dof_mask": 63,
+        "axis_x": [
+          1,
+          0,
+          0
+        ],
+        "local_y_hint": [
+          0,
+          1,
+          0
+        ],
+        "offset_a_m": [
+          -0.26,
+          0,
+          -0.2
+        ],
+        "offset_b_m": [
+          0,
+          0,
+          0
+        ],
+        "stiffness": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "body_r02",
+        "node_a": "gr02",
+        "node_b": "br02",
+        "kind": 1,
+        "dof_mask": 7,
+        "axis_x": [
+          1,
+          0,
+          0
+        ],
+        "local_y_hint": [
+          0,
+          1,
+          0
+        ],
+        "offset_a_m": [
+          0,
+          0,
+          0
+        ],
+        "offset_b_m": [
+          0,
+          0,
+          0
+        ],
+        "stiffness": [
+          2000000.0,
+          2000000.0,
+          2000000.0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "mount_r02",
+        "node_a": "br02",
+        "node_b": "r02",
+        "kind": 1,
+        "dof_mask": 7,
+        "axis_x": [
+          1,
+          0,
+          0
+        ],
+        "local_y_hint": [
+          0,
+          1,
+          0
+        ],
+        "offset_a_m": [
+          0,
+          0,
+          0
+        ],
+        "offset_b_m": [
+          -0.04,
+          0,
+          0
+        ],
+        "stiffness": [
+          1000000.0,
+          1000000.0,
+          1000000.0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "body_r10",
+        "node_a": "gr10",
+        "node_b": "br10",
+        "kind": 1,
+        "dof_mask": 7,
+        "axis_x": [
+          1,
+          0,
+          0
+        ],
+        "local_y_hint": [
+          0,
+          1,
+          0
+        ],
+        "offset_a_m": [
+          0,
+          0,
+          0
+        ],
+        "offset_b_m": [
+          0,
+          0,
+          0
+        ],
+        "stiffness": [
+          2000000.0,
+          2000000.0,
+          2000000.0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "mount_r10",
+        "node_a": "br10",
+        "node_b": "r10",
+        "kind": 1,
+        "dof_mask": 7,
+        "axis_x": [
+          1,
+          0,
+          0
+        ],
+        "local_y_hint": [
+          0,
+          1,
+          0
+        ],
+        "offset_a_m": [
+          0,
+          0,
+          0
+        ],
+        "offset_b_m": [
+          -0.04,
+          0,
+          0
+        ],
+        "stiffness": [
+          1000000.0,
+          1000000.0,
+          1000000.0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "tie_r11",
+        "node_a": "cabinet",
+        "node_b": "r11",
+        "kind": 0,
+        "dof_mask": 63,
+        "axis_x": [
+          1,
+          0,
+          0
+        ],
+        "local_y_hint": [
+          0,
+          1,
+          0
+        ],
+        "offset_a_m": [
+          -0.26,
+          0,
+          0.2
+        ],
+        "offset_b_m": [
+          0,
+          0,
+          0
+        ],
+        "stiffness": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "body_r12",
+        "node_a": "gr12",
+        "node_b": "br12",
+        "kind": 1,
+        "dof_mask": 7,
+        "axis_x": [
+          1,
+          0,
+          0
+        ],
+        "local_y_hint": [
+          0,
+          1,
+          0
+        ],
+        "offset_a_m": [
+          0,
+          0,
+          0
+        ],
+        "offset_b_m": [
+          0,
+          0,
+          0
+        ],
+        "stiffness": [
+          2000000.0,
+          2000000.0,
+          2000000.0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "mount_r12",
+        "node_a": "br12",
+        "node_b": "r12",
+        "kind": 1,
+        "dof_mask": 7,
+        "axis_x": [
+          1,
+          0,
+          0
+        ],
+        "local_y_hint": [
+          0,
+          1,
+          0
+        ],
+        "offset_a_m": [
+          0,
+          0,
+          0
+        ],
+        "offset_b_m": [
+          -0.04,
+          0,
+          0
+        ],
+        "stiffness": [
+          1000000.0,
+          1000000.0,
+          1000000.0,
+          0,
+          0,
+          0
+        ]
+      }
+    ]
+  }
+}
