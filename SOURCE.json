@@ -348,6 +348,8 @@
     }
   },
   "shared_overlay_manifest_sha256": "f78beeca881b6711b484d2a82740029d9ee6867d7762055293729b9918ed0d51",
+  "source_revision": "source-0.2.1-r2",
   "struct_release_commit": "51ba8e39ebd4d4b63ae375ae36cd268316424d38",
+  "struct_source_commit": "37a9e1aa0d762a4bac6c4318809c6f869d74bdba",
   "struct_version": "0.2.1"
 }

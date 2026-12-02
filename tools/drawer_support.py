@@ -22,8 +22,17 @@ def main():
     a=sub.add_parser('trace-load',help='Trace one framed contents COM offset to the native support contribution')
     a.add_argument('case',type=Path);a.add_argument('--observation',type=Path,required=True)
     a.add_argument('--binary',type=Path,required=True)
+    a=sub.add_parser('compare-loads',help='Check two observed load increments at each support across configurations')
+    a.add_argument('output',type=Path)
+    a.add_argument('--payloads',nargs=2,required=True)
+    a.add_argument('--binary',type=Path,required=True)
     a=p.parse_args()
     try:
+        if a.command=='compare-loads':
+            from drawer.paired_loads import compare_loads
+            result=compare_loads(a.output,a.payloads,a.binary)
+            print(json.dumps(result,allow_nan=False))
+            return {'agrees':0,'different':1,'unknown':2}[result['status']]
         if a.command=='trace-load':
             from drawer.load_trace import trace
             result,code=trace(a.case,a.observation,a.binary)
